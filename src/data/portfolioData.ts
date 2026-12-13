@@ -42,9 +42,48 @@ export interface Achievement {
   proofUrl?: string;
 }
 
+export interface Skill {
+  name: string;
+  label?: string;
+  description?: string;
+  highlight?: boolean;
+}
+
 export interface SkillCategory {
   category: string;
-  skills: { name: string; highlight?: boolean }[];
+  skills: Skill[];
+}
+
+export interface SchoolingEntry {
+  level: string;
+  institution?: string;
+  board: string;
+  year: string;
+  score: string;
+}
+
+export interface JourneyEntry {
+  year: string;
+  title: string;
+  institution?: string;
+  board?: string;
+  score?: string;
+  scoreLabel?: string;
+  tag?: string;
+  summary: string;
+  facts: [string, string, string];
+}
+
+export interface Certificate {
+  id: string;
+  title: string;
+  issuer: string;
+  date: string;
+  category: string;
+  image: string;
+  verifyUrl: string;
+  description: string;
+  covers: string[];
 }
 
 export interface EditorialPillar {
@@ -60,7 +99,7 @@ export const portfolioConfig = {
     email: 'vanshika.23bce10036@vitbhopal.ac.in',
     phone: '+91-8077570047',
     summary:
-      'Computer Science undergraduate at VIT Bhopal (CGPA 9.13/10, graduating 2027) with hands-on experience testing and validating full-stack applications: API, integration, functional and edge-case testing across REST APIs, MongoDB and PostgreSQL backends. Strong foundations in OOP, DSA and debugging; comfortable in Linux and Git workflows. Solved 200+ DSA problems on LeetCode.',
+      'Computer Science undergraduate at VIT Bhopal (CGPA 9.13/10, graduating 2027) with hands-on experience testing and validating full-stack applications: API, integration, functional and edge-case testing across REST APIs, MongoDB and PostgreSQL backends. Strong foundations in OOP, DSA and debugging; comfortable in Linux and Git workflows. Solved 300+ DSA problems on LeetCode.',
     pitch:
       'Full-Stack Developer who integrates AI into reliable, production-style products (LLM features with retry + fallback logic, ML pipelines with explainability).',
     statusBadge: 'OPEN TO INTERNSHIPS +',
@@ -241,86 +280,125 @@ export const portfolioConfig = {
   ] as Project[],
 
   education: {
-    institution: 'VIT Bhopal University',
-    degree: 'B.Tech in Computer Science & Engineering',
-    period: '2023 – 2027',
+    institution: 'Vellore Institute of Technology, Bhopal',
+    degree: 'Bachelor of Technology, Computer Science Engineering',
+    period: 'Aug 2023 - May 2027',
     cgpa: '9.13 / 10',
-    location: 'Bhopal, India',
-    coursework: [
-      'Data Structures & Algorithms',
-      'Object Oriented Programming',
-      'Database Management Systems',
-      'Operating Systems',
-      'Computer Networks',
-      'Software Testing & QA'
-    ]
+    summary: 'Solid foundations in OOP, Data Structures and debugging. Comfortable in Linux and Git workflows.',
+    schooling: [
+      {
+        level: 'CLASS XII (Senior Secondary)',
+        institution: 'Holy Public Jr. College',
+        board: 'CBSE',
+        year: '2022',
+        score: '94%'
+      },
+      {
+        level: 'CLASS X (Secondary)',
+        board: 'CBSE',
+        year: '2020',
+        score: '86%'
+      }
+    ] as SchoolingEntry[]
   },
 
-  skillsCategories: [
+  skillGroups: [
     {
-      category: 'Languages',
+      category: 'LANGUAGES',
       skills: [
-        { name: 'TypeScript', highlight: true },
-        { name: 'JavaScript', highlight: true },
-        { name: 'Python', highlight: true },
-        { name: 'Java' },
-        { name: 'C++' },
-        { name: 'SQL', highlight: true }
+        { name: 'Java', label: 'Java', description: 'Used for data structure practice.' },
+        { name: 'Python', label: 'Python' },
+        { name: 'C++', label: 'C++', description: 'Used for data structure practice.' },
+        { name: 'JavaScript', label: 'JS' },
+        { name: 'TypeScript', label: 'TS' },
+        { name: 'SQL', label: 'SQL' }
       ]
     },
     {
-      category: 'Backend & APIs',
+      category: 'FRONTEND',
       skills: [
-        { name: 'Node.js', highlight: true },
-        { name: 'Express.js', highlight: true },
-        { name: 'RESTful APIs', highlight: true },
-        { name: 'Prisma ORM', highlight: true },
-        { name: 'Fastify' },
-        { name: 'Socket.io' }
+        { name: 'React', label: 'React' },
+        { name: 'Vite', label: 'Vite' },
+        { name: 'Tailwind CSS', label: 'Tailwind' },
+        { name: 'Recharts', label: 'Recharts' }
       ]
     },
     {
-      category: 'Databases & Cloud',
+      category: 'BACKEND',
       skills: [
-        { name: 'PostgreSQL', highlight: true },
-        { name: 'MongoDB', highlight: true },
-        { name: 'Firebase' },
-        { name: 'Docker', highlight: true },
-        { name: 'Redis' }
+        { name: 'Node.js', label: 'Node' },
+        { name: 'Express.js', label: 'Express' },
+        { name: 'REST APIs', label: 'REST' },
+        { name: 'Socket.io', label: 'Socket', description: 'Real-time communication in Node.js applications.' },
+        { name: 'Prisma', label: 'Prisma' }
       ]
     },
     {
-      category: 'AI / Machine Learning',
+      category: 'DATABASES',
       skills: [
-        { name: 'Google Gemini API', highlight: true },
-        { name: 'LLM Integration', highlight: true },
-        { name: 'Fault-Tolerant Fallback', highlight: true },
-        { name: 'Scikit-learn' },
-        { name: 'SHAP & LIME' },
-        { name: 'Model Evaluation' }
+        { name: 'MongoDB', label: 'Mongo' },
+        { name: 'PostgreSQL', label: 'Postgres' },
+        { name: 'Firebase', label: 'Firebase', description: 'Cloud database and backend service for web apps.' }
       ]
     },
     {
-      category: 'Frontend & UI',
+      category: 'AI / ML',
       skills: [
-        { name: 'React 19', highlight: true },
-        { name: 'Tailwind CSS', highlight: true },
-        { name: 'Vite', highlight: true },
-        { name: 'Responsive Layouts' },
-        { name: 'Framer Motion' }
+        { name: 'LLM Integration', label: 'LLM', description: 'Added LLM-powered features with retry logic to my Vitalis project.' },
+        { name: 'Scikit-learn', label: 'Sklearn' },
+        { name: 'Model Evaluation', label: 'Metrics' },
+        { name: 'SHAP', label: 'SHAP' },
+        { name: 'LIME', label: 'LIME' }
       ]
     },
     {
-      category: 'Testing & QA',
+      category: 'TESTING',
       skills: [
-        { name: 'API Testing (Postman)', highlight: true },
-        { name: 'Integration Testing', highlight: true },
-        { name: 'Edge-Case Validation', highlight: true },
-        { name: 'Debugging & Linux', highlight: true },
-        { name: 'Git & GitHub Workflows' }
+        { name: 'API Testing', label: 'API' },
+        { name: 'Integration Testing', label: 'Integration' },
+        { name: 'Functional Testing', label: 'Functional' },
+        { name: 'Debugging', label: 'Debug', description: 'Systematic issue resolution across full-stack apps.' }
+      ]
+    },
+    {
+      category: 'TOOLS',
+      skills: [
+        { name: 'Postman', label: 'Postman', description: 'API testing and request debugging.' },
+        { name: 'VSCode', label: 'VSCode', description: 'Primary code editor.' },
+        { name: 'Git', label: 'Git', description: 'Version control for all my projects.' },
+        { name: 'GitHub', label: 'GitHub', description: 'Hosting and collaboration for my repositories.' },
+        { name: 'Jupyter', label: 'Jupyter', description: 'Notebooks for ML experiments and analysis.' },
+        { name: 'Docker', label: 'Docker', description: 'Containerizing apps for deployment.' }
       ]
     }
   ] as SkillCategory[],
+
+  statTiles: [
+    {
+      value: 300,
+      suffix: '+',
+      label: 'DSA PROBLEMS ON LEETCODE',
+      isDecimal: false
+    },
+    {
+      value: 9.13,
+      suffix: '',
+      label: 'CGPA, VIT BHOPAL',
+      isDecimal: true
+    },
+    {
+      value: 5,
+      suffix: '',
+      label: 'PROJECTS BUILT',
+      isDecimal: false
+    },
+    {
+      value: 2,
+      suffix: '',
+      label: 'INTERNSHIPS',
+      isDecimal: false
+    }
+  ],
 
   experiences: [
     {
@@ -367,7 +445,7 @@ export const portfolioConfig = {
     {
       id: 'leetcode',
       title: 'LeetCode Problem Solving',
-      metric: '200+',
+      metric: '300+',
       subtitle: 'DSA Problems Solved',
       description: 'Consistent focus on Data Structures & Algorithms across Arrays, Trees, Dynamic Programming, Graphs, and Heaps.',
       category: 'Coding',
@@ -394,8 +472,8 @@ export const portfolioConfig = {
     {
       id: 'sports-clubs',
       title: 'Leadership & Extracurriculars',
-      metric: '2x Winner',
-      subtitle: 'Inter-College Football + Core NSS & Meraki Arts',
+      metric: 'Winner & Runner-up',
+      subtitle: 'Winner (2024) and Runner-up (2025), Inter-College Football + Core NSS & Meraki Arts',
       description: 'Active contributor to social service via National Service Scheme (NSS Unit) and creative design at Meraki Fine Arts Club.',
       category: 'Leadership'
     }
@@ -443,5 +521,210 @@ export const portfolioConfig = {
       'What are your primary backend and database skills?',
       'Are you open for summer / fall internships?'
     ]
-  }
+  },
+
+  journey: [
+    {
+      year: '2020',
+      title: 'Class 10 Completed',
+      board: 'CBSE',
+      score: '86%',
+      scoreLabel: 'Class X score',
+      summary: 'Completed Class 10 under CBSE with 86%, building my academic base.',
+      facts: [
+        'Studied under the CBSE board.',
+        'Scored 86% in Class X.',
+        'Built the academic base for Science and Computer Science.'
+      ]
+    },
+    {
+      year: '2022',
+      title: 'Class 12 Completed',
+      institution: 'Holy Public Jr. College',
+      board: 'CBSE',
+      score: '94%',
+      scoreLabel: 'Class XII score',
+      summary: 'Completed Class 12 at Holy Public Jr. College under CBSE with 94%.',
+      facts: [
+        'Studied at Holy Public Jr. College.',
+        'CBSE board, scored 94% in Class XII.',
+        'Completed school and began preparing for engineering entrance exams.'
+      ]
+    },
+    {
+      year: '2022–23',
+      title: 'JEE Preparation Year',
+      summary: 'Took a year to prepare for the JEE entrance exam before starting my B.Tech.',
+      facts: [
+        'A dedicated preparation year after Class 12.',
+        'Focused on JEE-level Physics, Chemistry and Mathematics.',
+        'Joined VIT Bhopal in August 2023.'
+      ]
+    },
+    {
+      year: '2023',
+      title: 'Graduation Begins',
+      institution: 'Vellore Institute of Technology, Bhopal',
+      tag: 'AUG 2023',
+      summary: 'Started my B.Tech in Computer Science Engineering at VIT Bhopal in August 2023.',
+      facts: [
+        'B.Tech, Computer Science Engineering.',
+        'VIT Bhopal, batch of 2023 to 2027.',
+        'Started building full-stack projects and practicing DSA.'
+      ]
+    },
+    {
+      year: '2027',
+      title: 'Graduation Completes',
+      institution: 'VIT Bhopal',
+      score: '9.13 / 10',
+      scoreLabel: 'Current CGPA',
+      tag: 'EXPECTED MAY 2027',
+      summary: 'Completing my B.Tech in Computer Science Engineering in May 2027, with a current CGPA of 9.13 / 10.',
+      facts: [
+        'Graduating in May 2027.',
+        'Current CGPA: 9.13 / 10.',
+        'Solved 300+ DSA problems on LeetCode.'
+      ]
+    }
+  ] as JourneyEntry[],
+
+  certificates: [
+    {
+      id: 'healthhack',
+      title: "HealthHackathon'26, Top 20",
+      issuer: 'VIT Bhopal with Johns Hopkins University',
+      date: '11 - 12 February 2026',
+      category: 'ACHIEVEMENT',
+      image: '/assets/certificates/healthhack.webp',
+      verifyUrl: '',
+      description:
+        "Shortlisted in the Top 20 from 600+ teams and 2,500+ participants for the Final Evaluation Round of HealthHackathon'26, organized by VIT Bhopal University with Johns Hopkins University (Whiting School of Engineering). The certificate shown is the Certificate of Participation, recognising enthusiastic participation, commendable contribution, innovation, collaboration and commitment.",
+      covers: ['Top 20', 'Hackathon', 'Innovation', 'Collaboration']
+    },
+    {
+      id: 'adviitya24',
+      title: "AdVITya'24 Sports Fest, Football",
+      issuer: 'VIT Bhopal University',
+      date: '12 - 15 February 2024',
+      category: 'ACHIEVEMENT',
+      image: '/assets/certificates/adviitya24.webp',
+      verifyUrl: '',
+      description:
+        "Certificate of Achievement for securing the Winner position in the Football competition at AdVITya'24 Sports Fest, held at VIT Bhopal University from 12 to 15 February 2024.",
+      covers: ['Football', 'Winner', 'Sports fest']
+    },
+    {
+      id: 'adviitya25',
+      title: "AdVITya'25 Sports Fest, Women's Football",
+      issuer: 'VIT Bhopal University',
+      date: '10 - 14 February 2025',
+      category: 'ACHIEVEMENT',
+      image: '/assets/certificates/adviitya25.webp',
+      verifyUrl: '',
+      description:
+        "Certificate of Achievement for securing the Runner-up position in the Women's Football competition at AdVITya'25 Sports Fest, held at VIT Bhopal University from 10 to 14 February 2025.",
+      covers: ["Women's Football", 'Runner-up', 'Sports fest']
+    },
+    {
+      id: 'nss',
+      title: 'Youth for MY Bharat, NSS Special Camp',
+      issuer: 'NSS Unit, VIT Bhopal University',
+      date: '24 - 30 January 2025',
+      category: 'SERVICE',
+      image: '/assets/certificates/nss.webp',
+      verifyUrl: '',
+      description:
+        "Participated in the 7-day Special Camp 'Youth for MY Bharat', organized by the NSS Unit of VIT Bhopal University at Jafarabad, Tehsil Ashta, District Sehore, Madhya Pradesh.",
+      covers: ['National Service Scheme', 'Community service', 'Youth engagement']
+    }
+  ] as Certificate[]
 };
+
+export const skillCategories = portfolioConfig.skillGroups.map((group) => ({
+  name: group.category,
+  skills: group.skills.map((skill) => ({
+    name: skill.name,
+    label:
+      skill.label ||
+      (skill.name === 'JavaScript'
+        ? 'JS'
+        : skill.name === 'TypeScript'
+        ? 'TS'
+        : skill.name === 'Tailwind CSS'
+        ? 'Tailwind'
+        : skill.name === 'Node.js'
+        ? 'Node'
+        : skill.name === 'Express.js'
+        ? 'Express'
+        : skill.name === 'REST APIs'
+        ? 'REST'
+        : skill.name === 'Socket.io'
+        ? 'Socket'
+        : skill.name === 'MongoDB'
+        ? 'Mongo'
+        : skill.name === 'PostgreSQL'
+        ? 'Postgres'
+        : skill.name === 'LLM Integration'
+        ? 'LLM'
+        : skill.name === 'Scikit-learn'
+        ? 'Sklearn'
+        : skill.name === 'Model Evaluation'
+        ? 'Metrics'
+        : skill.name === 'API Testing'
+        ? 'API'
+        : skill.name === 'Integration Testing'
+        ? 'Integration'
+        : skill.name === 'Functional Testing'
+        ? 'Functional'
+        : skill.name === 'Debugging'
+        ? 'Debug'
+        : skill.name.split(' ')[0].slice(0, 9)),
+    desc:
+      skill.description ||
+      (skill.name === 'Python'
+        ? 'Used for general scripting, backend, and machine learning.'
+        : skill.name === 'JavaScript'
+        ? 'Core language for dynamic web development and UI scripting.'
+        : skill.name === 'TypeScript'
+        ? 'Typed JavaScript ensuring scalability and maintainability.'
+        : skill.name === 'SQL'
+        ? 'Structured querying and relational schema management.'
+        : skill.name === 'React'
+        ? 'Declarative UI library for high-performance single-page apps.'
+        : skill.name === 'Vite'
+        ? 'Next-generation fast frontend tooling and bundling.'
+        : skill.name === 'Tailwind CSS'
+        ? 'Utility-first CSS framework for custom responsive styling.'
+        : skill.name === 'Recharts'
+        ? 'Composable SVG charting library for React dashboards.'
+        : skill.name === 'Node.js'
+        ? 'Event-driven JavaScript runtime for scalable backend services.'
+        : skill.name === 'Express.js'
+        ? 'Minimal and flexible Node.js web application framework.'
+        : skill.name === 'REST APIs'
+        ? 'Architecting secure, stateless RESTful service endpoints.'
+        : skill.name === 'Prisma'
+        ? 'Next-generation ORM for type-safe database queries and migrations.'
+        : skill.name === 'MongoDB'
+        ? 'Document-oriented NoSQL database for flexible data schemas.'
+        : skill.name === 'PostgreSQL'
+        ? 'Enterprise relational database with ACID guarantees and JSON support.'
+        : skill.name === 'Scikit-learn'
+        ? 'Machine learning library for predictive modeling and analysis.'
+        : skill.name === 'Model Evaluation'
+        ? 'Comparative benchmarking: Precision, Recall, F1, and ROC-AUC.'
+        : skill.name === 'SHAP'
+        ? 'Game-theoretic explainable AI approach to explain model outputs.'
+        : skill.name === 'LIME'
+        ? 'Local interpretable model-agnostic explanations for ML models.'
+        : skill.name === 'API Testing'
+        ? 'Validating endpoint contracts, response codes, and payloads.'
+        : skill.name === 'Integration Testing'
+        ? 'Testing cross-service data flows and database persistence.'
+        : skill.name === 'Functional Testing'
+        ? 'End-to-end verification of user and system functionality.'
+        : `${skill.name} development and engineering workflows.`)
+  }))
+}));
+

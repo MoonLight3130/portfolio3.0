@@ -22,7 +22,7 @@ export const ProjectsSection: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-16 pb-6 border-b border-[#F5F2ED]/10">
           <div>
             <span className="font-mono text-xs uppercase tracking-widest text-[#8B0D1A] font-semibold block mb-2">
-              // SELECTED WORKS
+              SELECTED WORKS
             </span>
             <h2 className="font-display font-black text-5xl sm:text-6xl lg:text-7xl tracking-tight uppercase text-[#F5F2ED] leading-none">
               PROJECTS

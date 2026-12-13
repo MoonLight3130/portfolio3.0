@@ -121,7 +121,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiBuddy }) => {
         <div className="md:hidden fixed inset-0 top-[65px] bg-[#0B0B0B]/98 backdrop-blur-xl border-t border-[#F5F2ED]/10 p-8 flex flex-col justify-between z-50 animate-fadeIn">
           <div className="flex flex-col gap-6 pt-6">
             <span className="text-xs font-mono text-[#8B0D1A] tracking-widest uppercase">
-              // Navigation
+              Navigation
             </span>
             {navLinks.map((link) => (
               <a

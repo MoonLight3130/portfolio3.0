@@ -1,0 +1,140 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { portfolioConfig } from '../data/portfolioData';
+import SkillsArc from './SkillsArc';
+
+// Helper component for count-up animation
+const CountUpStat: React.FC<{
+  target: number;
+  suffix: string;
+  isDecimal: boolean;
+  reducedMotion: boolean;
+}> = ({ target, suffix, isDecimal, reducedMotion }) => {
+  const [displayValue, setDisplayValue] = useState<string>(
+    reducedMotion ? (isDecimal ? target.toFixed(2) : target.toString()) : (isDecimal ? '0.00' : '0')
+  );
+  const containerRef = useRef<HTMLDivElement>(null);
+  const animatedRef = useRef<boolean>(false);
+
+  useEffect(() => {
+    if (reducedMotion) {
+      setDisplayValue(isDecimal ? target.toFixed(2) : target.toString());
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const [entry] = entries;
+        if (entry.isIntersecting && !animatedRef.current) {
+          animatedRef.current = true;
+          const duration = 1200;
+          const startTime = performance.now();
+
+          const step = (currentTime: number) => {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const easeProgress = 1 - Math.pow(1 - progress, 3);
+            const currentVal = target * easeProgress;
+
+            if (isDecimal) {
+              setDisplayValue(currentVal.toFixed(2));
+            } else {
+              setDisplayValue(Math.floor(currentVal).toString());
+            }
+
+            if (progress < 1) {
+              requestAnimationFrame(step);
+            } else {
+              setDisplayValue(isDecimal ? target.toFixed(2) : target.toString());
+            }
+          };
+
+          requestAnimationFrame(step);
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    if (containerRef.current) {
+      observer.observe(containerRef.current);
+    }
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [target, isDecimal, reducedMotion]);
+
+  return (
+    <div ref={containerRef} className="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-[#F5F2ED] tracking-tight leading-none mb-2">
+      {displayValue}
+      {suffix}
+    </div>
+  );
+};
+
+export const EducationSkills: React.FC = () => {
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setReducedMotion(prefersReduced);
+  }, []);
+
+  const { statTiles } = portfolioConfig;
+
+  return (
+    <section id="skills" className="relative z-20 w-full py-24 px-6 sm:px-8 lg:px-12 bg-transparent">
+      <div className="max-w-7xl mx-auto">
+        {/* Section Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-16 pb-6 border-b border-[#F5F2ED]/10">
+          <div>
+            <span className="font-mono text-xs uppercase tracking-widest text-[#E03A4E] font-semibold block mb-2">
+              02. SKILLS
+            </span>
+            <h2 className="font-display font-black text-5xl sm:text-6xl lg:text-7xl tracking-tight uppercase text-[#F5F2ED] leading-none">
+              SKILLS
+            </h2>
+          </div>
+          <p className="font-mono text-xs text-[#F5F2ED]/50 max-w-sm sm:text-right mt-4 sm:mt-0 uppercase tracking-wider">
+            TECHNOLOGIES &amp; ENGINEERING CAPABILITIES
+          </p>
+        </div>
+
+        {/* Row 1: Full-width Skills Arc */}
+        <div className="w-full mb-16">
+          <SkillsArc />
+        </div>
+
+        {/* Row 2: Full-width CURRENTLY STRONG IN stat tiles (4 in a row, 2x2 on mobile) */}
+        <div className="rounded-2xl border border-[#F5F2ED]/10 bg-[#111] p-7 transition-all duration-300 hover:border-[#8B0D1A] hover:-translate-y-1 shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+          <div className="mb-6 pb-3 border-b border-[#F5F2ED]/10 flex items-center justify-between">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#E03A4E] font-semibold">
+              CURRENTLY STRONG IN
+            </span>
+            <span className="font-mono text-xs text-[#F5F2ED]/50 uppercase tracking-wider">
+              HIGHLIGHT METRICS
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            {statTiles.map((tile) => (
+              <div
+                key={tile.label}
+                className="p-5 rounded-xl bg-[#0B0B0B]/70 border border-[#F5F2ED]/10 flex flex-col justify-between"
+              >
+                <CountUpStat
+                  target={tile.value}
+                  suffix={tile.suffix}
+                  isDecimal={tile.isDecimal}
+                  reducedMotion={reducedMotion}
+                />
+                <span className="font-mono text-xs uppercase tracking-wider text-[#F5F2ED]/70 leading-snug">
+                  {tile.label}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
