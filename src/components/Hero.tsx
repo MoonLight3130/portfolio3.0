@@ -188,7 +188,7 @@ export const Hero: React.FC = () => {
   return (
     <section
       id="hero"
-      className="relative min-h-screen w-full flex flex-col justify-between pt-16 pb-12 px-6 sm:px-8 lg:px-12 overflow-hidden bg-[#0B0B0B]"
+      className="slide-section relative min-h-screen w-full flex flex-col justify-between pt-16 pb-12 px-6 sm:px-8 lg:px-12 overflow-hidden bg-[#0B0B0B]"
     >
       {/* 1. GIANT BACKGROUND DISPLAY TEXT: "VANSHIKA" (z-0, behind portrait and left text) */}
       <div
@@ -276,16 +276,20 @@ export const Hero: React.FC = () => {
           {/* CTAs */}
           <div className="flex flex-wrap items-center gap-4 mb-6">
             <a
-              href="#projects"
+              href="#work"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById('work')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
               className="px-7 py-3.5 rounded-full bg-[#8B0D1A] hover:bg-[#A8111F] text-[#F5F2ED] text-xs font-mono tracking-widest uppercase font-semibold transition-all duration-300 shadow-[0_4px_25px_rgba(139,13,26,0.35)] hover:shadow-[0_6px_30px_rgba(139,13,26,0.55)] hover:-translate-y-0.5 cursor-pointer"
             >
               View My Work
             </a>
 
             <a
-              href={portfolioConfig.urls.resumePdf}
+              href={portfolioConfig.contact.resumeUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-[#F5F2ED]/25 hover:border-[#F5F2ED] text-[#F5F2ED] text-xs font-mono tracking-widest uppercase transition-all duration-300 hover:bg-[#F5F2ED]/5"
             >
               <FileText className="w-3.5 h-3.5 text-[#C8192D]" />
@@ -391,7 +395,7 @@ export const Hero: React.FC = () => {
       {/* 3. HERO BOTTOM BAR */}
       <div className="relative z-10 max-w-7xl mx-auto w-full pt-6 flex items-center justify-between border-t border-[#F5F2ED]/10 text-xs font-mono text-[#F5F2ED]/50">
         <div className="flex items-center gap-6">
-          <span>VIT Bhopal CSE '27 (CGPA 9.13)</span>
+          <span>VIT Bhopal CSE &apos;27 (CGPA 9.15)</span>
           <span className="hidden sm:inline text-[#8B0D1A]">•</span>
           <span className="hidden sm:inline">Tested REST & SQL Architectures</span>
         </div>

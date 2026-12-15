@@ -86,6 +86,16 @@ export interface Certificate {
   covers: string[];
 }
 
+export interface ExperienceItem {
+  id: string;
+  role: string;
+  company: string;
+  type: 'INTERNSHIP' | 'LEADERSHIP';
+  dates: string;
+  bullets: string[];
+  tech: string[];
+}
+
 export interface EditorialPillar {
   title: string;
   descriptions: string[];
@@ -96,10 +106,10 @@ export const portfolioConfig = {
     name: 'Vanshika Motwani',
     roleTagline: 'Full-Stack Developer',
     location: 'India',
-    email: 'vanshika.23bce10036@vitbhopal.ac.in',
+    email: 'vanshikamotwani120031@gmail.com',
     phone: '+91-8077570047',
     summary:
-      'Computer Science undergraduate at VIT Bhopal (CGPA 9.13/10, graduating 2027) with hands-on experience testing and validating full-stack applications: API, integration, functional and edge-case testing across REST APIs, MongoDB and PostgreSQL backends. Strong foundations in OOP, DSA and debugging; comfortable in Linux and Git workflows. Solved 300+ DSA problems on LeetCode.',
+      'Computer Science undergraduate at VIT Bhopal (CGPA 9.15/10, graduating 2027) with hands-on experience testing and validating full-stack applications: API, integration, functional and edge-case testing across REST APIs, MongoDB and PostgreSQL backends. Strong foundations in OOP, DSA and debugging; comfortable in Linux and Git workflows. Solved 300+ DSA problems on LeetCode.',
     pitch:
       'Full-Stack Developer who integrates AI into reliable, production-style products (LLM features with retry + fallback logic, ML pipelines with explainability).',
     statusBadge: 'OPEN TO INTERNSHIPS +',
@@ -226,13 +236,13 @@ export const portfolioConfig = {
       liveTooltip: 'Hosted on Render free tier — may take ~30s to wake up if idle',
       image: '/assets/projects/pothole.png',
       imageWebp: '/assets/projects/pothole.webp',
-      tags: ['React 19', 'TypeScript', 'Node.js', 'Express', 'Google Gemini API', 'Recharts', 'Docker', 'Render'],
+      tags: ['Python', 'YOLOv8', 'OpenCV', 'Folium'],
       summary:
-        'AI-driven inspection system that analyzes road survey videos with multimodal Google Gemini AI, coupled with a geospatial telemetry dashboard for visualising pothole distributions from drone and vehicle CSV logs.',
+        'AI-powered road-damage detection system using YOLOv8 to identify potholes in video footage, paired with GPS metadata extraction and Folium-based map visualization.',
       bullets: [
-        'Multimodal Video Analysis: Directly processes video streams (MP4/MOV) via Gemini 2.5 Flash to automatically detect, timestamp, and classify asphalt distress.',
-        'Geospatial Telemetry Visualizer: Ingests raw GPS logs (coordinates, altitude, severity index, confidence) into interactive Recharts time-series and scatter maps.',
-        'Secure Backend Gateway: Engineered an Express proxy with IP rate-limiting to prevent client-side credential exposure and Dockerized for reliable deployment.'
+        'Developed an AI-powered road-damage detection system using YOLOv8 to identify potholes in video footage and support automated road inspection.',
+        'Implemented video analysis and detection-result processing to organize identified potholes and present road inspection insights.',
+        'Integrated GPS metadata extraction and Folium-based map visualization to display location-aware pothole information and support road maintenance analysis.'
       ]
     },
     {
@@ -283,7 +293,7 @@ export const portfolioConfig = {
     institution: 'Vellore Institute of Technology, Bhopal',
     degree: 'Bachelor of Technology, Computer Science Engineering',
     period: 'Aug 2023 - May 2027',
-    cgpa: '9.13 / 10',
+    cgpa: '9.15 / 10',
     summary: 'Solid foundations in OOP, Data Structures and debugging. Comfortable in Linux and Git workflows.',
     schooling: [
       {
@@ -307,7 +317,7 @@ export const portfolioConfig = {
       category: 'LANGUAGES',
       skills: [
         { name: 'Java', label: 'Java', description: 'Used for data structure practice.' },
-        { name: 'Python', label: 'Python' },
+        { name: 'Python', label: 'Python', description: "Used for the Pothole Detection and Parkinson's Disease Prediction projects." },
         { name: 'C++', label: 'C++', description: 'Used for data structure practice.' },
         { name: 'JavaScript', label: 'JS' },
         { name: 'TypeScript', label: 'TS' },
@@ -348,7 +358,9 @@ export const portfolioConfig = {
         { name: 'Scikit-learn', label: 'Sklearn' },
         { name: 'Model Evaluation', label: 'Metrics' },
         { name: 'SHAP', label: 'SHAP' },
-        { name: 'LIME', label: 'LIME' }
+        { name: 'LIME', label: 'LIME' },
+        { name: 'OpenCV', label: 'OpenCV', description: 'Video and image processing in the Pothole Detection project.' },
+        { name: 'YOLOv8', label: 'YOLOv8', description: 'Object detection model used to find potholes in video footage.' }
       ]
     },
     {
@@ -381,7 +393,7 @@ export const portfolioConfig = {
       isDecimal: false
     },
     {
-      value: 9.13,
+      value: 9.15,
       suffix: '',
       label: 'CGPA, VIT BHOPAL',
       isDecimal: true
@@ -514,7 +526,7 @@ export const portfolioConfig = {
   },
 
   aiBuddyKnowledge: {
-    systemPrompt: `You are Vanshika's portfolio assistant. You answer questions strictly and factually based on Vanshika Motwani's verified portfolio data. Vanshika is a B.Tech CSE undergraduate at VIT Bhopal (CGPA 9.13/10, graduating 2027) specializing in full-stack web development and AI system integration. Her 5 projects are Vitalis (flagship telemedicine with LLM fallbacks and PostgreSQL concurrency protection), Hisaab360 (B2B wholesale ledger), Pothole Detection (multimodal Gemini video AI), Buildora (construction operations), and Parkinson's Prediction (biomedical ML with SHAP/LIME). Keep answers concise, confident, and professional.`,
+    systemPrompt: `You are Vanshika's portfolio assistant. You answer questions strictly and factually based on Vanshika Motwani's verified portfolio data. Vanshika is a B.Tech CSE undergraduate at VIT Bhopal (CGPA 9.15/10, graduating 2027) specializing in full-stack web development and AI system integration. Her 5 projects are Vitalis (flagship telemedicine with LLM fallbacks and PostgreSQL concurrency protection), Hisaab360 (B2B wholesale ledger), Pothole Detection (YOLOv8, OpenCV, and Folium), Buildora (construction operations), and Parkinson's Prediction (biomedical ML with SHAP/LIME). Keep answers concise, confident, and professional.`,
     suggestedQuestions: [
       'Tell me about your flagship project Vitalis',
       'How do you design AI features to be fault-tolerant?',
@@ -577,13 +589,13 @@ export const portfolioConfig = {
       year: '2027',
       title: 'Graduation Completes',
       institution: 'VIT Bhopal',
-      score: '9.13 / 10',
+      score: '9.15 / 10',
       scoreLabel: 'Current CGPA',
       tag: 'EXPECTED MAY 2027',
-      summary: 'Completing my B.Tech in Computer Science Engineering in May 2027, with a current CGPA of 9.13 / 10.',
+      summary: 'Completing my B.Tech in Computer Science Engineering in May 2027, with a current CGPA of 9.15 / 10.',
       facts: [
         'Graduating in May 2027.',
-        'Current CGPA: 9.13 / 10.',
+        'Current CGPA: 9.15 / 10.',
         'Solved 300+ DSA problems on LeetCode.'
       ]
     }
@@ -638,7 +650,77 @@ export const portfolioConfig = {
         "Participated in the 7-day Special Camp 'Youth for MY Bharat', organized by the NSS Unit of VIT Bhopal University at Jafarabad, Tehsil Ashta, District Sehore, Madhya Pradesh.",
       covers: ['National Service Scheme', 'Community service', 'Youth engagement']
     }
-  ] as Certificate[]
+  ] as Certificate[],
+
+  experience: [
+    {
+      id: 'qskill',
+      role: 'Frontend Developer Intern',
+      company: 'QSkill',
+      type: 'INTERNSHIP',
+      dates: 'Jun 2026 - Aug 2026',
+      bullets: [
+        'Developed and shipped responsive React.js applications, owning end-to-end integration of REST APIs and client-side routing.',
+        'Independently built reusable UI components through Git-based workflows.'
+      ],
+      tech: ['React.js', 'REST APIs', 'Git', 'GitHub']
+    },
+    {
+      id: 'uptoskills',
+      role: 'MERN Stack Intern',
+      company: 'UpToSkills',
+      type: 'INTERNSHIP',
+      dates: 'Feb 2026 - May 2026',
+      bullets: [
+        'Built and debugged full-stack applications using MongoDB, Express.js, React.js and Node.js, developing RESTful APIs and resolving application issues systematically.',
+        'Tested frontend and backend integrations across functional scenarios, validating API responses, edge cases and application behavior for reliable releases.'
+      ],
+      tech: ['MongoDB', 'Express.js', 'React.js', 'Node.js', 'REST APIs']
+    },
+    {
+      id: 'guesss',
+      role: 'Campus Ambassador',
+      company: 'GUESSS India',
+      type: 'LEADERSHIP',
+      dates: 'Sep 2025 - Dec 2025',
+      bullets: [
+        'Represented VIT Bhopal for the GUESSS India entrepreneurship survey, supporting student participation and campus outreach.'
+      ],
+      tech: ['Outreach', 'Student engagement']
+    }
+  ] as ExperienceItem[],
+
+  contact: {
+    email: 'vanshikamotwani120031@gmail.com',
+    formspreeId: 'xpprrozo',
+    resumeUrl: '/Vanshika_Motwani_Resume.pdf',
+    socials: [
+      {
+        label: 'Email',
+        value: 'vanshikamotwani120031@gmail.com',
+        href: 'https://mail.google.com/mail/?view=cm&fs=1&to=vanshikamotwani120031%40gmail.com',
+        external: true
+      },
+      {
+        label: 'LinkedIn',
+        value: 'linkedin.com/in/vanshika-motwani-2834b632b',
+        href: 'https://www.linkedin.com/in/vanshika-motwani-2834b632b/',
+        external: true
+      },
+      {
+        label: 'GitHub',
+        value: 'github.com/vanshiiii11',
+        href: 'https://github.com/vanshiiii11',
+        external: true
+      },
+      {
+        label: 'LeetCode',
+        value: 'leetcode.com/u/vanshikamotwani',
+        href: 'https://leetcode.com/u/vanshikamotwani/',
+        external: true
+      }
+    ]
+  }
 };
 
 export const skillCategories = portfolioConfig.skillGroups.map((group) => ({

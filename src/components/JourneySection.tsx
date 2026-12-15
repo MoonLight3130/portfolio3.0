@@ -389,7 +389,7 @@ export const JourneySection: React.FC = () => {
       <section
         id="journey"
         ref={sectionRef}
-        className="relative z-20 w-full py-24 px-6 sm:px-8 lg:px-12 bg-transparent"
+        className="slide-section relative z-20 w-full pt-20 pb-10 px-6 sm:px-8 lg:px-12 bg-transparent"
       >
         <div className="max-w-7xl mx-auto">
 

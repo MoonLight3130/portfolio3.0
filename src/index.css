@@ -18,13 +18,48 @@
     --off-white-40: rgba(245, 242, 237, 0.40);
     --off-white-10: rgba(245, 242, 237, 0.10);
     --off-white-5: rgba(245, 242, 237, 0.05);
+    --nav-h: 88px;
+  }
+
+  html {
+    scroll-snap-type: y proximity;
+    scroll-behavior: smooth;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      scroll-snap-type: y mandatory;
+      scroll-padding-top: var(--nav-h);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  .slide-section {
+    min-height: 100dvh;
+    scroll-snap-align: start;
+  }
+
+  @media (min-width: 1024px) {
+    .slide-section {
+      height: calc(100dvh - var(--nav-h));
+      min-height: calc(100dvh - var(--nav-h));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      scroll-snap-stop: always;
+      overflow: hidden;
+    }
   }
 
   body {
     background-color: var(--black);
     color: var(--off-white);
     font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
-    overflow-x: hidden;
   }
 
   h1, h2, h3, .font-display {

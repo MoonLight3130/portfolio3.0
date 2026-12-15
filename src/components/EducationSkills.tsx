@@ -82,10 +82,10 @@ export const EducationSkills: React.FC = () => {
   const { statTiles } = portfolioConfig;
 
   return (
-    <section id="skills" className="relative z-20 w-full py-24 px-6 sm:px-8 lg:px-12 bg-transparent">
-      <div className="max-w-7xl mx-auto">
+    <section id="skills" className="slide-section relative z-20 w-full py-4 px-6 sm:px-8 lg:px-12 bg-transparent">
+      <div className="max-w-7xl mx-auto w-full">
         {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-16 pb-6 border-b border-[#F5F2ED]/10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-4 pb-3 border-b border-[#F5F2ED]/10">
           <div>
             <span className="font-mono text-xs uppercase tracking-widest text-[#E03A4E] font-semibold block mb-2">
               02. SKILLS
@@ -100,13 +100,13 @@ export const EducationSkills: React.FC = () => {
         </div>
 
         {/* Row 1: Full-width Skills Arc */}
-        <div className="w-full mb-16">
+        <div className="w-full mb-5">
           <SkillsArc />
         </div>
 
         {/* Row 2: Full-width CURRENTLY STRONG IN stat tiles (4 in a row, 2x2 on mobile) */}
-        <div className="rounded-2xl border border-[#F5F2ED]/10 bg-[#111] p-7 transition-all duration-300 hover:border-[#8B0D1A] hover:-translate-y-1 shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
-          <div className="mb-6 pb-3 border-b border-[#F5F2ED]/10 flex items-center justify-between">
+        <div className="rounded-2xl border border-[#F5F2ED]/10 bg-[#111] p-4 transition-all duration-300 hover:border-[#8B0D1A] hover:-translate-y-1 shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+          <div className="mb-3 pb-2 border-b border-[#F5F2ED]/10 flex items-center justify-between">
             <span className="font-mono text-xs uppercase tracking-widest text-[#E03A4E] font-semibold">
               CURRENTLY STRONG IN
             </span>

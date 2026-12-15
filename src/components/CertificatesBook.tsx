@@ -142,12 +142,12 @@ const CertificateImagePage: React.FC<ImagePageProps> = ({
     <div
       className="relative w-full h-full flex flex-col justify-between p-4 select-none overflow-hidden"
       style={{
-        backgroundColor: '#F5F2ED',
+        backgroundColor: '#F3EBDD',
         backgroundImage:
           'radial-gradient(rgba(11,11,11,0.03) 1px, transparent 0)',
         backgroundSize: '14px 14px',
         boxShadow:
-          'inset -14px 0 28px rgba(0,0,0,0.12), inset 8px 0 18px rgba(0,0,0,0.04)',
+          'inset -14px 0 28px rgba(0,0,0,0.12), inset 8px 0 18px rgba(0,0,0,0.06)',
       }}
     >
       <div className="flex-1 flex items-center justify-center min-h-0">
@@ -158,7 +158,7 @@ const CertificateImagePage: React.FC<ImagePageProps> = ({
             onOpenLightbox(cert);
           }}
           aria-label={`View ${cert.title} certificate in full screen`}
-          className="group relative w-full max-h-full rounded-lg border border-[#1A1A1A]/15 bg-[#EAE5DC] p-1 flex items-center justify-center overflow-hidden transition-all duration-300 hover:border-[#8B0D1A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B0D1A]"
+          className="group relative w-full max-h-full rounded-lg border border-[#C9A96A] bg-[#F3EBDD] p-1.5 flex items-center justify-center overflow-hidden shadow-[0_8px_24px_rgba(0,0,0,0.16)] transition-all duration-300 hover:border-[#8B0D1A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B0D1A]"
         >
           {!imgError ? (
             <img
@@ -202,12 +202,12 @@ const CertificateDescriptionPage: React.FC<DescriptionPageProps> = ({
     <div
       className="relative w-full h-full flex flex-col justify-between p-5 sm:p-8 select-none overflow-hidden"
       style={{
-        backgroundColor: '#F5F2ED',
+        backgroundColor: '#F3EBDD',
         backgroundImage:
           'radial-gradient(rgba(11,11,11,0.03) 1px, transparent 0)',
         backgroundSize: '14px 14px',
         boxShadow:
-          'inset 14px 0 28px rgba(0,0,0,0.12), inset -8px 0 18px rgba(0,0,0,0.04)',
+          'inset 14px 0 28px rgba(0,0,0,0.12), inset -8px 0 18px rgba(0,0,0,0.06)',
       }}
     >
       <div className="flex flex-col">
@@ -394,12 +394,22 @@ export const CertificatesBook: React.FC = () => {
     <section
       id="certificates"
       ref={sectionRef}
-      className="relative z-20 w-full py-24 px-6 sm:px-8 lg:px-12 bg-transparent"
+      className="slide-section relative z-20 w-full py-6 px-6 sm:px-8 lg:px-12 bg-transparent"
     >
+      <style>{`
+        @keyframes certBookFloat {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-6px); }
+        }
+        @keyframes certGoldPulse {
+          0%, 100% { box-shadow: 0 40px 80px rgba(0,0,0,0.7), 0 30px 120px rgba(139,13,26,0.45), 0 0 0 1px rgba(201,169,106,0.25); }
+          50% { box-shadow: 0 40px 80px rgba(0,0,0,0.7), 0 30px 120px rgba(139,13,26,0.45), 0 0 24px 1px rgba(201,169,106,0.45); }
+        }
+      `}</style>
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <div
-          className="flex flex-col sm:flex-row sm:items-end justify-between mb-16 pb-6 border-b border-[#F5F2ED]/10 transition-all duration-700"
+          className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 pb-4 border-b border-[#F5F2ED]/10 transition-all duration-700"
           style={{
             opacity: sectionVisible ? 1 : 0,
             transform: sectionVisible ? 'translateY(0)' : 'translateY(24px)',
@@ -408,7 +418,7 @@ export const CertificatesBook: React.FC = () => {
         >
           <div>
             <span className="font-mono text-xs uppercase tracking-widest text-[#E03A4E] font-semibold block mb-2">
-              04. CERTIFICATES
+              05. CERTIFICATES
             </span>
             <h2 className="font-display font-black text-5xl sm:text-6xl lg:text-7xl tracking-tight uppercase text-[#F5F2ED] leading-none">
               CERTIFICATES
@@ -425,16 +435,41 @@ export const CertificatesBook: React.FC = () => {
         </div>
 
         {/* ── DESKTOP / TABLET 3D HARDCOVER BOOK (≥ 768px) ── */}
-        <div className="hidden md:flex flex-col items-center">
+        <div className="hidden md:flex flex-col items-center relative">
+          {/* Background Spotlight & Lighter Halo */}
           <div
-            className="relative w-full max-w-[1100px] h-[540px] lg:h-[620px] flex items-center justify-center"
-            style={{ perspective: '2000px' }}
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1100px] max-w-[100vw] h-[640px]"
+            style={{
+              background:
+                'radial-gradient(ellipse at 50% 55%, rgba(168,17,31,0.28) 0%, rgba(139,13,26,0.12) 35%, transparent 70%)',
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full blur-3xl"
+            style={{ background: 'rgba(245,242,237,0.04)' }}
+          />
+
+          <div
+            className="relative w-full max-w-[1100px] h-[480px] lg:h-[520px] flex items-center justify-center"
+            style={{
+              perspective: '2000px',
+              animation:
+                turnedLeaves === 0 && !reducedMotion
+                  ? 'certBookFloat 6s ease-in-out infinite'
+                  : 'none',
+            }}
           >
-            {/* Soft crimson glow shadow underneath */}
+            {/* Table Reflection Line & Shadow */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-6 left-1/2 -translate-x-1/2 w-[78%] h-14 rounded-full blur-2xl"
-              style={{ background: 'rgba(139, 13, 26, 0.35)' }}
+              className="pointer-events-none absolute -bottom-5 left-1/2 -translate-x-1/2 w-[82%] h-px bg-[#F5F2ED]/10"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-8 left-1/2 -translate-x-1/2 w-[74%] h-12 rounded-full blur-2xl"
+              style={{ background: 'rgba(0,0,0,0.7)' }}
             />
 
             {/* Book Container: slides from -25% (cover centred) to 0% (spread centred) */}
@@ -449,11 +484,39 @@ export const CertificatesBook: React.FC = () => {
                   : 'transform 900ms cubic-bezier(.645,.045,.355,1)',
               }}
             >
+              {/* Stacked Paper Edges when open */}
+              {turnedLeaves > 0 && (
+                <>
+                  <div
+                    aria-hidden="true"
+                    className="absolute top-2 bottom-2 -left-[6px] w-[6px] rounded-l-sm"
+                    style={{
+                      backgroundImage:
+                        'repeating-linear-gradient(to right, #E8E2D6 0px, #E8E2D6 2px, #CFC7B6 2px, #CFC7B6 4px)',
+                    }}
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute top-2 bottom-2 -right-[6px] w-[6px] rounded-r-sm"
+                    style={{
+                      backgroundImage:
+                        'repeating-linear-gradient(to right, #E8E2D6 0px, #E8E2D6 2px, #CFC7B6 2px, #CFC7B6 4px)',
+                    }}
+                  />
+                </>
+              )}
+
               {/* Back Cover (static base on the right half) */}
               <div
                 aria-hidden="true"
-                className="absolute top-0 right-0 w-1/2 h-full rounded-r-xl bg-[#101010] border border-[#F5F2ED]/10 shadow-[0_20px_50px_rgba(0,0,0,0.75)]"
-                style={{ zIndex: 0 }}
+                className="absolute top-0 right-0 w-1/2 h-full rounded-r-xl border border-[#C9A96A]/25"
+                style={{
+                  zIndex: 0,
+                  background:
+                    'linear-gradient(145deg, #A8111F 0%, #8B0D1A 45%, #5E0912 100%)',
+                  boxShadow:
+                    '0 40px 80px rgba(0,0,0,0.7), 0 30px 120px rgba(139,13,26,0.45)',
+                }}
               />
 
               {/* Leaf 0: Front Cover (front) + Certificate 1 Image (back) */}
@@ -471,28 +534,75 @@ export const CertificatesBook: React.FC = () => {
                       zIndex,
                     }}
                   >
-                    {/* Front: Hardcover */}
+                    {/* Front: Crimson Leather Hardcover */}
                     <button
                       type="button"
                       onClick={openBook}
                       aria-label="Open book"
-                      className="absolute inset-0 w-full h-full rounded-r-xl bg-[#101010] border border-[#F5F2ED]/10 flex flex-col items-center justify-center p-10 text-center cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E] shadow-[0_24px_60px_rgba(0,0,0,0.85)]"
-                      style={{ backfaceVisibility: 'hidden' }}
+                      className="absolute inset-0 w-full h-full rounded-r-xl flex flex-col items-center justify-center p-10 text-center cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E] overflow-hidden"
+                      style={{
+                        backfaceVisibility: 'hidden',
+                        background:
+                          'linear-gradient(145deg, #A8111F 0%, #8B0D1A 45%, #5E0912 100%)',
+                        boxShadow:
+                          'inset 0 1px 0 rgba(255,255,255,0.18), 0 40px 80px rgba(0,0,0,0.7), 0 30px 120px rgba(139,13,26,0.45)',
+                        animation:
+                          !isTurned && !reducedMotion
+                            ? 'certGoldPulse 3.5s ease-in-out infinite'
+                            : 'none',
+                      }}
                     >
-                      {/* Crimson Spine Strip */}
+                      {/* Subtle Leather Grain Noise Overlay */}
                       <div
                         aria-hidden="true"
-                        className="absolute left-0 top-0 bottom-0 w-4 bg-[#8B0D1A] rounded-l-sm"
+                        className="pointer-events-none absolute inset-0 opacity-[0.12]"
+                        style={{
+                          backgroundImage:
+                            "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
+                        }}
                       />
-                      <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#F5F2ED]/65 mb-4">
+
+                      {/* Spine Strip with 3 Raised Gold Bands */}
+                      <div
+                        aria-hidden="true"
+                        className="absolute left-0 top-0 bottom-0 w-5 rounded-l-sm flex flex-col justify-between py-12"
+                        style={{
+                          background:
+                            'linear-gradient(90deg, #7A0F1B 0%, #A8111F 45%, #8B0D1A 100%)',
+                          borderLeft: '1px solid rgba(216,188,126,0.6)',
+                          boxShadow:
+                            'inset 2px 0 0 rgba(255,255,255,0.22), inset -6px 0 10px rgba(0,0,0,0.35), -4px 0 18px rgba(216,188,126,0.18)',
+                        }}
+                      >
+                        <span className="w-full h-[2px] bg-[#D8BC7E]/90" />
+                        <span className="w-full h-[2px] bg-[#D8BC7E]/90" />
+                        <span className="w-full h-[2px] bg-[#D8BC7E]/90" />
+                      </div>
+
+                      {/* Double-line Gold Frame Inset 18px with Corner Ornaments */}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-[18px] left-[28px] border border-[#C9A96A]/55 rounded-sm"
+                      >
+                        <div className="absolute inset-[4px] border border-[#C9A96A]/30" />
+                        <span className="absolute -top-1 -left-1 w-2 h-2 border-t-2 border-l-2 border-[#C9A96A]" />
+                        <span className="absolute -top-1 -right-1 w-2 h-2 border-t-2 border-r-2 border-[#C9A96A]" />
+                        <span className="absolute -bottom-1 -left-1 w-2 h-2 border-b-2 border-l-2 border-[#C9A96A]" />
+                        <span className="absolute -bottom-1 -right-1 w-2 h-2 border-b-2 border-r-2 border-[#C9A96A]" />
+                      </div>
+
+                      <span className="relative z-10 font-mono text-xs uppercase tracking-[0.25em] text-[#F5F2ED]/80 mb-4">
                         Vanshika Motwani
                       </span>
-                      <div className="w-14 h-[2px] bg-[#8B0D1A] mb-6" />
-                      <h3 className="font-display font-black text-4xl lg:text-5xl uppercase tracking-tight text-[#F5F2ED]">
+                      <div className="relative z-10 w-14 h-[1px] bg-[#C9A96A]/70 mb-5" />
+                      <h3
+                        className="relative z-10 font-display font-black text-4xl lg:text-5xl uppercase tracking-tight text-[#D8BC7E]"
+                        style={{ textShadow: '0 1px 0 rgba(0,0,0,0.5)' }}
+                      >
                         CERTIFICATES
                       </h3>
-                      <div className="w-14 h-[2px] bg-[#8B0D1A] mt-6 mb-8" />
-                      <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#E03A4E] group-hover:translate-x-0.5 transition-transform">
+                      <div className="relative z-10 w-14 h-[1px] bg-[#C9A96A]/70 mt-5 mb-7" />
+                      <span className="relative z-10 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#F5F2ED]/70 group-hover:text-[#F5F2ED] group-hover:translate-x-0.5 transition-all">
                         <BookOpen className="w-3.5 h-3.5" />
                         CLICK TO OPEN
                       </span>
@@ -609,13 +719,13 @@ export const CertificatesBook: React.FC = () => {
           </div>
 
           {/* Controls Bar below the book */}
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-4 relative z-10">
             <button
               type="button"
               onClick={prevSpread}
               disabled={turnedLeaves === 0}
               aria-label="Previous page"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#F5F2ED]/15 bg-[#111] text-[#F5F2ED] font-mono text-xs uppercase tracking-wider hover:border-[#8B0D1A] disabled:opacity-35 disabled:cursor-not-allowed transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E]"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#C9A96A]/50 bg-[#141414]/85 text-[#F5F2ED] font-mono text-xs uppercase tracking-wider hover:border-[#8B0D1A] hover:shadow-[0_0_14px_rgba(139,13,26,0.45)] disabled:opacity-35 disabled:cursor-not-allowed transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E]"
             >
               <ChevronLeft className="w-4 h-4" />
               Prev
@@ -634,7 +744,7 @@ export const CertificatesBook: React.FC = () => {
               onClick={turnedLeaves === 0 ? openBook : nextSpread}
               disabled={turnedLeaves > n}
               aria-label={turnedLeaves === 0 ? 'Open book' : 'Next page'}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#F5F2ED]/15 bg-[#111] text-[#F5F2ED] font-mono text-xs uppercase tracking-wider hover:border-[#8B0D1A] disabled:opacity-35 disabled:cursor-not-allowed transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E]"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#C9A96A]/50 bg-[#141414]/85 text-[#F5F2ED] font-mono text-xs uppercase tracking-wider hover:border-[#8B0D1A] hover:shadow-[0_0_14px_rgba(139,13,26,0.45)] disabled:opacity-35 disabled:cursor-not-allowed transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E]"
             >
               {turnedLeaves === 0 ? 'Open' : 'Next'}
               <ChevronRight className="w-4 h-4" />
@@ -645,7 +755,7 @@ export const CertificatesBook: React.FC = () => {
                 type="button"
                 onClick={closeBook}
                 aria-label="Close book"
-                className="px-3.5 py-2 rounded-lg border border-[#8B0D1A]/60 text-[#E03A4E] font-mono text-xs uppercase tracking-wider hover:bg-[#8B0D1A] hover:text-[#F5F2ED] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E]"
+                className="px-3.5 py-2 rounded-lg border border-[#C9A96A]/50 bg-[#141414]/85 text-[#F5F2ED] font-mono text-xs uppercase tracking-wider hover:border-[#8B0D1A] hover:shadow-[0_0_14px_rgba(139,13,26,0.45)] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E]"
               >
                 Close book
               </button>

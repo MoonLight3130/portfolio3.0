@@ -14,31 +14,49 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiBuddy }) => {
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 40);
+    };
+    window.addEventListener('scroll', handleScroll);
 
-      const sections = ['hero', 'work', 'skills', 'process', 'experience', 'contact'];
-      for (const id of sections) {
-        const el = document.getElementById(id);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 200 && rect.bottom >= 200) {
-            setActiveSection(id);
-            break;
+    const sections = ['hero', 'work', 'work-2', 'work-3', 'skills', 'journey', 'experience', 'certificates', 'contact'];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
+            setActiveSection(entry.target.id);
           }
         }
-      }
-    };
+      },
+      { threshold: 0.6 }
+    );
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    for (const id of sections) {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    }
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      observer.disconnect();
+    };
   }, []);
 
   const navLinks = [
     { label: 'Work', href: '#work', id: 'work' },
     { label: 'Skills', href: '#skills', id: 'skills' },
-    { label: 'Process', href: '#process', id: 'process' },
+    { label: 'Process', href: '#journey', id: 'journey' },
     { label: 'Experience', href: '#experience', id: 'experience' },
     { label: 'Contact', href: '#contact', id: 'contact' },
   ];
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    const id = href.replace('#', '');
+    const target = document.getElementById(id);
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setMobileMenuOpen(false);
+    }
+  };
 
   return (
     <header
@@ -70,8 +88,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiBuddy }) => {
             <a
               key={link.id}
               href={link.href}
+              onClick={(e) => handleNavClick(e, link.href)}
               className={`transition-colors hover:text-[#F5F2ED] relative py-1 ${
-                activeSection === link.id ? 'text-[#F5F2ED] font-semibold' : ''
+                activeSection === link.id || (link.id === 'work' && (activeSection === 'work-2' || activeSection === 'work-3'))
+                  ? 'text-[#F5F2ED] font-semibold'
+                  : ''
               }`}
             >
               {link.label}
@@ -127,7 +148,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiBuddy }) => {
               <a
                 key={link.id}
                 href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={(e) => handleNavClick(e, link.href)}
                 className="text-3xl font-display uppercase tracking-wider text-[#F5F2ED] hover:text-[#8B0D1A] transition-colors flex items-center justify-between py-2 border-b border-[#F5F2ED]/5"
               >
                 <span>{link.label}</span>
