@@ -103,15 +103,53 @@ export const AiBuddy: React.FC = () => {
 
   return createPortal(
     <>
-      {/* Floating Button */}
-      <button
-        type="button"
-        onClick={() => setOpen((o) => !o)}
-        aria-label="Ask Vanshika's AI Buddy"
-        className="fixed bottom-6 right-5 z-[900] w-12 h-12 rounded-full bg-[#8B0D1A] hover:bg-[#A8111F] text-[#F5F2ED] flex items-center justify-center shadow-[0_0_24px_rgba(139,13,26,0.65)] transition-transform hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E] cursor-pointer"
-      >
-        {open ? <X className="w-5 h-5" /> : <MessageCircle className="w-5 h-5" />}
-      </button>
+      <style>{`
+        @keyframes buddyRingSpin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+      `}</style>
+
+      {/* Floating Button + Circular "ASK HERE" Ring */}
+      <div className="fixed bottom-5 right-5 z-[900] w-12 h-12 flex items-center justify-center">
+        {!open && (
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 104 104"
+            className="pointer-events-none absolute w-[104px] h-[104px]"
+            style={{
+              animation: reducedMotion ? 'none' : 'buddyRingSpin 14s linear infinite',
+            }}
+          >
+            <defs>
+              <path
+                id="buddy-ring-path"
+                d="M 52, 52 m -34, 0 a 34,34 0 1,1 68,0 a 34,34 0 1,1 -68,0"
+              />
+            </defs>
+            <text
+              fill="#F5F2ED"
+              fillOpacity="0.85"
+              fontSize="11"
+              fontFamily="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+              letterSpacing="0.18em"
+            >
+              <textPath href="#buddy-ring-path" startOffset="0%">
+                ASK HERE <tspan fill="#E03A4E">•</tspan> ASK HERE <tspan fill="#E03A4E">•</tspan>{' '}
+              </textPath>
+            </text>
+          </svg>
+        )}
+
+        <button
+          type="button"
+          onClick={() => setOpen((o) => !o)}
+          aria-label="Ask Vanshika's AI Buddy"
+          className="relative w-12 h-12 rounded-full bg-[#8B0D1A] hover:bg-[#A8111F] text-[#F5F2ED] flex items-center justify-center shadow-[0_0_24px_rgba(139,13,26,0.65)] transition-transform hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E] cursor-pointer"
+        >
+          {open ? <X className="w-5 h-5" /> : <MessageCircle className="w-5 h-5" />}
+        </button>
+      </div>
 
       {/* Chat Panel */}
       {open && (

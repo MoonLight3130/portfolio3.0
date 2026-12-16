@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { portfolioConfig, EditorialPillar } from '../data/portfolioData';
+import { useSlideReveal } from '../hooks/useSlideReveal';
 
 // ---------- Typewriter role hook ----------
 function useTypewriter(roles: string[], reducedMotion: boolean) {
@@ -185,9 +186,15 @@ export const Hero: React.FC = () => {
     reducedMotion
   );
 
+  const heroRef = useRef<HTMLElement>(null);
+  const revealActive = useSlideReveal(heroRef);
+
   return (
     <section
       id="hero"
+      ref={heroRef}
+      data-slide=""
+      data-active={revealActive}
       className="slide-section relative min-h-[100dvh] w-full flex flex-col justify-between pt-16 pb-12 px-6 sm:px-8 lg:px-12 overflow-hidden bg-[#0B0B0B]"
     >
       {/* 1. GIANT BACKGROUND DISPLAY TEXT: "VANSHIKA" (z-0, behind portrait and left text) */}
@@ -238,14 +245,14 @@ export const Hero: React.FC = () => {
         {/* LEFT COLUMN: Name, Pitch, Role & CTAs (5 cols on lg) */}
         <div className="lg:col-span-5 flex flex-col justify-center text-left order-2 lg:order-1 pt-4 lg:pt-0 pb-6 lg:pb-10 z-20">
           {/* Script Greeting */}
-          <div className="mb-1">
+          <div data-reveal="" style={{ '--i': 1 } as React.CSSProperties} className="mb-1">
             <span className="font-script text-3xl sm:text-4xl lg:text-5xl text-[#8B0D1A] tracking-wide inline-block">
               Hello, I'm
             </span>
           </div>
 
           {/* Full Name in Giant Condensed Display */}
-          <h1 className="font-display font-black text-5xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight uppercase text-[#F5F2ED] leading-[0.92] mb-3">
+          <h1 data-reveal="" style={{ '--i': 2 } as React.CSSProperties} className="font-display font-black text-5xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight uppercase text-[#F5F2ED] leading-[0.92] mb-3">
             VANSHIKA
             <span className="block text-[#F5F2ED]/90">MOTWANI</span>
           </h1>
@@ -367,7 +374,7 @@ export const Hero: React.FC = () => {
           onMouseLeave={() => setIsBulletsHovered(false)}
         >
           {/* Tagline Card */}
-          <div className="p-4 rounded-xl border border-[#F5F2ED]/10 bg-[#121212]/70 backdrop-blur-sm mb-6">
+          <div data-reveal="" style={{ '--i': 9 } as React.CSSProperties} className="p-4 rounded-xl border border-[#F5F2ED]/10 bg-[#121212]/70 backdrop-blur-sm mb-6">
             <div className="flex items-center gap-2 text-[#8B0D1A] mb-2">
               <PlusCircle className="w-4 h-4" />
               <span className="text-[10px] font-mono tracking-widest uppercase">Philosophy</span>
@@ -380,13 +387,14 @@ export const Hero: React.FC = () => {
           {/* Three Staggered Rotating Bullets */}
           <div className="flex flex-col gap-4">
             {portfolioConfig.editorialPillars.map((pillar, i) => (
-              <RotatingBullet
-                key={pillar.title}
-                pillar={pillar}
-                staggerMs={i * 1500}
-                isPaused={isBulletsHovered}
-                reducedMotion={reducedMotion}
-              />
+              <div key={pillar.title} data-reveal="" style={{ '--i': 10 + i } as React.CSSProperties}>
+                <RotatingBullet
+                  pillar={pillar}
+                  staggerMs={i * 1500}
+                  isPaused={isBulletsHovered}
+                  reducedMotion={reducedMotion}
+                />
+              </div>
             ))}
           </div>
         </div>

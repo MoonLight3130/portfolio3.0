@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { portfolioConfig, ExperienceItem } from '../data/portfolioData';
 import { SectionHeader } from './SectionHeader';
+import { useSlideReveal } from '../hooks/useSlideReveal';
 
 // ─── Experience Detail Modal ──────────────────────────────────────────────────
 interface ExperienceModalProps {
@@ -197,6 +198,8 @@ export const ExperienceSection: React.FC = () => {
   const [reducedMotion, setReducedMotion] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const timelineRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const revealActive = useSlideReveal(sectionRef);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -253,6 +256,9 @@ export const ExperienceSection: React.FC = () => {
   return (
     <section
       id="experience"
+      ref={sectionRef}
+      data-slide=""
+      data-active={revealActive}
       className="slide-section relative z-20 w-full pt-20 pb-8 px-6 sm:px-8 lg:px-12 bg-transparent"
     >
       <style>{`

@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { portfolioConfig, Project } from '../data/portfolioData';
 import { ArrowUpRight, ExternalLink, X, ShieldAlert } from 'lucide-react';
+import { useSlideReveal } from '../hooks/useSlideReveal';
 
 const GithubIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
   <svg className={className} viewBox="0 0 24 24" fill="currentColor">
@@ -15,22 +16,29 @@ export const ProjectsSection: React.FC = () => {
   const featuredProject = projects[0];
   const gridProjects = projects.slice(1);
 
+  const slide1Ref = useRef<HTMLElement>(null);
+  const slide2Ref = useRef<HTMLElement>(null);
+  const slide3Ref = useRef<HTMLElement>(null);
+  const active1 = useSlideReveal(slide1Ref);
+  const active2 = useSlideReveal(slide2Ref);
+  const active3 = useSlideReveal(slide3Ref);
+
   return (
     <>
       {/* Slide 1: Projects 1 / 3 (Vitalis) */}
-      <section id="work" className="slide-section relative z-10 w-full py-6 px-6 sm:px-8 lg:px-12 bg-transparent">
+      <section id="work" ref={slide1Ref} data-slide="" data-active={active1} className="slide-section relative z-10 w-full py-6 px-6 sm:px-8 lg:px-12 bg-transparent">
         <div className="max-w-7xl mx-auto w-full">
           {/* Section Header */}
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 pb-4 border-b border-[#F5F2ED]/10">
             <div>
-              <span className="font-mono text-xs uppercase tracking-widest text-[#8B0D1A] font-semibold block mb-1.5">
+              <span data-reveal="" style={{ '--i': 0 } as React.CSSProperties} className="font-mono text-xs uppercase tracking-widest text-[#8B0D1A] font-semibold block mb-1.5">
                 SELECTED WORKS
               </span>
-              <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl tracking-tight uppercase text-[#F5F2ED] leading-none">
+              <h2 data-reveal="" style={{ '--i': 1 } as React.CSSProperties} className="font-display font-black text-4xl sm:text-5xl lg:text-6xl tracking-tight uppercase text-[#F5F2ED] leading-none">
                 PROJECTS
               </h2>
             </div>
-            <div className="flex items-center gap-4 mt-3 sm:mt-0">
+            <div data-reveal="" style={{ '--i': 2 } as React.CSSProperties} className="flex items-center gap-4 mt-3 sm:mt-0">
               <p className="font-mono text-xs text-[#F5F2ED]/50 max-w-sm sm:text-right uppercase tracking-wider">
                 Production-style full-stack architectures &amp; explainable ML systems
               </p>
@@ -41,7 +49,7 @@ export const ProjectsSection: React.FC = () => {
           </div>
 
           {/* 1. Featured Flagship Card: Vitalis */}
-          <div>
+          <div data-reveal="" style={{ '--i': 3 } as React.CSSProperties}>
             <div
               onClick={() => setSelectedProject(featuredProject)}
               className="group relative rounded-2xl border border-[#F5F2ED]/10 bg-[#121212]/80 hover:border-[#8B0D1A] transition-all duration-500 hover:-translate-y-1.5 p-5 sm:p-6 lg:p-7 cursor-pointer overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_40px_rgba(139,13,26,0.2)]"
@@ -150,9 +158,9 @@ export const ProjectsSection: React.FC = () => {
     </section>
 
     {/* Slide 2: Projects 2 / 3 */}
-    <section id="work-2" className="slide-section relative z-10 w-full py-6 px-6 sm:px-8 lg:px-12 bg-transparent">
+    <section id="work-2" ref={slide2Ref} data-slide="" data-active={active2} className="slide-section relative z-10 w-full py-6 px-6 sm:px-8 lg:px-12 bg-transparent">
       <div className="max-w-7xl mx-auto w-full">
-        <div className="flex items-center justify-between mb-6 pb-3 border-b border-[#F5F2ED]/10">
+        <div data-reveal="" style={{ '--i': 0 } as React.CSSProperties} className="flex items-center justify-between mb-6 pb-3 border-b border-[#F5F2ED]/10">
           <span className="font-mono text-xs uppercase tracking-widest text-[#E03A4E] font-semibold">
             PROJECTS 2 / 3
           </span>
@@ -161,9 +169,11 @@ export const ProjectsSection: React.FC = () => {
           </span>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {gridProjects.slice(0, 2).map((project) => (
+          {gridProjects.slice(0, 2).map((project, pIdx) => (
             <div
               key={project.id}
+              data-reveal=""
+              style={{ '--i': pIdx + 1 } as React.CSSProperties}
               onClick={() => setSelectedProject(project)}
               className="group relative rounded-2xl border border-[#F5F2ED]/10 bg-[#121212]/80 hover:border-[#8B0D1A] transition-all duration-500 hover:-translate-y-1.5 p-5 sm:p-6 flex flex-col justify-between cursor-pointer overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_40px_rgba(139,13,26,0.2)]"
             >
@@ -279,9 +289,9 @@ export const ProjectsSection: React.FC = () => {
     </section>
 
     {/* Slide 3: Projects 3 / 3 */}
-    <section id="work-3" className="slide-section relative z-10 w-full py-6 px-6 sm:px-8 lg:px-12 bg-transparent">
+    <section id="work-3" ref={slide3Ref} data-slide="" data-active={active3} className="slide-section relative z-10 w-full py-6 px-6 sm:px-8 lg:px-12 bg-transparent">
       <div className="max-w-7xl mx-auto w-full">
-        <div className="flex items-center justify-between mb-6 pb-3 border-b border-[#F5F2ED]/10">
+        <div data-reveal="" style={{ '--i': 0 } as React.CSSProperties} className="flex items-center justify-between mb-6 pb-3 border-b border-[#F5F2ED]/10">
           <span className="font-mono text-xs uppercase tracking-widest text-[#E03A4E] font-semibold">
             PROJECTS 3 / 3
           </span>
@@ -290,9 +300,11 @@ export const ProjectsSection: React.FC = () => {
           </span>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {gridProjects.slice(2, 4).map((project) => (
+          {gridProjects.slice(2, 4).map((project, pIdx) => (
             <div
               key={project.id}
+              data-reveal=""
+              style={{ '--i': pIdx + 1 } as React.CSSProperties}
               onClick={() => setSelectedProject(project)}
               className="group relative rounded-2xl border border-[#F5F2ED]/10 bg-[#121212]/80 hover:border-[#8B0D1A] transition-all duration-500 hover:-translate-y-1.5 p-5 sm:p-6 flex flex-col justify-between cursor-pointer overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_40px_rgba(139,13,26,0.2)]"
             >

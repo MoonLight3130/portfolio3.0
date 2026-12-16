@@ -8,6 +8,7 @@ import React, {
 import { createPortal } from 'react-dom';
 import { portfolioConfig, JourneyEntry } from '../data/portfolioData';
 import { SectionHeader } from './SectionHeader';
+import { useSlideReveal } from '../hooks/useSlideReveal';
 
 // ─── Modal ─────────────────────────────────────────────────────────────────────
 
@@ -252,6 +253,7 @@ export const JourneySection: React.FC = () => {
 
   // Scroll reveal
   const sectionRef = useRef<HTMLElement>(null);
+  const revealActive = useSlideReveal(sectionRef);
   const [sectionVisible, setSectionVisible] = useState(false);
 
   // SVG / path
@@ -390,6 +392,8 @@ export const JourneySection: React.FC = () => {
       <section
         id="journey"
         ref={sectionRef}
+        data-slide=""
+        data-active={revealActive}
         className="slide-section relative z-20 w-full pt-20 pb-10 px-6 sm:px-8 lg:px-12 bg-transparent"
       >
         <div className="max-w-7xl mx-auto w-full">

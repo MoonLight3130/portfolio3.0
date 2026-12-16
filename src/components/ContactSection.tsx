@@ -10,12 +10,14 @@ import {
 import { SiGithub } from 'react-icons/si';
 import { portfolioConfig } from '../data/portfolioData';
 import { SectionHeader } from './SectionHeader';
+import { useSlideReveal } from '../hooks/useSlideReveal';
 
 export const ContactSection: React.FC = () => {
   const { contact } = portfolioConfig;
-  const [sectionVisible, setSectionVisible] = useState(false);
+  const [, setSectionVisible] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
+  const revealActive = useSlideReveal(sectionRef);
 
   // Form state
   const [name, setName] = useState('');
@@ -193,6 +195,8 @@ export const ContactSection: React.FC = () => {
     <section
       id="contact"
       ref={sectionRef}
+      data-slide=""
+      data-active={revealActive}
       className="slide-section relative z-20 w-full pt-20 pb-8 px-6 sm:px-8 lg:px-12 bg-transparent"
     >
       <div className="max-w-7xl mx-auto w-full">
@@ -204,26 +208,25 @@ export const ContactSection: React.FC = () => {
         />
 
         {/* 12-Column Contact Grid */}
-        <div
-          className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 transition-all duration-700"
-          style={{
-            opacity: sectionVisible || reducedMotion ? 1 : 0,
-            transform:
-              sectionVisible || reducedMotion
-                ? 'translateY(0)'
-                : 'translateY(24px)',
-          }}
-        >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
           {/* Left: 5 Columns */}
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
-              <p className="font-sans text-sm sm:text-base text-[#F5F2ED]/85 leading-relaxed mb-6">
+              <p
+                data-reveal=""
+                style={{ '--i': 4 } as React.CSSProperties}
+                className="font-sans text-sm sm:text-base text-[#F5F2ED]/85 leading-relaxed mb-6"
+              >
                 I&apos;m open to internships and entry-level roles. Tell me
                 about your project or opportunity and I&apos;ll get back to you.
               </p>
 
               {/* Status Line */}
-              <div className="inline-flex items-center gap-2.5 mb-8 px-3.5 py-2 rounded-full border border-[#F5F2ED]/10 bg-[#111]">
+              <div
+                data-reveal=""
+                style={{ '--i': 6 } as React.CSSProperties}
+                className="inline-flex items-center gap-2.5 mb-8 px-3.5 py-2 rounded-full border border-[#F5F2ED]/10 bg-[#111]"
+              >
                 <span className="relative flex h-2.5 w-2.5">
                   {!reducedMotion && (
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#8B0D1A] opacity-75" />
@@ -237,12 +240,14 @@ export const ContactSection: React.FC = () => {
 
               {/* Contact Rows */}
               <div className="space-y-3 mb-8">
-                {contact.socials.map((item) => {
+                {contact.socials.map((item, sIdx) => {
                   const isEmail = item.label.toLowerCase() === 'email';
                   const href = isEmail ? gmailBaseUrl : item.href;
                   return (
                     <div
                       key={item.label}
+                      data-reveal=""
+                      style={{ '--i': 7 + sIdx } as React.CSSProperties}
                       className="group flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#111] border border-[#F5F2ED]/10 hover:border-[#8B0D1A] transition-all duration-300 hover:-translate-y-0.5"
                     >
                       <a
@@ -281,7 +286,7 @@ export const ContactSection: React.FC = () => {
             </div>
 
             {/* Download & View Resume Buttons */}
-            <div className="flex flex-wrap items-center gap-3">
+            <div data-reveal="" style={{ '--i': 11 } as React.CSSProperties} className="flex flex-wrap items-center gap-3">
               <a
                 href={contact.resumeUrl}
                 download
@@ -306,6 +311,8 @@ export const ContactSection: React.FC = () => {
           {/* Right: 7 Columns (Contact Form Card) */}
           <div className="lg:col-span-7">
             <form
+              data-reveal=""
+              style={{ '--i': 5 } as React.CSSProperties}
               onSubmit={handleSubmit}
               noValidate
               className="rounded-2xl bg-[#111] border border-[#F5F2ED]/10 p-7 shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
@@ -324,7 +331,7 @@ export const ContactSection: React.FC = () => {
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+              <div data-reveal="" style={{ '--i': 7 } as React.CSSProperties} className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
                 {/* Name */}
                 <div>
                   <label
@@ -375,7 +382,7 @@ export const ContactSection: React.FC = () => {
               </div>
 
               {/* Subject (Optional) */}
-              <div className="mb-5">
+              <div data-reveal="" style={{ '--i': 8 } as React.CSSProperties} className="mb-5">
                 <label
                   htmlFor="contact-subject"
                   className="block font-mono text-[11px] uppercase tracking-widest text-[#F5F2ED]/75 mb-2"
@@ -393,7 +400,7 @@ export const ContactSection: React.FC = () => {
               </div>
 
               {/* Message */}
-              <div className="mb-6">
+              <div data-reveal="" style={{ '--i': 9 } as React.CSSProperties} className="mb-6">
                 <label
                   htmlFor="contact-message"
                   className="block font-mono text-[11px] uppercase tracking-widest text-[#F5F2ED]/75 mb-2"
@@ -417,7 +424,7 @@ export const ContactSection: React.FC = () => {
               </div>
 
               {/* Submit + Status */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div data-reveal="" style={{ '--i': 10 } as React.CSSProperties} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <button
                   type="submit"
                   disabled={sending}
@@ -447,7 +454,8 @@ export const ContactSection: React.FC = () => {
         </div>
 
         {/* Footer */}
-        <footer className="mt-10 pt-6 border-t border-[#F5F2ED]/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-[#F5F2ED]/60">
+        <div data-reveal-line="" className="mt-10 w-full h-px bg-[#F5F2ED]/10" />
+        <footer data-reveal="" style={{ '--i': 13 } as React.CSSProperties} className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-[#F5F2ED]/60">
           <span>Vanshika Motwani</span>
           <span>&copy; {currentYear} Vanshika Motwani</span>
           <button

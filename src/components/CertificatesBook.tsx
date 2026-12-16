@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { portfolioConfig, Certificate } from '../data/portfolioData';
 import { SectionHeader } from './SectionHeader';
+import { useSlideReveal } from '../hooks/useSlideReveal';
 
 // ─── Lightbox Portal ────────────────────────────────────────────────────────────
 interface LightboxProps {
@@ -297,6 +298,7 @@ export const CertificatesBook: React.FC = () => {
   const touchStartX = useRef<number | null>(null);
 
   const sectionRef = useRef<HTMLElement>(null);
+  const revealActive = useSlideReveal(sectionRef);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -395,6 +397,8 @@ export const CertificatesBook: React.FC = () => {
     <section
       id="certificates"
       ref={sectionRef}
+      data-slide=""
+      data-active={revealActive}
       className="slide-section relative z-20 w-full py-6 px-6 sm:px-8 lg:px-12 bg-transparent"
     >
       <style>{`
@@ -423,20 +427,23 @@ export const CertificatesBook: React.FC = () => {
         {/* ── DESKTOP / TABLET 3D HARDCOVER BOOK (≥ 768px) ── */}
         <div className="hidden md:flex flex-col items-center relative">
           {/* Background Spotlight & Lighter Halo */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1100px] max-w-[100vw] h-[640px]"
-            style={{
-              background:
-                'radial-gradient(ellipse at 50% 55%, rgba(168,17,31,0.28) 0%, rgba(139,13,26,0.12) 35%, transparent 70%)',
-            }}
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full blur-3xl"
-            style={{ background: 'rgba(245,242,237,0.04)' }}
-          />
+          <div data-reveal="" style={{ '--i': 4 } as React.CSSProperties} className="pointer-events-none absolute inset-0">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1100px] max-w-[100vw] h-[640px]"
+              style={{
+                background:
+                  'radial-gradient(ellipse at 50% 55%, rgba(168,17,31,0.28) 0%, rgba(139,13,26,0.12) 35%, transparent 70%)',
+              }}
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full blur-3xl"
+              style={{ background: 'rgba(245,242,237,0.04)' }}
+            />
+          </div>
 
+          <div data-reveal="" style={{ '--i': 6 } as React.CSSProperties} className="w-full flex justify-center">
           <div
             className="relative w-full max-w-[1100px] h-[480px] lg:h-[520px] flex items-center justify-center"
             style={{
@@ -705,7 +712,8 @@ export const CertificatesBook: React.FC = () => {
           </div>
 
           {/* Controls Bar below the book */}
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-4 relative z-10">
+          </div>
+          <div data-reveal="" style={{ '--i': 8 } as React.CSSProperties} className="mt-7 flex flex-wrap items-center justify-center gap-4 relative z-10">
             <button
               type="button"
               onClick={prevSpread}
@@ -749,6 +757,7 @@ export const CertificatesBook: React.FC = () => {
           </div>
 
           {/* Hint that fades after first turn */}
+          <div data-reveal="" style={{ '--i': 9 } as React.CSSProperties}>
           <p
             className={`mt-3 font-mono text-[11px] uppercase tracking-widest text-[#F5F2ED]/45 transition-opacity duration-500 ${
               hasTurnedOnce ? 'opacity-0 pointer-events-none' : 'opacity-100'
@@ -756,6 +765,7 @@ export const CertificatesBook: React.FC = () => {
           >
             CLICK THE PAGE TO TURN
           </p>
+          </div>
         </div>
 
         {/* ── MOBILE: SINGLE PAGE AT A TIME (< 768px) ── */}
