@@ -111,6 +111,17 @@ export default function SkillsArc() {
   const pauseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastClickTimeRef = useRef<number>(0);
   const touchStartX = useRef<number | null>(null);
+  const hasNudged = useRef(false);
+  const nudgeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const arcContainerRef = useRef<HTMLDivElement>(null);
+
+  const cancelNudge = () => {
+    hasNudged.current = true;
+    if (nudgeTimerRef.current) {
+      clearTimeout(nudgeTimerRef.current);
+      nudgeTimerRef.current = null;
+    }
+  };
 
   const n = allSkills.length;
 
@@ -128,6 +139,7 @@ export default function SkillsArc() {
 
   // Interaction pause helper: resumes 4s after mouse leaves or 4s after last click
   const registerClick = (idx: number) => {
+    cancelNudge();
     const now = Date.now();
     if (now - lastClickTimeRef.current < 400) return; // 400ms debounce
     lastClickTimeRef.current = now;
@@ -142,6 +154,7 @@ export default function SkillsArc() {
   };
 
   const handleMouseEnter = () => {
+    cancelNudge();
     setIsHovered(true);
     if (pauseTimerRef.current) clearTimeout(pauseTimerRef.current);
   };
@@ -164,10 +177,48 @@ export default function SkillsArc() {
     return () => clearInterval(timer);
   }, [isHovered, clickPaused, reduce, n]);
 
+  // One-time nudge on first visit when #skills becomes data-active="true"
+  useEffect(() => {
+    if (reduce || hasNudged.current) return;
+    const slideEl = arcContainerRef.current?.closest('[data-slide]');
+    if (!slideEl) return;
+
+    const triggerNudge = () => {
+      if (hasNudged.current) return;
+      nudgeTimerRef.current = setTimeout(() => {
+        if (!hasNudged.current) {
+          hasNudged.current = true;
+          setActive((prev) => (prev + 1) % n);
+        }
+      }, 1400);
+    };
+
+    if (slideEl.getAttribute('data-active') === 'true') {
+      triggerNudge();
+      return () => {
+        if (nudgeTimerRef.current) clearTimeout(nudgeTimerRef.current);
+      };
+    }
+
+    const observer = new MutationObserver(() => {
+      if (slideEl.getAttribute('data-active') === 'true') {
+        triggerNudge();
+        observer.disconnect();
+      }
+    });
+    observer.observe(slideEl, { attributes: true, attributeFilter: ['data-active'] });
+
+    return () => {
+      observer.disconnect();
+      if (nudgeTimerRef.current) clearTimeout(nudgeTimerRef.current);
+    };
+  }, [reduce, n]);
+
   // Clean up timer on unmount
   useEffect(() => {
     return () => {
       if (pauseTimerRef.current) clearTimeout(pauseTimerRef.current);
+      if (nudgeTimerRef.current) clearTimeout(nudgeTimerRef.current);
     };
   }, []);
 
