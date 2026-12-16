@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { SiGithub } from 'react-icons/si';
 import { portfolioConfig } from '../data/portfolioData';
+import { SectionHeader } from './SectionHeader';
 
 export const ContactSection: React.FC = () => {
   const { contact } = portfolioConfig;
@@ -194,30 +195,13 @@ export const ContactSection: React.FC = () => {
       ref={sectionRef}
       className="slide-section relative z-20 w-full pt-20 pb-8 px-6 sm:px-8 lg:px-12 bg-transparent"
     >
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-7xl mx-auto w-full">
         {/* Section Header */}
-        <div
-          className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 pb-4 border-b border-[#F5F2ED]/10 transition-all duration-700"
-          style={{
-            opacity: sectionVisible || reducedMotion ? 1 : 0,
-            transform:
-              sectionVisible || reducedMotion
-                ? 'translateY(0)'
-                : 'translateY(24px)',
-          }}
-        >
-          <div>
-            <span className="font-mono text-xs uppercase tracking-widest text-[#E03A4E] font-semibold block mb-2">
-              06. CONTACT
-            </span>
-            <h2 className="font-display font-black text-5xl sm:text-6xl lg:text-7xl tracking-tight uppercase text-[#F5F2ED] leading-none">
-              LET&apos;S WORK TOGETHER
-            </h2>
-          </div>
-          <p className="font-mono text-xs text-[#F5F2ED]/50 max-w-sm sm:text-right mt-4 sm:mt-0 uppercase tracking-wider">
-            Open to internships &amp; entry-level roles
-          </p>
-        </div>
+        <SectionHeader
+          label="06. CONTACT"
+          title="LET'S WORK TOGETHER"
+          caption="Open to internships & entry-level roles"
+        />
 
         {/* 12-Column Contact Grid */}
         <div
@@ -356,7 +340,7 @@ export const ContactSection: React.FC = () => {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Your name"
-                    className="w-full rounded-xl bg-[#0B0B0B] border border-[#F5F2ED]/10 px-4 py-3 text-sm text-[#F5F2ED] placeholder:text-[#F5F2ED]/30 focus:outline-none focus:border-[#8B0D1A] focus:shadow-[0_0_14px_rgba(139,13,26,0.3)] transition-all"
+                    className="w-full rounded-xl bg-[#0B0B0B] border border-[#F5F2ED]/10 px-4 py-3 text-base sm:text-sm text-[#F5F2ED] placeholder:text-[#F5F2ED]/30 focus:outline-none focus:border-[#8B0D1A] focus:shadow-[0_0_14px_rgba(139,13,26,0.3)] transition-all"
                   />
                   {errors.name && (
                     <p className="mt-1.5 font-mono text-[11px] text-[#E03A4E]">
@@ -380,7 +364,7 @@ export const ContactSection: React.FC = () => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full rounded-xl bg-[#0B0B0B] border border-[#F5F2ED]/10 px-4 py-3 text-sm text-[#F5F2ED] placeholder:text-[#F5F2ED]/30 focus:outline-none focus:border-[#8B0D1A] focus:shadow-[0_0_14px_rgba(139,13,26,0.3)] transition-all"
+                    className="w-full rounded-xl bg-[#0B0B0B] border border-[#F5F2ED]/10 px-4 py-3 text-base sm:text-sm text-[#F5F2ED] placeholder:text-[#F5F2ED]/30 focus:outline-none focus:border-[#8B0D1A] focus:shadow-[0_0_14px_rgba(139,13,26,0.3)] transition-all"
                   />
                   {errors.email && (
                     <p className="mt-1.5 font-mono text-[11px] text-[#E03A4E]">

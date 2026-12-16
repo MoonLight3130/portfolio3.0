@@ -7,6 +7,7 @@ import React, {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { portfolioConfig, JourneyEntry } from '../data/portfolioData';
+import { SectionHeader } from './SectionHeader';
 
 // ─── Modal ─────────────────────────────────────────────────────────────────────
 
@@ -391,29 +392,14 @@ export const JourneySection: React.FC = () => {
         ref={sectionRef}
         className="slide-section relative z-20 w-full pt-20 pb-10 px-6 sm:px-8 lg:px-12 bg-transparent"
       >
-        <div className="max-w-7xl mx-auto">
+        <div className="max-w-7xl mx-auto w-full">
 
           {/* Section Header */}
-          <div
-            className="flex flex-col sm:flex-row sm:items-end justify-between mb-16 pb-6 border-b border-[#F5F2ED]/10 transition-all duration-700"
-            style={{
-              opacity: sectionVisible ? 1 : 0,
-              transform: sectionVisible ? 'translateY(0)' : 'translateY(24px)',
-              ...(reducedMotion ? { opacity: 1, transform: 'none' } : {}),
-            }}
-          >
-            <div>
-              <span className="font-mono text-xs uppercase tracking-widest text-[#E03A4E] font-semibold block mb-2">
-                03. JOURNEY
-              </span>
-              <h2 className="font-display font-black text-5xl sm:text-6xl lg:text-7xl tracking-tight uppercase text-[#F5F2ED] leading-none">
-                MY JOURNEY
-              </h2>
-            </div>
-            <p className="font-mono text-xs text-[#F5F2ED]/50 max-w-xs sm:text-right mt-4 sm:mt-0 uppercase tracking-wider">
-              Five milestones that shaped who I am today
-            </p>
-          </div>
+          <SectionHeader
+            label="03. JOURNEY"
+            title="MY JOURNEY"
+            caption="EDUCATION & MILESTONES"
+          />
 
           {/* ── DESKTOP / TABLET: Wavy SVG Timeline (≥ 768px) ── */}
           <div className="hidden md:block">

@@ -1,3 +1,5 @@
+export const SITE_URL = 'https://vanshika-portfolio.vercel.app';
+
 export interface Project {
   id: string;
   number: string;
@@ -615,6 +617,78 @@ export const portfolioConfig = {
       covers: ['Top 20', 'Hackathon', 'Innovation', 'Collaboration']
     },
     {
+      id: 'oracle',
+      title: 'Oracle Certified Foundations Associate, Agentic AI',
+      issuer: 'Oracle University',
+      date: '28 July 2026',
+      category: 'CERTIFICATION',
+      image: '/assets/certificates/oracle.webp',
+      verifyUrl: '',
+      description:
+        'Recognised by Oracle Corporation as an Agentic AI Certified Foundations Associate. Certificate of Recognition dated 28 July 2026.',
+      covers: ['Agentic AI', 'Oracle Certified', 'Foundations']
+    },
+    {
+      id: 'qskill',
+      title: 'Frontend Development Internship, QSkill',
+      issuer: 'QSkill (SR India)',
+      date: '1 May 2026 - 1 July 2026',
+      category: 'INTERNSHIP',
+      image: '/assets/certificates/qskill.webp',
+      verifyUrl: '',
+      description:
+        'Certificate of Completion for the QSkill On-Site internship program in Front-End Development, from 1 May 2026 to 1 July 2026. Certificate dated 5 July 2026.',
+      covers: ['Front-End Development', 'Internship']
+    },
+    {
+      id: 'nptel-marketing',
+      title: 'Marketing Analytics',
+      issuer: 'NPTEL, IIT Kharagpur',
+      date: 'Jan - Apr 2026',
+      category: 'COURSE',
+      image: '/assets/certificates/nptel-marketing.webp',
+      verifyUrl: '',
+      description:
+        'Elite NPTEL Online Certification for the 12-week course Marketing Analytics, with a consolidated score of 98% (online assignments 24.69/25, proctored exam 73.5/75). Funded by the MoE, Govt. of India.',
+      covers: ['Marketing Analytics', '98%', 'Elite', '12 weeks']
+    },
+    {
+      id: 'nptel-ml',
+      title: 'Introduction to Machine Learning',
+      issuer: 'NPTEL, IIT Madras',
+      date: 'Jan - Apr 2025',
+      category: 'COURSE',
+      image: '/assets/certificates/nptel-ml.webp',
+      verifyUrl: '',
+      description:
+        'Elite NPTEL Online Certification for the 12-week course Introduction to Machine Learning, with a consolidated score of 77% (online assignments 23.06/25, proctored exam 53.63/75). Funded by the MoE, Govt. of India.',
+      covers: ['Machine Learning', '77%', 'Elite', '12 weeks']
+    },
+    {
+      id: 'hackerrank-ps',
+      title: 'Problem Solving (Basic), HackerRank',
+      issuer: 'HackerRank',
+      date: '5 May 2024',
+      category: 'CERTIFICATION',
+      image: '/assets/certificates/hackerrank-ps.webp',
+      verifyUrl: '',
+      description:
+        'Certificate of Accomplishment for passing the HackerRank skill certification test in Problem Solving (Basic), earned on 5 May 2024.',
+      covers: ['Problem Solving', 'Algorithms']
+    },
+    {
+      id: 'hackerrank-python',
+      title: 'Python (Basic), HackerRank',
+      issuer: 'HackerRank',
+      date: '7 May 2024',
+      category: 'CERTIFICATION',
+      image: '/assets/certificates/hackerrank-python.webp',
+      verifyUrl: '',
+      description:
+        'Certificate of Accomplishment for passing the HackerRank skill certification test in Python (Basic), earned on 7 May 2024.',
+      covers: ['Python']
+    },
+    {
       id: 'adviitya24',
       title: "AdVITya'24 Sports Fest, Football",
       issuer: 'VIT Bhopal University',
@@ -658,7 +732,7 @@ export const portfolioConfig = {
       role: 'Frontend Developer Intern',
       company: 'QSkill',
       type: 'INTERNSHIP',
-      dates: 'Jun 2026 - Aug 2026',
+      dates: 'May 2026 - Jul 2026',
       bullets: [
         'Developed and shipped responsive React.js applications, owning end-to-end integration of REST APIs and client-side routing.',
         'Independently built reusable UI components through Git-based workflows.'

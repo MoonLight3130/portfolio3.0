@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { portfolioConfig, ExperienceItem } from '../data/portfolioData';
+import { SectionHeader } from './SectionHeader';
 
 // ─── Experience Detail Modal ──────────────────────────────────────────────────
 interface ExperienceModalProps {
@@ -280,21 +281,13 @@ export const ExperienceSection: React.FC = () => {
           to { opacity: 1; }
         }
       `}</style>
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-7xl mx-auto w-full">
         {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 pb-5 border-b border-[#F5F2ED]/10">
-          <div>
-            <span className="font-mono text-xs uppercase tracking-widest text-[#E03A4E] font-semibold block mb-2">
-              04. EXPERIENCE
-            </span>
-            <h2 className="font-display font-black text-5xl sm:text-6xl lg:text-7xl tracking-tight uppercase text-[#F5F2ED] leading-none">
-              EXPERIENCE
-            </h2>
-          </div>
-          <p className="font-mono text-xs text-[#F5F2ED]/50 max-w-sm sm:text-right mt-4 sm:mt-0 uppercase tracking-wider">
-            Internships &amp; campus leadership
-          </p>
-        </div>
+        <SectionHeader
+          label="04. EXPERIENCE"
+          title="EXPERIENCE"
+          caption="Internships & campus leadership"
+        />
 
         {/* Timeline Container (observed for restartable animation) */}
         <div ref={timelineRef}>

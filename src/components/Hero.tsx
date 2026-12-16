@@ -188,7 +188,7 @@ export const Hero: React.FC = () => {
   return (
     <section
       id="hero"
-      className="slide-section relative min-h-screen w-full flex flex-col justify-between pt-16 pb-12 px-6 sm:px-8 lg:px-12 overflow-hidden bg-[#0B0B0B]"
+      className="slide-section relative min-h-[100dvh] w-full flex flex-col justify-between pt-16 pb-12 px-6 sm:px-8 lg:px-12 overflow-hidden bg-[#0B0B0B]"
     >
       {/* 1. GIANT BACKGROUND DISPLAY TEXT: "VANSHIKA" (z-0, behind portrait and left text) */}
       <div

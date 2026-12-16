@@ -7,6 +7,7 @@ import { JourneySection } from './components/JourneySection';
 import { ExperienceSection } from './components/ExperienceSection';
 import { CertificatesBook } from './components/CertificatesBook';
 import { ContactSection } from './components/ContactSection';
+import { AiBuddy } from './components/AiBuddy';
 import { BackgroundFX } from './components/BackgroundFX';
 import { CustomCursor } from './components/CustomCursor';
 
@@ -117,6 +118,7 @@ export const App: React.FC = () => {
         <CertificatesBook />
         <ContactSection />
       </main>
+      <AiBuddy />
     </div>
   );
 };

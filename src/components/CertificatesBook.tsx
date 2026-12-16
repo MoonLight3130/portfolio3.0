@@ -10,6 +10,7 @@ import {
   Award,
 } from 'lucide-react';
 import { portfolioConfig, Certificate } from '../data/portfolioData';
+import { SectionHeader } from './SectionHeader';
 
 // ─── Lightbox Portal ────────────────────────────────────────────────────────────
 interface LightboxProps {
@@ -288,7 +289,7 @@ export const CertificatesBook: React.FC = () => {
   const [turnedLeaves, setTurnedLeaves] = useState(0);
   const [hasTurnedOnce, setHasTurnedOnce] = useState(false);
   const [lightboxCert, setLightboxCert] = useState<Certificate | null>(null);
-  const [sectionVisible, setSectionVisible] = useState(false);
+  const [, setSectionVisible] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   // Mobile single-page state: 0 = closed, 1..(2*n) = pages, 2*n+1 = end
@@ -406,28 +407,13 @@ export const CertificatesBook: React.FC = () => {
           50% { box-shadow: 0 40px 80px rgba(0,0,0,0.7), 0 30px 120px rgba(139,13,26,0.45), 0 0 24px 1px rgba(201,169,106,0.45); }
         }
       `}</style>
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-7xl mx-auto w-full">
         {/* Section Header */}
-        <div
-          className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 pb-4 border-b border-[#F5F2ED]/10 transition-all duration-700"
-          style={{
-            opacity: sectionVisible ? 1 : 0,
-            transform: sectionVisible ? 'translateY(0)' : 'translateY(24px)',
-            ...(reducedMotion ? { opacity: 1, transform: 'none' } : {}),
-          }}
-        >
-          <div>
-            <span className="font-mono text-xs uppercase tracking-widest text-[#E03A4E] font-semibold block mb-2">
-              05. CERTIFICATES
-            </span>
-            <h2 className="font-display font-black text-5xl sm:text-6xl lg:text-7xl tracking-tight uppercase text-[#F5F2ED] leading-none">
-              CERTIFICATES
-            </h2>
-          </div>
-          <p className="font-mono text-xs text-[#F5F2ED]/50 max-w-sm sm:text-right mt-4 sm:mt-0 uppercase tracking-wider">
-            Verified participation, achievements &amp; community service
-          </p>
-        </div>
+        <SectionHeader
+          label="05. CERTIFICATES"
+          title="CERTIFICATES"
+          caption="CERTIFICATIONS, COURSES, ACHIEVEMENTS & COMMUNITY SERVICE"
+        />
 
         {/* Screen-reader live region */}
         <div className="sr-only" aria-live="polite">
