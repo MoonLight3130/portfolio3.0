@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://vanshika-portfolio.vercel.app';
+export const SITE_URL = 'https://vanshika-portfolio-hntx.onrender.com';
 
 export interface Project {
   id: string;
