@@ -794,6 +794,13 @@ export const portfolioConfig = {
         external: true
       }
     ]
+  },
+
+  closing: {
+    name: 'Vanshika Motwani',
+    headline: 'Reliable by design. Intelligent by choice.',
+    subline: 'Full-Stack Developer · VIT Bhopal',
+    instagram: 'https://www.instagram.com/vanshiiii_11/?hl=en'
   }
 };
 

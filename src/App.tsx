@@ -7,6 +7,7 @@ import { JourneySection } from './components/JourneySection';
 import { ExperienceSection } from './components/ExperienceSection';
 import { CertificatesBook } from './components/CertificatesBook';
 import { ContactSection } from './components/ContactSection';
+import { ClosingSection } from './components/ClosingSection';
 import { AiBuddy } from './components/AiBuddy';
 import { BackgroundFX } from './components/BackgroundFX';
 import { CustomCursor } from './components/CustomCursor';
@@ -21,6 +22,7 @@ const SLIDES = [
   { id: 'experience', label: 'Experience' },
   { id: 'certificates', label: 'Certificates' },
   { id: 'contact', label: 'Contact' },
+  { id: 'closing', label: 'Closing' },
 ];
 
 export const App: React.FC = () => {
@@ -117,6 +119,7 @@ export const App: React.FC = () => {
         <ExperienceSection />
         <CertificatesBook />
         <ContactSection />
+        <ClosingSection />
       </main>
       <AiBuddy />
     </div>

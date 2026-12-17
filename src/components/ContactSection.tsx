@@ -5,7 +5,6 @@ import {
   Code2,
   Download,
   ArrowRight,
-  ArrowUp,
 } from 'lucide-react';
 import { SiGithub } from 'react-icons/si';
 import { portfolioConfig } from '../data/portfolioData';
@@ -181,15 +180,6 @@ export const ContactSection: React.FC = () => {
       }
     }
   };
-
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: reducedMotion ? 'auto' : 'smooth',
-    });
-  };
-
-  const currentYear = new Date().getFullYear();
 
   return (
     <section
@@ -453,21 +443,6 @@ export const ContactSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Footer */}
-        <div data-reveal-line="" className="mt-10 w-full h-px bg-[#F5F2ED]/10" />
-        <footer data-reveal="" style={{ '--i': 13 } as React.CSSProperties} className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-[#F5F2ED]/60">
-          <span>Vanshika Motwani</span>
-          <span>&copy; {currentYear} Vanshika Motwani</span>
-          <button
-            type="button"
-            onClick={scrollToTop}
-            aria-label="Back to top"
-            className="inline-flex items-center gap-1.5 uppercase tracking-widest hover:text-[#F5F2ED] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E] cursor-pointer"
-          >
-            BACK TO TOP
-            <ArrowUp className="w-3.5 h-3.5" />
-          </button>
-        </footer>
       </div>
     </section>
   );
