@@ -13,15 +13,18 @@ export function useSlideReveal(ref: RefObject<HTMLElement | null>): boolean {
     const el = ref.current;
     if (!el) return;
 
+    const isMobile = window.innerWidth < 1024;
+    const enterRatio = isMobile ? 0.12 : 0.4;
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.intersectionRatio >= 0.4) {
+        if (entry.intersectionRatio >= enterRatio) {
           setActive(true);
         } else if (entry.intersectionRatio === 0) {
           setActive(false);
         }
       },
-      { threshold: [0, 0.4] }
+      { threshold: [0, enterRatio] }
     );
 
     observer.observe(el);

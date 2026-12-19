@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { portfolioConfig } from '../data/portfolioData';
 import { Menu, X, ArrowUpRight, Sparkles } from 'lucide-react';
 
@@ -40,6 +41,20 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiBuddy }) => {
     };
   }, []);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [mobileMenuOpen]);
+
   const navLinks = [
     { label: 'Work', href: '#work', id: 'work' },
     { label: 'Skills', href: '#skills', id: 'skills' },
@@ -59,10 +74,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiBuddy }) => {
   };
 
   return (
+    <>
     <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        scrolled
-          ? 'bg-[#0B0B0B]/85 backdrop-blur-md border-b border-[#F5F2ED]/10 py-3 shadow-[0_4px_30px_rgba(0,0,0,0.8)]'
+      className={`fixed top-0 left-0 right-0 transition-all duration-300 ${
+        mobileMenuOpen ? 'z-[960]' : 'z-40'
+      } ${
+        scrolled || mobileMenuOpen
+          ? 'bg-[#0B0B0B]/95 backdrop-blur-md border-b border-[#F5F2ED]/10 py-3 shadow-[0_4px_30px_rgba(0,0,0,0.8)]'
           : 'bg-transparent py-5'
       }`}
     >
@@ -70,6 +88,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiBuddy }) => {
         {/* Left: Micro Headline */}
         <a
           href="#hero"
+          onClick={(e) => handleNavClick(e, '#hero')}
           className="flex flex-col group text-left tracking-wider"
           aria-label="Haran Santhosh - Home"
         >
@@ -128,65 +147,82 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiBuddy }) => {
 
           {/* Mobile Menu Button */}
           <button
+            type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-[#F5F2ED] hover:text-[#8B0D1A] transition-colors focus:outline-none"
-            aria-label="Toggle Navigation Menu"
+            className="md:hidden p-2 -mr-2 rounded-lg text-[#F5F2ED] hover:text-[#E03A4E] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E]"
+            aria-label={mobileMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </div>
+    </header>
 
-      {/* Full-screen Mobile Menu */}
-      {mobileMenuOpen && (
-        <div className="md:hidden fixed inset-0 top-[65px] bg-[#0B0B0B]/98 backdrop-blur-xl border-t border-[#F5F2ED]/10 p-8 flex flex-col justify-between z-50 animate-fadeIn">
-          <div className="flex flex-col gap-6 pt-6">
-            <span className="text-xs font-mono text-[#8B0D1A] tracking-widest uppercase">
-              Navigation
-            </span>
-            {navLinks.map((link) => (
+    {/* Full-screen Mobile Menu (portaled to body so header backdrop-blur doesn't trap fixed positioning) */}
+    {mobileMenuOpen && createPortal(
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile Navigation"
+        className="md:hidden fixed inset-0 z-[950] bg-[#0B0B0B]/98 backdrop-blur-xl pt-24 pb-20 px-6 sm:px-8 flex flex-col justify-between overflow-y-auto"
+      >
+        <div className="flex flex-col gap-4 sm:gap-6">
+          <span className="text-xs font-mono text-[#E03A4E] tracking-widest uppercase">
+            Navigation
+          </span>
+          {navLinks.map((link) => {
+            const isActive =
+              activeSection === link.id ||
+              (link.id === 'work' && activeSection === 'work-2');
+            return (
               <a
                 key={link.id}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
-                className="text-3xl font-display uppercase tracking-wider text-[#F5F2ED] hover:text-[#8B0D1A] transition-colors flex items-center justify-between py-2 border-b border-[#F5F2ED]/5"
+                className={`text-3xl font-display uppercase tracking-wider transition-colors flex items-center justify-between py-2.5 border-b border-[#F5F2ED]/10 ${
+                  isActive ? 'text-[#E03A4E]' : 'text-[#F5F2ED] hover:text-[#E03A4E]'
+                }`}
               >
                 <span>{link.label}</span>
                 <span className="text-xs font-mono text-[#8B0D1A]">0{navLinks.indexOf(link) + 1}</span>
               </a>
-            ))}
-            {onOpenAiBuddy && (
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenAiBuddy();
-                }}
-                className="mt-2 flex items-center justify-center gap-2 py-3 rounded-lg border border-[#8B0D1A] bg-[#8B0D1A]/15 text-[#F5F2ED] font-mono text-sm tracking-wider uppercase"
-              >
-                <Sparkles className="w-4 h-4 text-[#8B0D1A]" />
-                <span>Chat with AI Buddy</span>
-              </button>
-            )}
-          </div>
+            );
+          })}
+          {onOpenAiBuddy && (
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenAiBuddy();
+              }}
+              className="mt-2 flex items-center justify-center gap-2 py-3 rounded-lg border border-[#8B0D1A] bg-[#8B0D1A]/15 text-[#F5F2ED] font-mono text-sm tracking-wider uppercase"
+            >
+              <Sparkles className="w-4 h-4 text-[#8B0D1A]" />
+              <span>Chat with AI Buddy</span>
+            </button>
+          )}
+        </div>
 
-          <div className="pt-8 border-t border-[#F5F2ED]/10 flex flex-col gap-3">
-            <span className="text-xs font-mono text-[#F5F2ED]/50 uppercase">Connect Directly</span>
-            <div className="flex gap-6 text-sm font-mono text-[#F5F2ED]">
-              <a href={portfolioConfig.urls.github} target="_blank" rel="noreferrer" className="hover:text-[#8B0D1A]">
-                GitHub
-              </a>
-              <a href={portfolioConfig.urls.linkedin} target="_blank" rel="noreferrer" className="hover:text-[#8B0D1A]">
-                LinkedIn
-              </a>
-              {portfolioConfig.urls.leetcode && (
-              <a href={portfolioConfig.urls.leetcode} target="_blank" rel="noreferrer" className="hover:text-[#8B0D1A]">
+        <div className="pt-8 mt-8 border-t border-[#F5F2ED]/10 flex flex-col gap-3">
+          <span className="text-xs font-mono text-[#F5F2ED]/50 uppercase">Connect Directly</span>
+          <div className="flex flex-wrap gap-6 text-sm font-mono text-[#F5F2ED]">
+            <a href={portfolioConfig.urls.github} target="_blank" rel="noreferrer" className="hover:text-[#E03A4E]">
+              GitHub
+            </a>
+            <a href={portfolioConfig.urls.linkedin} target="_blank" rel="noreferrer" className="hover:text-[#E03A4E]">
+              LinkedIn
+            </a>
+            {portfolioConfig.urls.leetcode && (
+              <a href={portfolioConfig.urls.leetcode} target="_blank" rel="noreferrer" className="hover:text-[#E03A4E]">
                 LeetCode
               </a>
-              )}
-            </div>
+            )}
           </div>
         </div>
-      )}
-    </header>
+      </div>,
+      document.body
+    )}
+    </>
   );
 };

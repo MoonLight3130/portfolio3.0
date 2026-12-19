@@ -129,6 +129,8 @@ export default function SkillsArc() {
   const [isHovered, setIsHovered] = useState(false);
   const [clickPaused, setClickPaused] = useState(false);
   const [R, setR] = useState(380);
+  const [fitScale, setFitScale] = useState(1);
+  const arcWrapRef = useRef<HTMLDivElement>(null);
 
   const pauseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastClickTimeRef = useRef<number>(0);
@@ -158,6 +160,25 @@ export default function SkillsArc() {
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
+
+  const small = R < 200;
+  const size = small ? 52 : 72;
+  const W = R * 2 + (small ? 96 : 180);
+
+  // Scale the fixed-size arc canvas down when the container is narrower than W
+  // (e.g. 320px phones), instead of clipping the outer orbs.
+  useEffect(() => {
+    const el = arcWrapRef.current;
+    if (!el) return;
+    const update = () => {
+      const available = el.clientWidth;
+      setFitScale(available > 0 ? Math.min(1, available / W) : 1);
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [W]);
 
   // Interaction pause helper: resumes 4s after mouse leaves or 4s after last click
   const registerClick = (idx: number) => {
@@ -252,21 +273,19 @@ export default function SkillsArc() {
     }
   };
 
-  const small = R < 200;
-  const size = small ? 52 : 72;
-  const W = R * 2 + (small ? 60 : 160);
-  const centerY = R + (small ? 35 : 45);
+  const centerY = R + (small ? 52 : 55);
 
   // Concentric arc radii & trimmed height to keep ~40px between description and tabs
   const R_inner = small ? R * 0.62 : R * 0.68;
   const centerContentTop = centerY - R_inner + (small ? 14 : 24);
-  const H = centerY + (small ? 85 : 70);
+  const H = centerY + (small ? 130 : 75);
 
   const activeSkill = allSkills[active] || allSkills[0];
   const CenterIcon = skillIconMap[activeSkill?.name] || Database;
 
   return (
     <div
+      ref={arcWrapRef}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onKeyDown={(e) => {
@@ -298,6 +317,7 @@ export default function SkillsArc() {
       style={{
         position: 'relative',
         margin: '0 auto',
+        width: '100%',
         maxWidth: W,
         userSelect: 'none'
       }}
@@ -390,6 +410,13 @@ export default function SkillsArc() {
           box-shadow: 0 0 16px rgba(139, 13, 26, 0.35);
         }
 
+        @media (max-width: 767px) {
+          .arc-tab {
+            padding: 6px 12px;
+            font-size: 11px;
+          }
+        }
+
         @media (prefers-reduced-motion: reduce) {
           .orb-inner { animation: none !important; }
           .arc-orb { transition: none !important; }
@@ -404,7 +431,7 @@ export default function SkillsArc() {
           left: '50%',
           top: centerY - R * 0.45,
           transform: 'translate(-50%, -50%)',
-          width: Math.min(W, 780),
+          width: `min(${Math.min(W, 780)}px, 100%)`,
           height: R * 1.1,
           background: 'radial-gradient(ellipse at center, rgba(139, 13, 26, 0.18) 0%, transparent 70%)',
           pointerEvents: 'none',
@@ -412,8 +439,9 @@ export default function SkillsArc() {
         }}
       />
 
-      {/* Arc Canvas */}
-      <div style={{ position: 'relative', height: H, width: W }}>
+      {/* Arc Canvas — scaled down via transform when container is narrower than W */}
+      <div style={{ position: 'relative', height: H * fitScale, width: '100%', display: 'flex', justifyContent: 'center', overflow: 'hidden' }}>
+      <div style={{ position: 'relative', height: H, width: W, flexShrink: 0, transform: `scale(${fitScale})`, transformOrigin: 'top center' }}>
         {/* Concentric Arc Lines */}
         <svg
           width={W}
@@ -530,7 +558,7 @@ export default function SkillsArc() {
             top: centerContentTop,
             transform: 'translateX(-50%)',
             textAlign: 'center',
-            width: Math.min(460, W - 40),
+            width: small ? Math.min(280, W - 60) : Math.min(460, W - 40),
             zIndex: 15,
             pointerEvents: 'none'
           }}
@@ -595,13 +623,14 @@ export default function SkillsArc() {
               className="font-sans text-xs sm:text-sm text-[#F5F2ED]/85 leading-relaxed"
               style={{
                 marginTop: 6,
-                maxWidth: 420
+                maxWidth: small ? 240 : 420
               }}
             >
               {activeSkill?.desc}
             </p>
           </div>
         </div>
+      </div>
       </div>
 
       {/* Category Tabs below the arc acting as shortcuts */}

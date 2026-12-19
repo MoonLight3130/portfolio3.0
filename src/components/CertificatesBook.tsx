@@ -163,12 +163,14 @@ const CertificateImagePage: React.FC<ImagePageProps> = ({
           className="group relative w-full max-h-full rounded-lg border border-[#C9A96A] bg-[#F3EBDD] p-1.5 flex items-center justify-center overflow-hidden shadow-[0_8px_24px_rgba(0,0,0,0.16)] transition-all duration-300 hover:border-[#8B0D1A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B0D1A]"
         >
           {!imgError ? (
-            <img
-              src={cert.image}
-              alt={`${cert.title} certificate`}
-              onError={() => setImgError(true)}
-              className="w-full h-auto max-h-full object-contain rounded block"
-            />
+              <img
+                src={cert.image}
+                alt={`${cert.title} certificate`}
+                onError={() => setImgError(true)}
+                loading="eager"
+                decoding="async"
+                className="w-full h-auto max-h-full object-contain rounded block"
+              />
           ) : (
             <div className="flex flex-col items-center justify-center text-center px-4 py-8">
               <Award className="w-8 h-8 text-[#8B0D1A] mb-2" />
@@ -296,6 +298,23 @@ export const CertificatesBook: React.FC = () => {
   // Mobile single-page state: 0 = closed, 1..(2*n) = pages, 2*n+1 = end
   const [mobilePage, setMobilePage] = useState(0);
   const touchStartX = useRef<number | null>(null);
+  const isFlippingRef = useRef(false);
+  const flipTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const lockFlip = useCallback(() => {
+    if (reducedMotion) return;
+    isFlippingRef.current = true;
+    if (flipTimerRef.current) clearTimeout(flipTimerRef.current);
+    flipTimerRef.current = setTimeout(() => {
+      isFlippingRef.current = false;
+    }, 900);
+  }, [reducedMotion]);
+
+  useEffect(() => {
+    return () => {
+      if (flipTimerRef.current) clearTimeout(flipTimerRef.current);
+    };
+  }, []);
 
   const sectionRef = useRef<HTMLElement>(null);
   const revealActive = useSlideReveal(sectionRef);
@@ -325,24 +344,32 @@ export const CertificatesBook: React.FC = () => {
   }, []);
 
   const openBook = useCallback(() => {
+    if (isFlippingRef.current || turnedLeaves !== 0) return;
+    lockFlip();
     setTurnedLeaves(1);
     setMobilePage(1);
-  }, []);
+  }, [lockFlip, turnedLeaves]);
 
   const closeBook = useCallback(() => {
+    if (isFlippingRef.current || turnedLeaves === 0) return;
+    lockFlip();
     setTurnedLeaves(0);
     setMobilePage(0);
-  }, []);
+  }, [lockFlip, turnedLeaves]);
 
   const nextSpread = useCallback(() => {
+    if (isFlippingRef.current || turnedLeaves >= n + 1) return;
+    lockFlip();
     setHasTurnedOnce(true);
     setTurnedLeaves((prev) => Math.min(prev + 1, n + 1));
-  }, [n]);
+  }, [lockFlip, turnedLeaves, n]);
 
   const prevSpread = useCallback(() => {
+    if (isFlippingRef.current || turnedLeaves <= 0) return;
+    lockFlip();
     setHasTurnedOnce(true);
     setTurnedLeaves((prev) => Math.max(prev - 1, 0));
-  }, []);
+  }, [lockFlip, turnedLeaves]);
 
   const nextMobilePage = useCallback(() => {
     setHasTurnedOnce(true);
@@ -391,7 +418,7 @@ export const CertificatesBook: React.FC = () => {
 
   const flipTransition = reducedMotion
     ? 'none'
-    : 'transform 900ms cubic-bezier(.645,.045,.355,1)';
+    : 'transform 900ms cubic-bezier(.645,.045,.355,1), z-index 0ms linear 450ms';
 
   return (
     <section
@@ -399,7 +426,7 @@ export const CertificatesBook: React.FC = () => {
       ref={sectionRef}
       data-slide=""
       data-active={revealActive}
-      className="slide-section relative z-20 w-full py-6 px-6 sm:px-8 lg:px-12 bg-transparent"
+      className="slide-section relative z-20 w-full py-12 sm:py-16 lg:py-6 px-6 sm:px-8 lg:px-12 bg-transparent"
     >
       <style>{`
         @keyframes certBookFloat {
@@ -448,10 +475,6 @@ export const CertificatesBook: React.FC = () => {
             className="relative w-full max-w-[1100px] h-[480px] lg:h-[520px] flex items-center justify-center"
             style={{
               perspective: '2000px',
-              animation:
-                turnedLeaves === 0 && !reducedMotion
-                  ? 'certBookFloat 6s ease-in-out infinite'
-                  : 'none',
             }}
           >
             {/* Table Reflection Line & Shadow */}
@@ -505,6 +528,7 @@ export const CertificatesBook: React.FC = () => {
                 className="absolute top-0 right-0 w-1/2 h-full rounded-r-xl border border-[#C9A96A]/25"
                 style={{
                   zIndex: 0,
+                  transform: 'translateZ(0px)',
                   background:
                     'linear-gradient(145deg, #A8111F 0%, #8B0D1A 45%, #5E0912 100%)',
                   boxShadow:
@@ -516,13 +540,16 @@ export const CertificatesBook: React.FC = () => {
               {(() => {
                 const isTurned = turnedLeaves > 0;
                 const zIndex = isTurned ? 1 : n + 2;
+                const zDepth = (n + 2) * 2;
                 return (
                   <div
                     className="absolute top-0 right-0 w-1/2 h-full"
                     style={{
                       transformOrigin: 'left center',
                       transformStyle: 'preserve-3d',
-                      transform: isTurned ? 'rotateY(-180deg)' : 'rotateY(0deg)',
+                      transform: isTurned
+                        ? `rotateY(-180deg) translateZ(${zDepth}px)`
+                        : `rotateY(0deg) translateZ(${zDepth}px)`,
                       transition: flipTransition,
                       zIndex,
                     }}
@@ -532,9 +559,12 @@ export const CertificatesBook: React.FC = () => {
                       type="button"
                       onClick={openBook}
                       aria-label="Open book"
+                      tabIndex={isTurned ? -1 : 0}
                       className="absolute inset-0 w-full h-full rounded-r-xl flex flex-col items-center justify-center p-10 text-center cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E] overflow-hidden"
                       style={{
                         backfaceVisibility: 'hidden',
+                        WebkitBackfaceVisibility: 'hidden',
+                        pointerEvents: isTurned ? 'none' : 'auto',
                         background:
                           'linear-gradient(145deg, #A8111F 0%, #8B0D1A 45%, #5E0912 100%)',
                         boxShadow:
@@ -616,7 +646,9 @@ export const CertificatesBook: React.FC = () => {
                       className="absolute inset-0 w-full h-full rounded-l-xl overflow-hidden cursor-pointer border border-[#1A1A1A]/15"
                       style={{
                         backfaceVisibility: 'hidden',
+                        WebkitBackfaceVisibility: 'hidden',
                         transform: 'rotateY(180deg)',
+                        pointerEvents: isTurned ? 'auto' : 'none',
                       }}
                     >
                       {certs[0] && (
@@ -636,6 +668,7 @@ export const CertificatesBook: React.FC = () => {
                 const leafIndex = idx + 1; // 1..n
                 const isTurned = turnedLeaves > leafIndex;
                 const zIndex = isTurned ? leafIndex + 1 : n + 2 - leafIndex;
+                const zDepth = (n + 2 - leafIndex) * 2;
                 const nextCert = certs[idx + 1];
 
                 return (
@@ -645,7 +678,9 @@ export const CertificatesBook: React.FC = () => {
                     style={{
                       transformOrigin: 'left center',
                       transformStyle: 'preserve-3d',
-                      transform: isTurned ? 'rotateY(-180deg)' : 'rotateY(0deg)',
+                      transform: isTurned
+                        ? `rotateY(-180deg) translateZ(${zDepth}px)`
+                        : `rotateY(0deg) translateZ(${zDepth}px)`,
                       transition: flipTransition,
                       zIndex,
                     }}
@@ -663,7 +698,11 @@ export const CertificatesBook: React.FC = () => {
                         }
                       }}
                       className="absolute inset-0 w-full h-full rounded-r-xl overflow-hidden cursor-pointer border border-[#1A1A1A]/15"
-                      style={{ backfaceVisibility: 'hidden' }}
+                      style={{
+                        backfaceVisibility: 'hidden',
+                        WebkitBackfaceVisibility: 'hidden',
+                        pointerEvents: !isTurned && turnedLeaves === leafIndex ? 'auto' : 'none',
+                      }}
                     >
                       <CertificateDescriptionPage
                         cert={cert}
@@ -686,7 +725,9 @@ export const CertificatesBook: React.FC = () => {
                       className="absolute inset-0 w-full h-full rounded-l-xl overflow-hidden cursor-pointer border border-[#F5F2ED]/10"
                       style={{
                         backfaceVisibility: 'hidden',
+                        WebkitBackfaceVisibility: 'hidden',
                         transform: 'rotateY(180deg)',
+                        pointerEvents: isTurned ? 'auto' : 'none',
                       }}
                     >
                       {nextCert ? (
@@ -782,7 +823,7 @@ export const CertificatesBook: React.FC = () => {
             if (dx > 40) prevMobilePage();
           }}
         >
-          <div className="relative w-full max-w-[420px] min-h-[440px] rounded-xl overflow-hidden border border-[#F5F2ED]/10 shadow-[0_18px_45px_rgba(139,13,26,0.22)]">
+          <div className="relative w-full max-w-[420px] min-h-[440px] flex flex-col rounded-xl overflow-hidden border border-[#F5F2ED]/10 shadow-[0_18px_45px_rgba(139,13,26,0.22)]">
             {mobilePage === 0 ? (
               <button
                 type="button"
@@ -819,16 +860,18 @@ export const CertificatesBook: React.FC = () => {
                 <div className="w-12 h-[2px] bg-[#8B0D1A] mt-5" />
               </div>
             ) : mobileIsImage ? (
-              <div className="w-full min-h-[440px]">
+              <div className="w-full min-h-[440px] flex-1 flex flex-col">
                 <CertificateImagePage
+                  key={`img-${certs[mobileCertIndex].id}`}
                   cert={certs[mobileCertIndex]}
                   pageNumber={mobileCertIndex + 1}
                   onOpenLightbox={setLightboxCert}
                 />
               </div>
             ) : (
-              <div className="w-full min-h-[440px]">
+              <div className="w-full min-h-[440px] flex-1 flex flex-col">
                 <CertificateDescriptionPage
+                  key={`desc-${certs[mobileCertIndex].id}`}
                   cert={certs[mobileCertIndex]}
                   onOpenLightbox={setLightboxCert}
                 />
@@ -878,6 +921,14 @@ export const CertificatesBook: React.FC = () => {
               </button>
             )}
           </div>
+
+          <p
+            className={`mt-3 font-mono text-[10px] uppercase tracking-widest text-[#F5F2ED]/45 transition-opacity duration-500 ${
+              hasTurnedOnce ? 'opacity-0 pointer-events-none' : 'opacity-100'
+            }`}
+          >
+            SWIPE OR USE BUTTONS TO TURN
+          </p>
         </div>
       </div>
 

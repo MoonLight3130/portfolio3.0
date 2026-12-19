@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { portfolioConfig, Project } from '../data/portfolioData';
 import { ArrowUpRight, ExternalLink, X, ShieldAlert } from 'lucide-react';
 import { useSlideReveal } from '../hooks/useSlideReveal';
@@ -21,10 +21,24 @@ export const ProjectsSection: React.FC = () => {
   const active1 = useSlideReveal(slide1Ref);
   const active2 = useSlideReveal(slide2Ref);
 
+  useEffect(() => {
+    if (!selectedProject) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedProject(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [selectedProject]);
+
   return (
     <>
       {/* Slide 1: Featured Project */}
-      <section id="work" ref={slide1Ref} data-slide="" data-active={active1} className="slide-section relative z-10 w-full py-6 px-6 sm:px-8 lg:px-12 bg-transparent">
+      <section id="work" ref={slide1Ref} data-slide="" data-active={active1} className="slide-section relative z-10 w-full py-12 sm:py-14 lg:py-6 px-6 sm:px-8 lg:px-12 bg-transparent">
         <div className="max-w-7xl mx-auto w-full">
           {/* Section Header */}
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 pb-4 border-b border-[#F5F2ED]/10">
@@ -158,7 +172,7 @@ export const ProjectsSection: React.FC = () => {
     </section>
 
     {/* Slide 2: Remaining Projects */}
-    <section id="work-2" ref={slide2Ref} data-slide="" data-active={active2} className="slide-section relative z-10 w-full py-6 px-6 sm:px-8 lg:px-12 bg-transparent">
+    <section id="work-2" ref={slide2Ref} data-slide="" data-active={active2} className="slide-section relative z-10 w-full py-10 sm:py-14 lg:py-6 px-6 sm:px-8 lg:px-12 bg-transparent">
       <div className="max-w-7xl mx-auto w-full">
         <div data-reveal="" style={{ '--i': 0 } as React.CSSProperties} className="flex items-center justify-between mb-6 pb-3 border-b border-[#F5F2ED]/10">
           <span className="font-mono text-xs uppercase tracking-widest text-[#E03A4E] font-semibold">
@@ -294,24 +308,24 @@ export const ProjectsSection: React.FC = () => {
       {/* Detail Modal */}
       {selectedProject && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md animate-fadeIn"
+          className="fixed inset-0 z-[1000] flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-fadeIn"
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border border-[#8B0D1A]/50 bg-[#121212] p-6 sm:p-8 shadow-[0_25px_60px_rgba(0,0,0,0.9)]"
+            className="relative w-full max-w-3xl max-h-[90dvh] overflow-y-auto rounded-2xl border border-[#8B0D1A]/50 bg-[#121212] p-5 sm:p-8 shadow-[0_25px_60px_rgba(0,0,0,0.9)]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Close Button */}
             <button
               onClick={() => setSelectedProject(null)}
-              className="absolute top-5 right-5 p-2 rounded-full bg-[#1C1C1C] hover:bg-[#8B0D1A] text-[#F5F2ED] transition-colors"
+              className="absolute top-4 right-4 sm:top-5 sm:right-5 p-2 rounded-full bg-[#1C1C1C] hover:bg-[#8B0D1A] text-[#F5F2ED] transition-colors"
               aria-label="Close modal"
             >
               <X className="w-5 h-5" />
             </button>
 
             {/* Modal Header */}
-            <div className="flex items-center gap-3 mb-2">
+            <div className="flex flex-wrap items-center gap-3 mb-2 pr-10">
               <span className="font-display font-black text-3xl text-[#8B0D1A]">
                 {selectedProject.number}
               </span>

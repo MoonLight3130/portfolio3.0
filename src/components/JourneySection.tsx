@@ -78,7 +78,7 @@ const JourneyModal: React.FC<ModalProps> = ({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[1000] flex items-start justify-center px-4 pt-8 pb-8 overflow-y-auto"
+      className="fixed inset-0 z-[1000] flex items-start justify-center px-3 pt-4 pb-6 sm:px-4 sm:pt-8 sm:pb-8 overflow-y-auto"
       style={{ background: 'rgba(0,0,0,0.75)', backdropFilter: 'blur(6px)' }}
       onClick={(e) => e.target === e.currentTarget && onClose()}
       role="dialog"
@@ -87,7 +87,7 @@ const JourneyModal: React.FC<ModalProps> = ({
     >
       <div
         ref={panelRef}
-        className="relative w-full bg-[#101010] border border-[#F5F2ED]/10 rounded-2xl p-8 flex flex-col gap-6 my-auto"
+        className="relative w-full bg-[#101010] border border-[#F5F2ED]/10 rounded-2xl p-5 sm:p-8 flex flex-col gap-6 my-auto"
         style={{ maxWidth: 'min(640px, calc(100vw - 32px))', minHeight: 0 }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -394,7 +394,7 @@ export const JourneySection: React.FC = () => {
         ref={sectionRef}
         data-slide=""
         data-active={revealActive}
-        className="slide-section relative z-20 w-full pt-20 pb-10 px-6 sm:px-8 lg:px-12 bg-transparent"
+        className="slide-section relative z-20 w-full py-12 sm:py-16 lg:pt-20 lg:pb-10 px-6 sm:px-8 lg:px-12 bg-transparent"
       >
         <div className="max-w-7xl mx-auto w-full">
 

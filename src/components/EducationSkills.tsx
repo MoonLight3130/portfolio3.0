@@ -66,7 +66,7 @@ const CountUpStat: React.FC<{
   }, [target, isDecimal, reducedMotion]);
 
   return (
-    <div ref={containerRef} className="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-[#F5F2ED] tracking-tight leading-none mb-2">
+    <div ref={containerRef} className="font-display font-black text-3xl sm:text-5xl lg:text-6xl text-[#F5F2ED] tracking-tight leading-none mb-2">
       {displayValue}
       {suffix}
     </div>
@@ -91,7 +91,7 @@ export const EducationSkills: React.FC = () => {
       ref={skillsRef}
       data-slide=""
       data-active={revealActive}
-      className="slide-section relative z-20 w-full py-4 px-6 sm:px-8 lg:px-12 bg-transparent"
+      className="slide-section relative z-20 w-full py-12 sm:py-16 lg:py-4 px-4 sm:px-8 lg:px-12 bg-transparent"
     >
       <div className="max-w-7xl mx-auto w-full">
         {/* Section Header */}
@@ -118,11 +118,11 @@ export const EducationSkills: React.FC = () => {
             </span>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             {statTiles.map((tile) => (
               <div
                 key={tile.label}
-                className="p-5 rounded-xl bg-[#0B0B0B]/70 border border-[#F5F2ED]/10 flex flex-col justify-between"
+                className="p-3.5 sm:p-5 rounded-xl bg-[#0B0B0B]/70 border border-[#F5F2ED]/10 flex flex-col justify-between"
               >
                 <CountUpStat
                   target={tile.value}

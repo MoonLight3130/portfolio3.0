@@ -187,7 +187,7 @@ export const ContactSection: React.FC = () => {
       ref={sectionRef}
       data-slide=""
       data-active={revealActive}
-      className="slide-section relative z-20 w-full pt-20 pb-8 px-6 sm:px-8 lg:px-12 bg-transparent"
+      className="slide-section relative z-20 w-full py-12 sm:py-16 lg:pt-20 lg:pb-8 px-6 sm:px-8 lg:px-12 bg-transparent"
     >
       <div className="max-w-7xl mx-auto w-full">
         {/* Section Header */}
@@ -306,7 +306,7 @@ export const ContactSection: React.FC = () => {
               style={{ '--i': 5 } as React.CSSProperties}
               onSubmit={handleSubmit}
               noValidate
-              className="rounded-2xl bg-[#111] border border-[#F5F2ED]/10 p-7 shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
+              className="rounded-2xl bg-[#111] border border-[#F5F2ED]/10 p-5 sm:p-7 shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
             >
               {/* Hidden Honeypot */}
               <div className="hidden" aria-hidden="true">
@@ -386,7 +386,7 @@ export const ContactSection: React.FC = () => {
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   placeholder="Internship / Project / Opportunity"
-                  className="w-full rounded-xl bg-[#0B0B0B] border border-[#F5F2ED]/10 px-4 py-3 text-sm text-[#F5F2ED] placeholder:text-[#F5F2ED]/30 focus:outline-none focus:border-[#8B0D1A] focus:shadow-[0_0_14px_rgba(139,13,26,0.3)] transition-all"
+                  className="w-full rounded-xl bg-[#0B0B0B] border border-[#F5F2ED]/10 px-4 py-3 text-base sm:text-sm text-[#F5F2ED] placeholder:text-[#F5F2ED]/30 focus:outline-none focus:border-[#8B0D1A] focus:shadow-[0_0_14px_rgba(139,13,26,0.3)] transition-all"
                 />
               </div>
 
@@ -405,7 +405,7 @@ export const ContactSection: React.FC = () => {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Tell me about your project or opportunity..."
-                  className="w-full rounded-xl bg-[#0B0B0B] border border-[#F5F2ED]/10 px-4 py-3 text-sm text-[#F5F2ED] placeholder:text-[#F5F2ED]/30 focus:outline-none focus:border-[#8B0D1A] focus:shadow-[0_0_14px_rgba(139,13,26,0.3)] transition-all resize-y"
+                  className="w-full rounded-xl bg-[#0B0B0B] border border-[#F5F2ED]/10 px-4 py-3 text-base sm:text-sm text-[#F5F2ED] placeholder:text-[#F5F2ED]/30 focus:outline-none focus:border-[#8B0D1A] focus:shadow-[0_0_14px_rgba(139,13,26,0.3)] transition-all resize-y"
                 />
                 {errors.message && (
                   <p className="mt-1.5 font-mono text-[11px] text-[#E03A4E]">

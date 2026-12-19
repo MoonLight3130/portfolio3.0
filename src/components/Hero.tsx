@@ -196,11 +196,11 @@ export const Hero: React.FC = () => {
       ref={heroRef}
       data-slide=""
       data-active={revealActive}
-      className="slide-section relative min-h-[100dvh] w-full flex flex-col justify-between pt-16 pb-12 px-6 sm:px-8 lg:px-12 overflow-hidden bg-[#0B0B0B]"
+      className="slide-section relative min-h-[100dvh] w-full flex flex-col justify-between pt-24 sm:pt-28 lg:pt-16 pb-10 lg:pb-12 px-6 sm:px-8 lg:px-12 overflow-hidden bg-[#0B0B0B]"
     >
       {/* 1. GIANT BACKGROUND DISPLAY TEXT (z-0, behind portrait and left text) */}
       <div
-        className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden -translate-y-[50px]"
+        className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden lg:-translate-y-[50px]"
         aria-hidden="true"
       >
         {/* Desktop single line: Scaled ~1.5x taller, positioned so its center sits at chest/shoulder level (~60-65% down portrait) */}
@@ -219,9 +219,9 @@ export const Hero: React.FC = () => {
         </span>
         {/* Mobile stacked two lines */}
         <div
-          className="md:hidden flex flex-col items-center justify-center font-display font-black tracking-tighter text-[32vw] leading-[0.8] uppercase translate-y-4"
+          className="md:hidden flex flex-col items-center justify-center font-display font-black tracking-tighter text-[24vw] sm:text-[22vw] leading-[0.82] uppercase translate-y-2"
           style={{
-            transform: 'scaleY(1.3)',
+            transform: 'scaleY(1.25)',
             background: 'linear-gradient(to bottom, rgba(139, 13, 26, 0.85) 0%, rgba(139, 13, 26, 0.50) 50%, rgba(139, 13, 26, 0.12) 100%)',
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent',
@@ -234,15 +234,15 @@ export const Hero: React.FC = () => {
 
       {/* Soft dark gradient behind left text column to guarantee 100% readability */}
       <div
-        className="absolute inset-y-0 left-0 w-[55%] pointer-events-none z-10"
+        className="absolute inset-y-0 left-0 w-full lg:w-[55%] pointer-events-none z-10"
         style={{
           background: 'linear-gradient(to right, rgba(11, 11, 11, 0.88) 0%, rgba(11, 11, 11, 0.65) 40%, transparent 100%)',
         }}
         aria-hidden="true"
       />
 
-      {/* 2. MAIN HERO CONTENT GRID (z-10, ABOVE BACKGROUND TEXT, shifted up ~50px together with background text) */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-end my-auto min-h-[calc(100vh-170px)] -translate-y-[50px]">
+      {/* 2. MAIN HERO CONTENT GRID (z-10, ABOVE BACKGROUND TEXT, shifted up ~50px together with background text on desktop) */}
+      <div className="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-4 items-end my-auto lg:min-h-[calc(100vh-170px)] lg:-translate-y-[50px]">
         {/* LEFT COLUMN: Name, Pitch, Role & CTAs (5 cols on lg) */}
         <div className="lg:col-span-5 flex flex-col justify-center text-left order-2 lg:order-1 pt-4 lg:pt-0 pb-6 lg:pb-10 z-20">
           {/* Script Greeting */}
@@ -259,9 +259,9 @@ export const Hero: React.FC = () => {
           </h1>
 
           {/* Typewriter Role Line — high contrast crimson-bright (#C8192D) / off-white, reserved fixed height, blinking caret */}
-          <div className="h-8 flex items-center gap-2 mb-6" aria-label={`Role: ${roleDisplay}`}>
+          <div className="h-8 flex items-center gap-2 mb-5 sm:mb-6" aria-label={`Role: ${roleDisplay}`}>
             <span className="w-2 h-2 rounded-full bg-[#C8192D] flex-shrink-0 shadow-[0_0_8px_#C8192D]" />
-            <span className="font-mono text-sm sm:text-base text-[#C8192D] tracking-wider uppercase font-bold whitespace-nowrap overflow-hidden">
+            <span className="font-mono text-xs sm:text-base text-[#C8192D] tracking-wider uppercase font-bold whitespace-nowrap overflow-hidden">
               {roleDisplay}
               <span
                 className="inline-block w-[2px] h-[1.1em] align-middle ml-[2px] bg-[#C8192D]"
@@ -337,12 +337,12 @@ export const Hero: React.FC = () => {
           </div>
         </div>
 
-        {/* CENTER / RIGHT: Cutout Portrait (~92% hero height, whole upper body drawn on top of text) */}
-        <div className="lg:col-span-4 relative flex items-end justify-center order-1 lg:order-2 select-none z-20 h-full">
-          <div className="relative w-full max-w-[420px] sm:max-w-[480px] lg:max-w-[540px] flex items-end justify-center">
-            {/* 3. Compact backlight glow behind head only (~400px at rgba(168,17,31,0.25)) */}
+        {/* CENTER / RIGHT: Cutout Portrait (framed inside center column, proportional to background text) */}
+        <div className="lg:col-span-4 relative flex items-end justify-center order-1 lg:order-2 select-none z-20 h-full lg:pb-2">
+          <div className="relative w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[420px] xl:max-w-[460px] flex items-end justify-center">
+            {/* 3. Compact backlight glow behind head only */}
             <div
-              className="absolute top-0 left-1/2 -translate-x-1/2 w-[380px] h-[350px] rounded-full pointer-events-none -z-10"
+              className="absolute top-0 left-1/2 -translate-x-1/2 w-[260px] sm:w-[340px] h-[260px] sm:h-[320px] rounded-full pointer-events-none -z-10"
               style={{
                 background: 'radial-gradient(circle, rgba(168, 17, 31, 0.25) 0%, rgba(168, 17, 31, 0.08) 50%, transparent 70%)',
               }}
@@ -354,7 +354,7 @@ export const Hero: React.FC = () => {
                 alt={portfolioConfig.personal.photo.alt}
                 width={1133}
                 height={1388}
-                className="w-auto h-auto max-h-[600px] sm:max-h-[720px] lg:max-h-[92vh] object-contain mx-auto"
+                className="w-auto h-auto max-h-[320px] sm:max-h-[400px] lg:max-h-[60vh] xl:max-h-[62vh] max-w-full object-contain mx-auto"
                 style={{
                   filter: 'grayscale(1) contrast(1.18) brightness(1.04) drop-shadow(0 0 14px rgba(168, 17, 31, 0.35)) drop-shadow(0 20px 30px rgba(0, 0, 0, 0.95))',
                 }}
@@ -402,16 +402,20 @@ export const Hero: React.FC = () => {
       </div>
 
       {/* 3. HERO BOTTOM BAR */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full pt-6 flex items-center justify-between border-t border-[#F5F2ED]/10 text-xs font-mono text-[#F5F2ED]/50">
-        <div className="flex items-center gap-6">
+      <div className="relative z-10 max-w-7xl mx-auto w-full pt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-[#F5F2ED]/10 text-xs font-mono text-[#F5F2ED]/50">
+        <div className="flex items-center gap-6 min-w-0">
           <span>MES Institute of Technology and Management &apos;CSE 23-27'</span>
           <span className="hidden sm:inline text-[#8B0D1A]">•</span>
           <span className="hidden sm:inline">Founder & CEO of PromptLogix</span>
         </div>
 
         <a
-          href="#projects"
-          className="flex items-center gap-2 text-[#F5F2ED]/70 hover:text-[#8B0D1A] transition-colors cursor-pointer group"
+          href="#work"
+          onClick={(e) => {
+            e.preventDefault();
+            document.getElementById('work')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }}
+          className="flex items-center gap-2 ml-auto text-[#F5F2ED]/70 hover:text-[#8B0D1A] transition-colors cursor-pointer group shrink-0"
         >
           <span className="uppercase tracking-widest text-[11px]">Explore Selected Works</span>
           <ArrowDown className="w-3.5 h-3.5 group-hover:translate-y-1 transition-transform text-[#8B0D1A]" />

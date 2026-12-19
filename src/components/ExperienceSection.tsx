@@ -84,10 +84,10 @@ const ExperienceModal: React.FC<ExperienceModalProps> = ({
       <div
         ref={panelRef}
         onClick={(e) => e.stopPropagation()}
-        className={`relative w-full rounded-2xl bg-[#101010] border border-[#F5F2ED]/10 p-6 sm:p-8 shadow-[0_24px_60px_rgba(0,0,0,0.85)] ${
+        className={`relative w-full rounded-2xl bg-[#101010] border border-[#F5F2ED]/10 p-5 sm:p-8 shadow-[0_24px_60px_rgba(0,0,0,0.85)] ${
           reducedMotion ? '' : 'animate-fadeIn'
         }`}
-        style={{ width: 'min(640px, 100vw - 32px)' }}
+        style={{ width: 'min(640px, calc(100vw - 24px))' }}
       >
         {/* Top Row: Badges + Close */}
         <div className="flex items-start justify-between gap-4 pb-5 mb-5 border-b border-[#F5F2ED]/10">
@@ -259,7 +259,7 @@ export const ExperienceSection: React.FC = () => {
       ref={sectionRef}
       data-slide=""
       data-active={revealActive}
-      className="slide-section relative z-20 w-full pt-20 pb-8 px-6 sm:px-8 lg:px-12 bg-transparent"
+      className="slide-section relative z-20 w-full py-12 sm:py-16 lg:pt-20 lg:pb-8 px-6 sm:px-8 lg:px-12 bg-transparent"
     >
       <style>{`
         @keyframes expLineDraw {
@@ -490,7 +490,12 @@ export const ExperienceSection: React.FC = () => {
                 />
               </div>
 
-              <div className="flex gap-6 overflow-x-auto snap-x snap-mandatory pb-2">
+              <div className="flex items-center justify-between mb-2 font-mono text-[10px] uppercase tracking-widest text-[#F5F2ED]/45">
+                <span>Swipe to explore</span>
+                <span>{items.length} roles &rarr;</span>
+              </div>
+
+              <div className="flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory pb-3">
                 {items.map((item, idx) => {
                   const isLatest = idx === items.length - 1;
                   const cardDelaySec = 0.5 + idx * 0.45;

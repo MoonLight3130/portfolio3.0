@@ -70,9 +70,9 @@ export const ClosingSection: React.FC = () => {
       ref={sectionRef}
       data-slide=""
       data-active={revealActive}
-      className="slide-section relative z-20 w-full px-6 sm:px-8 lg:px-12 py-12 bg-transparent overflow-hidden"
+      className="slide-section relative z-20 w-full px-6 sm:px-8 lg:px-12 pt-12 pb-6 sm:py-12 bg-transparent overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto w-full flex flex-col items-center justify-between min-h-[70dvh] relative">
+      <div className="max-w-7xl mx-auto w-full flex flex-col items-center justify-between gap-10 lg:gap-0 min-h-0 lg:min-h-[70dvh] relative">
         {/* Soft Crimson Radial Glow behind the name */}
         <div
           data-reveal=""
@@ -185,7 +185,7 @@ export const ClosingSection: React.FC = () => {
         <div
           data-reveal=""
           style={{ '--i': 9 } as React.CSSProperties}
-          className="w-full pt-8 pb-4 pr-14 sm:pr-16 border-t border-[#F5F2ED]/10 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs text-[#F5F2ED]/50"
+          className="w-full pt-8 pb-20 sm:pb-4 sm:pr-16 border-t border-[#F5F2ED]/10 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs text-[#F5F2ED]/50"
         >
           <span>
             &copy; {currentYear} {closing.name}. All rights reserved.

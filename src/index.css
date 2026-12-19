@@ -24,6 +24,7 @@
   html {
     scroll-snap-type: y proximity;
     scroll-behavior: smooth;
+    scroll-padding-top: 72px;
     overflow-x: clip;
   }
 
@@ -78,19 +79,17 @@
   }
 
   .slide-section {
-    min-height: 100dvh;
     scroll-snap-align: start;
   }
 
   @media (min-width: 1024px) {
     .slide-section {
-      height: calc(100dvh - var(--nav-h));
       min-height: calc(100dvh - var(--nav-h));
       display: flex;
       flex-direction: column;
       justify-content: center;
       scroll-snap-stop: always;
-      overflow: hidden;
+      overflow-x: clip;
     }
   }
 

@@ -278,7 +278,7 @@ export const AiBuddy: React.FC = () => {
 
       {/* Floating Button */}
 
-      <div className="fixed bottom-5 right-5 z-[900] w-12 h-12 flex items-center justify-center">
+      <div className="fixed bottom-6 right-6 z-[900] w-12 h-12 flex items-center justify-center">
 
         {!open && (
 
@@ -288,7 +288,7 @@ export const AiBuddy: React.FC = () => {
 
             viewBox="0 0 104 104"
 
-            className="pointer-events-none absolute w-[104px] h-[104px]"
+            className="pointer-events-none absolute w-[96px] h-[96px]"
 
             style={{
 
@@ -540,7 +540,7 @@ export const AiBuddy: React.FC = () => {
 
           {/* Suggestion Chips */}
 
-          <div className="px-3 py-2 border-t border-[#F5F2ED]/10 flex flex-wrap gap-1.5">
+          <div className="px-3 py-2 border-t border-[#F5F2ED]/10 flex flex-nowrap sm:flex-wrap overflow-x-auto gap-1.5">
 
             {SUGGESTION_CHIPS.map(chip => (
 
@@ -554,7 +554,7 @@ export const AiBuddy: React.FC = () => {
 
                 onClick={() => sendQuestion(chip)}
 
-                className="font-mono text-[10px] px-2.5 py-1 rounded-full border border-[#F5F2ED]/15 text-[#F5F2ED]/80 hover:border-[#8B0D1A] hover:text-[#F5F2ED] disabled:opacity-40 transition-colors cursor-pointer"
+                className="shrink-0 font-mono text-[10px] px-2.5 py-1 rounded-full border border-[#F5F2ED]/15 text-[#F5F2ED]/80 hover:border-[#8B0D1A] hover:text-[#F5F2ED] disabled:opacity-40 transition-colors cursor-pointer"
 
               >
 
