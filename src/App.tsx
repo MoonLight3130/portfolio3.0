@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ProjectsSection } from './components/ProjectsSection';
@@ -121,6 +122,7 @@ export const App: React.FC = () => {
         <ClosingSection />
       </main>
       <AiBuddy />
+      <Analytics />
     </div>
   );
 };
