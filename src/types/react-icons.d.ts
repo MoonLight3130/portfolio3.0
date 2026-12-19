@@ -21,6 +21,14 @@ declare module 'react-icons/si' {
   export const SiJupyter: React.ComponentType<{ size?: number | string; className?: string; style?: React.CSSProperties }>;
   export const SiScikitlearn: React.ComponentType<{ size?: number | string; className?: string; style?: React.CSSProperties }>;
   export const SiSocketdotio: React.ComponentType<{ size?: number | string; className?: string; style?: React.CSSProperties }>;
+  export const SiC: React.ComponentType<{ size?: number | string; className?: string; style?: React.CSSProperties }>;
+  export const SiHtml5: React.ComponentType<{ size?: number | string; className?: string; style?: React.CSSProperties }>;
+  export const SiCss: React.ComponentType<{ size?: number | string; className?: string; style?: React.CSSProperties }>;
+  export const SiFastapi: React.ComponentType<{ size?: number | string; className?: string; style?: React.CSSProperties }>;
+  export const SiDjango: React.ComponentType<{ size?: number | string; className?: string; style?: React.CSSProperties }>;
+  export const SiSqlite: React.ComponentType<{ size?: number | string; className?: string; style?: React.CSSProperties }>;
+  export const SiSupabase: React.ComponentType<{ size?: number | string; className?: string; style?: React.CSSProperties }>;
+  export const SiVercel: React.ComponentType<{ size?: number | string; className?: string; style?: React.CSSProperties }>;
   const content: { [key: string]: React.ComponentType<any> };
   export default content;
 }

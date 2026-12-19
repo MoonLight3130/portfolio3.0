@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#F3EBDD"/>
+  <rect x="40" y="40" width="720" height="520" fill="none" stroke="#C9A96A" stroke-width="3"/>
+  <rect x="52" y="52" width="696" height="496" fill="none" stroke="#C9A96A" stroke-opacity="0.5"/>
+  <text x="400" y="270" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#1A1A1A">Certificate of Completion</text>
+  <text x="400" y="330" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#8B0D1A">Haran Santhosh</text>
+  <text x="400" y="390" text-anchor="middle" font-family="monospace" font-size="18" letter-spacing="3" fill="#1A1A1A" opacity="0.7">CERTIFICATE IMAGE COMING SOON</text>
+</svg>

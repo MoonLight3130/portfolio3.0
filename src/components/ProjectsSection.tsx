@@ -18,14 +18,12 @@ export const ProjectsSection: React.FC = () => {
 
   const slide1Ref = useRef<HTMLElement>(null);
   const slide2Ref = useRef<HTMLElement>(null);
-  const slide3Ref = useRef<HTMLElement>(null);
   const active1 = useSlideReveal(slide1Ref);
   const active2 = useSlideReveal(slide2Ref);
-  const active3 = useSlideReveal(slide3Ref);
 
   return (
     <>
-      {/* Slide 1: Projects 1 / 3 (Vitalis) */}
+      {/* Slide 1: Featured Project */}
       <section id="work" ref={slide1Ref} data-slide="" data-active={active1} className="slide-section relative z-10 w-full py-6 px-6 sm:px-8 lg:px-12 bg-transparent">
         <div className="max-w-7xl mx-auto w-full">
           {/* Section Header */}
@@ -40,15 +38,15 @@ export const ProjectsSection: React.FC = () => {
             </div>
             <div data-reveal="" style={{ '--i': 2 } as React.CSSProperties} className="flex items-center gap-4 mt-3 sm:mt-0">
               <p className="font-mono text-xs text-[#F5F2ED]/50 max-w-sm sm:text-right uppercase tracking-wider">
-                Production-style full-stack architectures &amp; explainable ML systems
+                Production-style full-stack applications &amp; AI-powered solutions
               </p>
               <span className="font-mono text-xs uppercase tracking-widest text-[#E03A4E] font-semibold shrink-0">
-                1 / 3
+                1 / 2
               </span>
             </div>
           </div>
 
-          {/* 1. Featured Flagship Card: Vitalis */}
+          {/* 1. Featured Flagship Card */}
           <div data-reveal="" style={{ '--i': 3 } as React.CSSProperties}>
             <div
               onClick={() => setSelectedProject(featuredProject)}
@@ -110,6 +108,7 @@ export const ProjectsSection: React.FC = () => {
                   </div>
 
                   <div className="flex flex-wrap items-center gap-4 pt-2" onClick={(e) => e.stopPropagation()}>
+                    {featuredProject.githubUrl && (
                     <a
                       href={featuredProject.githubUrl}
                       target="_blank"
@@ -119,6 +118,7 @@ export const ProjectsSection: React.FC = () => {
                       <GithubIcon className="w-4 h-4" />
                       <span>GitHub</span>
                     </a>
+                    )}
                     {featuredProject.liveUrl && (
                       <a
                         href={featuredProject.liveUrl}
@@ -153,16 +153,16 @@ export const ProjectsSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Slide 1 ends after Vitalis */}
+        {/* Slide 1 ends after the featured project */}
       </div>
     </section>
 
-    {/* Slide 2: Projects 2 / 3 */}
+    {/* Slide 2: Remaining Projects */}
     <section id="work-2" ref={slide2Ref} data-slide="" data-active={active2} className="slide-section relative z-10 w-full py-6 px-6 sm:px-8 lg:px-12 bg-transparent">
       <div className="max-w-7xl mx-auto w-full">
         <div data-reveal="" style={{ '--i': 0 } as React.CSSProperties} className="flex items-center justify-between mb-6 pb-3 border-b border-[#F5F2ED]/10">
           <span className="font-mono text-xs uppercase tracking-widest text-[#E03A4E] font-semibold">
-            PROJECTS 2 / 3
+            PROJECTS 2 / 2
           </span>
           <span className="font-mono text-xs text-[#F5F2ED]/50 uppercase tracking-wider">
             02 — 03
@@ -246,7 +246,8 @@ export const ProjectsSection: React.FC = () => {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-[#F5F2ED]/5" onClick={(e) => e.stopPropagation()}>
-                  {/* GitHub button (always enabled, no "link coming soon" disabled state) */}
+                  {/* GitHub button */}
+                  {project.githubUrl && (
                   <a
                     href={project.githubUrl}
                     target="_blank"
@@ -256,6 +257,7 @@ export const ProjectsSection: React.FC = () => {
                     <GithubIcon className="w-3.5 h-3.5" />
                     <span>GitHub</span>
                   </a>
+                  )}
 
                   {/* Live demo or Notebook label */}
                   {project.liveUrl ? (
@@ -288,99 +290,6 @@ export const ProjectsSection: React.FC = () => {
       </div>
     </section>
 
-    {/* Slide 3: Projects 3 / 3 */}
-    <section id="work-3" ref={slide3Ref} data-slide="" data-active={active3} className="slide-section relative z-10 w-full py-6 px-6 sm:px-8 lg:px-12 bg-transparent">
-      <div className="max-w-7xl mx-auto w-full">
-        <div data-reveal="" style={{ '--i': 0 } as React.CSSProperties} className="flex items-center justify-between mb-6 pb-3 border-b border-[#F5F2ED]/10">
-          <span className="font-mono text-xs uppercase tracking-widest text-[#E03A4E] font-semibold">
-            PROJECTS 3 / 3
-          </span>
-          <span className="font-mono text-xs text-[#F5F2ED]/50 uppercase tracking-wider">
-            04 — 05
-          </span>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {gridProjects.slice(2, 4).map((project, pIdx) => (
-            <div
-              key={project.id}
-              data-reveal=""
-              style={{ '--i': pIdx + 1 } as React.CSSProperties}
-              onClick={() => setSelectedProject(project)}
-              className="group relative rounded-2xl border border-[#F5F2ED]/10 bg-[#121212]/80 hover:border-[#8B0D1A] transition-all duration-500 hover:-translate-y-1.5 p-5 sm:p-6 flex flex-col justify-between cursor-pointer overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_40px_rgba(139,13,26,0.2)]"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-3 pb-2.5 border-b border-[#F5F2ED]/10">
-                  <span className="font-display font-black text-2xl sm:text-3xl text-[#8B0D1A]">
-                    {project.number}
-                  </span>
-                  <div className="flex items-center gap-1.5 text-xs font-mono text-[#F5F2ED]/50 group-hover:text-[#F5F2ED] transition-colors">
-                    <span>DETAILS</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </div>
-                </div>
-                <div className="relative h-40 lg:h-44 rounded-xl overflow-hidden border border-[#F5F2ED]/10 bg-[#0B0B0B] mb-4">
-                  <img
-                    src={project.imageWebp || project.image}
-                    alt={project.title}
-                    className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B]/70 via-transparent to-transparent pointer-events-none" />
-                </div>
-                <h3 className="font-display font-black text-2xl uppercase tracking-tight text-[#F5F2ED] mb-1">
-                  {project.title}
-                </h3>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-[#E03A4E] mb-3">
-                  {project.type}
-                </p>
-                <p className="font-sans text-xs sm:text-sm text-[#F5F2ED]/80 leading-relaxed line-clamp-2 mb-4">
-                  {project.summary}
-                </p>
-              </div>
-              <div>
-                <div className="flex flex-wrap gap-1.5 mb-4">
-                  {project.tags.slice(0, 4).map((tag) => (
-                    <span
-                      key={tag}
-                      className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-[#F5F2ED]/15 text-[#F5F2ED]/80"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <div className="flex items-center gap-2.5" onClick={(e) => e.stopPropagation()}>
-                  {project.githubUrl ? (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#F5F2ED]/15 hover:border-[#8B0D1A] text-xs font-mono uppercase tracking-wider text-[#F5F2ED]/85 hover:text-[#F5F2ED] transition-colors"
-                    >
-                      <GithubIcon className="w-3.5 h-3.5" />
-                      GitHub
-                    </a>
-                  ) : null}
-                  {project.liveUrl ? (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#8B0D1A] hover:bg-[#A8111F] text-xs font-mono uppercase tracking-wider text-[#F5F2ED] transition-colors"
-                    >
-                      Live Demo
-                      <ExternalLink className="w-3 h-3" />
-                    </a>
-                  ) : (
-                    <span className="text-[11px] font-mono text-[#F5F2ED]/40 italic pl-1">
-                      Notebook / code on GitHub
-                    </span>
-                  )}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
 
       {/* Detail Modal */}
       {selectedProject && (
@@ -492,8 +401,9 @@ export const ProjectsSection: React.FC = () => {
               ))}
             </div>
 
-            {/* Modal Links: GitHub only for Parkinson's, GitHub + Live for others */}
+            {/* Modal Links */}
             <div className="flex items-center gap-4 pt-4 border-t border-[#F5F2ED]/10">
+              {selectedProject.githubUrl && (
               <a
                 href={selectedProject.githubUrl}
                 target="_blank"
@@ -503,6 +413,7 @@ export const ProjectsSection: React.FC = () => {
                 <GithubIcon className="w-4 h-4" />
                 <span>View on GitHub</span>
               </a>
+              )}
 
               {selectedProject.liveUrl ? (
                 <a
@@ -514,9 +425,9 @@ export const ProjectsSection: React.FC = () => {
                   <ExternalLink className="w-4 h-4" />
                   <span>Launch Live Demo</span>
                 </a>
-              ) : (
+              ) : !selectedProject.githubUrl ? null : (
                 <span className="text-xs font-mono text-[#F5F2ED]/40 italic">
-                  Notebook & code available on GitHub
+                  Code available on GitHub
                 </span>
               )}
             </div>

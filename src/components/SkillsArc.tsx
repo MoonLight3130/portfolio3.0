@@ -21,7 +21,15 @@ import {
   SiPostman,
   SiJupyter,
   SiScikitlearn,
-  SiSocketdotio
+  SiSocketdotio,
+  SiC,
+  SiHtml5,
+  SiCss,
+  SiFastapi,
+  SiDjango,
+  SiSqlite,
+  SiSupabase,
+  SiVercel
 } from 'react-icons/si';
 import {
   Database,
@@ -35,7 +43,10 @@ import {
   Link2,
   CheckCircle2,
   Bug,
-  Code2
+  Code2,
+  Cloud,
+  ShieldCheck,
+  Layers
 } from 'lucide-react';
 
 type Skill = { name: string; label?: string; desc: string; icon?: string };
@@ -70,9 +81,20 @@ export const skillIconMap: Record<
   Java: SiOpenjdk,
   Python: SiPython,
   'C++': SiCplusplus,
+  C: SiC,
   JavaScript: SiJavascript,
   TypeScript: SiTypescript,
   SQL: Database,
+  HTML5: SiHtml5,
+  CSS3: SiCss,
+  'FastAPI': SiFastapi,
+  Django: SiDjango,
+  SQLite: SiSqlite,
+  Supabase: SiSupabase,
+  AWS: Cloud,
+  'JWT Authentication': ShieldCheck,
+  RAG: Layers,
+  Vercel: SiVercel,
   React: SiReact,
   Vite: SiVite,
   'Tailwind CSS': SiTailwindcss,

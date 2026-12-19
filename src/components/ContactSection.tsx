@@ -194,7 +194,7 @@ export const ContactSection: React.FC = () => {
         <SectionHeader
           label="06. CONTACT"
           title="LET'S WORK TOGETHER"
-          caption="Open to internships & entry-level roles"
+          caption="Open to freelance & project opportunities"
         />
 
         {/* 12-Column Contact Grid */}
@@ -207,8 +207,9 @@ export const ContactSection: React.FC = () => {
                 style={{ '--i': 4 } as React.CSSProperties}
                 className="font-sans text-sm sm:text-base text-[#F5F2ED]/85 leading-relaxed mb-6"
               >
-                I&apos;m open to internships and entry-level roles. Tell me
-                about your project or opportunity and I&apos;ll get back to you.
+                I&apos;m a freelance full-stack developer and the founder of
+                PromptLogix. Tell me about your project or opportunity and
+                I&apos;ll get back to you.
               </p>
 
               {/* Status Line */}
@@ -224,7 +225,7 @@ export const ContactSection: React.FC = () => {
                   <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#8B0D1A]" />
                 </span>
                 <span className="font-mono text-[11px] uppercase tracking-widest text-[#F5F2ED]/90">
-                  AVAILABLE FOR INTERNSHIPS
+                  OPEN TO PROJECTS
                 </span>
               </div>
 

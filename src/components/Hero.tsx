@@ -73,7 +73,8 @@ function useTypewriter(roles: string[], reducedMotion: boolean) {
   return { display, showCaret };
 }
 
-import { MapPin, ArrowDown, FileText, Code2, PlusCircle } from 'lucide-react';
+import { MapPin, ArrowDown, FileText, PlusCircle ,} from 'lucide-react';
+import { Mail } from "lucide-react";
 
 const GithubIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
   <svg className={className} viewBox="0 0 24 24" fill="currentColor">
@@ -197,7 +198,7 @@ export const Hero: React.FC = () => {
       data-active={revealActive}
       className="slide-section relative min-h-[100dvh] w-full flex flex-col justify-between pt-16 pb-12 px-6 sm:px-8 lg:px-12 overflow-hidden bg-[#0B0B0B]"
     >
-      {/* 1. GIANT BACKGROUND DISPLAY TEXT: "VANSHIKA" (z-0, behind portrait and left text) */}
+      {/* 1. GIANT BACKGROUND DISPLAY TEXT (z-0, behind portrait and left text) */}
       <div
         className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden -translate-y-[50px]"
         aria-hidden="true"
@@ -214,7 +215,7 @@ export const Hero: React.FC = () => {
             WebkitTextFillColor: 'transparent',
           }}
         >
-          VANSHIKA
+          HARAN
         </span>
         {/* Mobile stacked two lines */}
         <div
@@ -226,8 +227,8 @@ export const Hero: React.FC = () => {
             WebkitTextFillColor: 'transparent',
           }}
         >
-          <span>VAN</span>
-          <span>SHIKA</span>
+          <span>HARAN</span>
+          <span>SANTHOSH</span>
         </div>
       </div>
 
@@ -253,8 +254,8 @@ export const Hero: React.FC = () => {
 
           {/* Full Name in Giant Condensed Display */}
           <h1 data-reveal="" style={{ '--i': 2 } as React.CSSProperties} className="font-display font-black text-5xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight uppercase text-[#F5F2ED] leading-[0.92] mb-3">
-            VANSHIKA
-            <span className="block text-[#F5F2ED]/90">MOTWANI</span>
+            HARAN
+            <span className="block text-[#F5F2ED]/90">SANTHOSH</span>
           </h1>
 
           {/* Typewriter Role Line — high contrast crimson-bright (#C8192D) / off-white, reserved fixed height, blinking caret */}
@@ -325,13 +326,13 @@ export const Hero: React.FC = () => {
               <LinkedinIcon className="w-4 h-4" />
             </a>
             <a
-              href={portfolioConfig.urls.leetcode}
+              href={portfolioConfig.urls.email}
               target="_blank"
               rel="noreferrer"
               className="w-10 h-10 rounded-full border border-[#F5F2ED]/15 hover:border-[#8B0D1A] flex items-center justify-center text-[#F5F2ED]/70 hover:text-[#F5F2ED] hover:bg-[#8B0D1A]/10 transition-all"
-              aria-label="LeetCode Profile"
+              aria-label="Email Profile"
             >
-              <Code2 className="w-4 h-4" />
+              <Mail size={18} />
             </a>
           </div>
         </div>
@@ -403,9 +404,9 @@ export const Hero: React.FC = () => {
       {/* 3. HERO BOTTOM BAR */}
       <div className="relative z-10 max-w-7xl mx-auto w-full pt-6 flex items-center justify-between border-t border-[#F5F2ED]/10 text-xs font-mono text-[#F5F2ED]/50">
         <div className="flex items-center gap-6">
-          <span>VIT Bhopal CSE &apos;27 (CGPA 9.15)</span>
+          <span>MES Institute of Technology and Management &apos;CSE 23-27'</span>
           <span className="hidden sm:inline text-[#8B0D1A]">•</span>
-          <span className="hidden sm:inline">Tested REST & SQL Architectures</span>
+          <span className="hidden sm:inline">Founder & CEO of PromptLogix</span>
         </div>
 
         <a

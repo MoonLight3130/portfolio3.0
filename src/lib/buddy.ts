@@ -1,98 +1,131 @@
 import { portfolioConfig } from '../data/portfolioData';
 
+const LINKEDIN = portfolioConfig.urls.linkedin;
+const GITHUB = portfolioConfig.urls.github;
+const EMAIL = portfolioConfig.contact.email;
+const RESUME = portfolioConfig.contact.resumeUrl;
+const PROMPTLOGIX_URL = portfolioConfig.urls.promptlogix;
+
+function projectLinks(p: (typeof portfolioConfig.projects)[number]): string {
+  const links: string[] = [];
+  if (p.githubUrl) links.push(`GitHub: ${p.githubUrl}`);
+  if (p.liveUrl) links.push(`Live: ${p.liveUrl}`);
+  return links.length ? ` ${links.join(' | ')}` : '';
+}
+
 export function getBuddyReply(rawQuery: string): string {
   const q = rawQuery.toLowerCase().trim();
   if (!q) {
-    return "Ask me anything about my projects, skills, experience, education, or how to contact me!";
+    return "Ask me anything about Haran's projects, skills, experience, PromptLogix, or how to contact him!";
   }
 
   // Greeting
   if (/^(hi|hello|hey|hola|namaste|yo)\b/.test(q)) {
-    return "Hi! I'm Vanshika's AI Buddy. Ask me about my projects (like Vitalis), top skills, internships, or how to get in touch.";
+    return "Hi! I'm Haran AI, Haran Santhosh's portfolio assistant. Ask me about his projects, skills, experience, education, PromptLogix, or how to reach him.";
   }
 
   // Thanks
   if (/\b(thanks|thank you|thx|ty)\b/.test(q)) {
-    return "You're welcome! Let me know if you'd like to know more about my work or connect via email.";
+    return "You're welcome! Feel free to ask about Haran's work or reach out via email or LinkedIn.";
+  }
+
+  // Assistant identity
+  if (/\b(are you|is this)\b.*\b(haran|ai|bot|assistant)\b|\bharan ai\b/.test(q)) {
+    return "I'm Haran AI — Haran Santhosh's portfolio assistant, not Haran himself. Ask me about his projects, skills, experience, education, PromptLogix, or how to contact him.";
+  }
+
+  // PromptLogix
+  if (/promptlogix|prompt logix|prompt-logix/.test(q)) {
+    const pl = portfolioConfig.promptLogix;
+    if (/service|offer|do\b|provide|what.*company/.test(q)) {
+      return `PromptLogix (${pl.website}) is Haran's company offering: ${pl.services.join(', ')}. Haran is the Founder & CEO. Visit ${PROMPTLOGIX_URL} for details.`;
+    }
+    if (/founder|ceo|who (started|founded|owns|runs)/.test(q)) {
+      return `PromptLogix was founded by Haran Santhosh, who serves as its Founder & CEO. Website: ${PROMPTLOGIX_URL}`;
+    }
+    if (/tech|stack|built with|technology/.test(q)) {
+      return `The PromptLogix platform is built with: ${pl.technologies.join(', ')}.`;
+    }
+    return `PromptLogix (${pl.website}) is an AI and full-stack software solutions company founded by Haran Santhosh (Founder & CEO). It offers ${pl.services.join(', ')}. As CEO, Haran leads project planning, technical decisions, client communication, and delivery.`;
+  }
+
+  // Availability / hiring (checked before generic "projects" catch-all)
+  if (/\b(available|availability|hire|hiring|open to work|internship|work with|freelance project|take on|looking for)\b/.test(q)) {
+    return `Haran works as a Freelance Full Stack Developer (since 2025) and is the Founder & CEO of PromptLogix, so he takes on freelance and client projects. The best way to reach him is email at ${EMAIL} or LinkedIn (${LINKEDIN}) — you can also use the contact form on this site.`;
+  }
+
+  // Why hire
+  if (/\b(why|should i|worth|strength|strong|good at|best at)\b/.test(q)) {
+    return `Haran is a full-stack developer who ships real products end to end — he built and deployed the PromptLogix platform, the Anzari Furniture e-commerce site, and the FIFA Prediction app, and manages freelance client projects from requirements to deployment. He's also a hands-on founder who leads a small team at PromptLogix. Check his projects and GitHub (${GITHUB}) for proof of work.`;
   }
 
   // Specific projects
   for (const project of portfolioConfig.projects) {
     const titleLower = project.title.toLowerCase();
-    const idLower = project.id.toLowerCase();
-    if (
-      q.includes(titleLower) ||
-      q.includes(idLower) ||
-      (project.id === 'parkinsons-prediction' && q.includes('parkinson')) ||
-      (project.id === 'pothole-detection' && q.includes('pothole'))
-    ) {
-      const links: string[] = [];
-      if (project.githubUrl) links.push(`GitHub: ${project.githubUrl}`);
-      if (project.liveUrl) links.push(`Live Demo: ${project.liveUrl}`);
-      return `I built ${project.title} (${project.tags.join(', ')}). ${project.summary}${
-        links.length ? ` ${links.join(' | ')}` : ''
-      }`;
+    const idLower = project.id.toLowerCase().replace(/-/g, ' ');
+    const aliases: Record<string, string[]> = {
+      'anzari-furniture': ['anzari', 'ansari', 'furniture'],
+      'fifa-prediction': ['fifa'],
+      'promptlogix': ['promptlogix', 'prompt logix']
+    };
+    const aliasHit = (aliases[project.id] || []).some(a => q.includes(a));
+    if (q.includes(titleLower) || q.includes(idLower) || aliasHit) {
+      return `${project.title}: ${project.summary}${projectLinks(project)}`;
     }
   }
 
   // All projects
-  if (/\b(project|projects|work|built|portfolio)\b/.test(q)) {
-    const names = portfolioConfig.projects.map((p) => p.title).join(', ');
-    return `I've built 5 main projects: ${names}. Ask me about any of them for details!`;
+  if (/\b(project|projects|work|built|portfolio|apps?)\b/.test(q)) {
+    const names = portfolioConfig.projects
+      .map((p) => `${p.title} (${p.liveUrl || p.githubUrl || 'details on request'})`)
+      .join('; ');
+    return `Haran's portfolio projects: ${names}. Ask me about any of them for details!`;
   }
 
   // Skills
-  if (/\b(skill|skills|tech|stack|language|languages|framework|tool|tools|backend|frontend|database)\b/.test(q)) {
+  if (/\b(skill|skills|tech|technology|technologies|stack|language|languages|framework|tool|tools|backend|frontend|database|databases|programming|docker|aws|react|node|python|javascript|mongodb|postgres|supabase)\b/.test(q)) {
     const top = portfolioConfig.skillGroups
       .map((g) => `${g.category}: ${g.skills.map((s) => s.name).join(', ')}`)
-      .slice(0, 4)
       .join(' | ');
-    return `My core technical skills include ${top}.`;
+    return `Haran's technical skills — ${top}.`;
   }
 
-  // Experience / Internships
-  if (/\b(intern|internship|internships|experience|qskill|uptoskills|guesss|work history|company)\b/.test(q)) {
+  // Experience / Freelance / Leadership
+  if (/\b(intern|internship|experience|freelance|work history|company|companies|role|job|career|ceo|founder|leadership)\b/.test(q)) {
     const list = portfolioConfig.experience
-      .map((e) => `${e.role} at ${e.company} (${e.dates})`)
+      .map((e) => `${e.role} — ${e.company} (${e.dates})`)
       .join('; ');
-    return `I have experience as: ${list}.`;
+    return `Haran's experience: ${list}. He is also Founder & CEO of PromptLogix (${PROMPTLOGIX_URL}).`;
   }
 
-  // Education / CGPA / VIT
-  if (/\b(education|college|university|vit|bhopal|cgpa|gpa|degree|school|b\.?tech)\b/.test(q)) {
-    const { degree, institution, period, cgpa } = portfolioConfig.education;
-    return `I'm pursuing my ${degree} at ${institution} (${period}) with a current CGPA of ${cgpa}.`;
+  // Education
+  if (/\b(education|college|university|ktu|mes|chathannoor|kerala|degree|b\.?tech|studying|student|graduat)\b/.test(q)) {
+    const { degree, institution, university, period } = portfolioConfig.education;
+    return `Haran is pursuing his ${degree} at ${institution} (${period}), affiliated with ${university}.`;
   }
 
-  // Certificates
-  if (/\b(cert|certificate|certificates|certification|oracle|nptel|hackerrank|nss|adviitya)\b/.test(q)) {
-    const count = portfolioConfig.certificates.length;
-    const sample = portfolioConfig.certificates
-      .slice(0, 4)
-      .map((c) => c.title)
-      .join(', ');
-    return `I have ${count} certificates in my portfolio, including ${sample}, and more in the Certificates book.`;
+  // Certifications
+  if (/\b(cert|certs|certificate|certificates|certification|certifications|forage|coursera|google cloud|microsoft|bigquery|copilot)\b/.test(q)) {
+    const list = portfolioConfig.certificates
+      .map((c) => `${c.title} (${c.issuer}, ${c.date})`)
+      .join('; ');
+    return `Haran's certifications: ${list}.`;
   }
 
-  // LeetCode / DSA / Achievements
-  if (/\b(leetcode|dsa|achievement|achievements|problem|problems|healthhack)\b/.test(q)) {
-    return `I've solved 300+ DSA problems on LeetCode (${portfolioConfig.urls.leetcode}) and was shortlisted in the Top 20 at HealthHackathon'26.`;
-  }
-
-  // Resume
-  if (/\b(resume|cv|pdf)\b/.test(q)) {
-    return `You can view or download my resume at ${portfolioConfig.contact.resumeUrl}.`;
-  }
-
-  // Contact / Email / Socials (never phone number)
-  if (/\b(contact|email|mail|reach|linkedin|github|hire|available|availability)\b/.test(q)) {
-    return `I'm open to internships and entry-level roles! You can email me at ${portfolioConfig.contact.email}, or connect on LinkedIn (${portfolioConfig.urls.linkedin}) and GitHub (${portfolioConfig.urls.github}).`;
+  // Contact / socials
+  if (/\b(contact|email|mail|reach|linkedin|github|social|instagram|website|resume|cv|pdf)\b/.test(q)) {
+    return `You can reach Haran at ${EMAIL}, on LinkedIn (${LINKEDIN}), or GitHub (${GITHUB}). His resume is at ${RESUME}, and PromptLogix is at ${PROMPTLOGIX_URL}.`;
   }
 
   // Location
-  if (/\b(location|where|based|city|india)\b/.test(q)) {
-    return `I'm based in ${portfolioConfig.personal.location} and studying at ${portfolioConfig.education.institution}.`;
+  if (/\b(location|where|based|city|india|kerala|trivandrum)\b/.test(q)) {
+    return `Haran is based in ${portfolioConfig.personal.location}.`;
   }
 
-  return `I don't have that on my portfolio yet. You can email me at ${portfolioConfig.contact.email}.`;
+  // Identity: who is Haran (checked late so topic-specific questions win)
+  if (/\b(who is|who's|introduce)\b.*\bharan\b|\bharan santhosh\b|\btell me about (him|haran)\b/.test(q)) {
+    return "Haran Santhosh is a Full-Stack Developer and Founder & CEO of PromptLogix. He's a B.Tech Computer Science & Engineering student at MES Institute of Technology and Management, Chathannoor, Kerala (KTU, 2023-2027), skilled in React.js, Node.js, Python, and cloud technologies. He also works as a Freelance Full Stack Developer since 2025.";
+  }
+
+  return `I don't have verified information about that on Haran's portfolio. You can email him at ${EMAIL} or connect on LinkedIn (${LINKEDIN}).`;
 }

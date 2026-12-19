@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#141414"/>
+      <stop offset="1" stop-color="#0B0B0B"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8B0D1A" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#8B0D1A" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#glow)"/>
+  <rect x="360" y="180" width="480" height="330" rx="16" fill="none" stroke="#8B0D1A" stroke-opacity="0.4" stroke-width="2"/>
+  <rect x="410" y="230" width="380" height="200" rx="10" fill="#8B0D1A" fill-opacity="0.15" stroke="#E03A4E" stroke-opacity="0.35"/>
+  <text x="600" y="360" text-anchor="middle" font-family="monospace" font-size="72" font-weight="bold" fill="#F5F2ED">AZ</text>
+  <text x="600" y="620" text-anchor="middle" font-family="monospace" font-size="34" letter-spacing="8" fill="#F5F2ED" opacity="0.75">ANZARI FURNITURE</text>
+  <text x="600" y="665" text-anchor="middle" font-family="monospace" font-size="20" letter-spacing="4" fill="#E03A4E">E-COMMERCE PLATFORM</text>
+</svg>

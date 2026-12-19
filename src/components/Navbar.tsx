@@ -17,7 +17,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiBuddy }) => {
     };
     window.addEventListener('scroll', handleScroll);
 
-    const sections = ['hero', 'work', 'work-2', 'work-3', 'skills', 'journey', 'experience', 'certificates', 'contact'];
+    const sections = ['hero', 'work', 'work-2', 'skills', 'journey', 'experience', 'certificates', 'contact'];
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -71,14 +71,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiBuddy }) => {
         <a
           href="#hero"
           className="flex flex-col group text-left tracking-wider"
-          aria-label="Vanshika Motwani - Home"
+          aria-label="Haran Santhosh - Home"
         >
           <span className="text-[11px] sm:text-xs font-mono font-medium text-[#8B0D1A] group-hover:text-[#A8111F] transition-colors flex items-center gap-1.5">
             <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#8B0D1A] animate-ping" />
             {portfolioConfig.personal.metaHeadline}
           </span>
           <span className="text-sm font-semibold tracking-widest text-[#F5F2ED] uppercase opacity-90">
-            VANSHIKA MOTWANI
+            HARAN SANTHOSH
           </span>
         </a>
 
@@ -90,7 +90,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiBuddy }) => {
               href={link.href}
               onClick={(e) => handleNavClick(e, link.href)}
               className={`transition-colors hover:text-[#F5F2ED] relative py-1 ${
-                activeSection === link.id || (link.id === 'work' && (activeSection === 'work-2' || activeSection === 'work-3'))
+                activeSection === link.id || (link.id === 'work' && (activeSection === 'work-2'))
                   ? 'text-[#F5F2ED] font-semibold'
                   : ''
               }`}
@@ -178,9 +178,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiBuddy }) => {
               <a href={portfolioConfig.urls.linkedin} target="_blank" rel="noreferrer" className="hover:text-[#8B0D1A]">
                 LinkedIn
               </a>
+              {portfolioConfig.urls.leetcode && (
               <a href={portfolioConfig.urls.leetcode} target="_blank" rel="noreferrer" className="hover:text-[#8B0D1A]">
                 LeetCode
               </a>
+              )}
             </div>
           </div>
         </div>

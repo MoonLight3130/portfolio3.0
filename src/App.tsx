@@ -16,7 +16,6 @@ const SLIDES = [
   { id: 'hero', label: 'Hero' },
   { id: 'work', label: 'Projects 1' },
   { id: 'work-2', label: 'Projects 2' },
-  { id: 'work-3', label: 'Projects 3' },
   { id: 'skills', label: 'Skills' },
   { id: 'journey', label: 'Journey' },
   { id: 'experience', label: 'Experience' },
