@@ -483,7 +483,7 @@ export const portfolioConfig = {
       issuer: 'Forage — Tata',
       date: '2026',
       category: 'CERTIFICATION',
-      image: '/assets/certificates/placeholder.svg',
+      image: '/assets/certificates/coursera1.webp',
       verifyUrl: '',
       description:
         'Completed the GenAI Powered Data Analytics job simulation certificate from Forage in partnership with Tata. Credential ID: GQndqQq9mbc6DbdxR.',
@@ -495,36 +495,120 @@ export const portfolioConfig = {
       issuer: 'Google via Coursera',
       date: '2026',
       category: 'CERTIFICATION',
-      image: '/assets/certificates/placeholder.svg',
+      image: '/assets/certificates/coursera2.webp',
       verifyUrl: '',
       description:
-        'Earned the AI Fundamentals certification from Google via Coursera, covering foundational concepts in artificial intelligence. Credential ID: 75d17e4c358e8beaef9d44c19b3f34f1.',
+        'Earned the AI Fundamentals certification from Google via Coursera, covering foundational concepts in artificial intelligence.',
       covers: ['AI Fundamentals', 'Google', 'Coursera']
     },
     {
-      id: 'bigquery-ml',
-      title: 'Create ML Models with BigQuery ML',
-      issuer: 'Google Cloud',
-      date: '2026',
-      category: 'CERTIFICATION',
-      image: '/assets/certificates/placeholder.svg',
+      id: 'ai-with-python-techmaghi-kshitij',
+      title: 'Artificial Intelligence with Python',
+      issuer: 'Techmaghi & Kshitij, IIT Kharagpur',
+      date: '2024',
+      category: 'WORKSHOP & CERTIFICATION',
+      image: '/assets/certificates/coursera3.webp',
       verifyUrl: '',
       description:
-        'Earned the intermediate-level Google Cloud skill badge for creating machine learning models with BigQuery ML.',
-      covers: ['Machine Learning', 'BigQuery ML', 'Google Cloud']
+        'Attended the one-day workshop on Artificial Intelligence With Python organised by Techmaghi in association with Kshitij, IIT Kharagpur on 6th April 2024 (Ref No: AIIITK11556).',
+      covers: ['Artificial Intelligence', 'Python', 'IIT Kharagpur', 'Techmaghi']
     },
     {
-      id: 'copilot-foundations',
-      title: 'Copilot Foundations',
-      issuer: 'Microsoft Learn',
-      date: '2026',
-      category: 'CERTIFICATION',
-      image: '/assets/certificates/placeholder.svg',
+      id: 'cyber-security-ethical-hacking-techmaghi-iit-delhi',
+      title: 'Cyber Security and Ethical Hacking',
+      issuer: "Techmaghi & Tryst'24, IIT Delhi",
+      date: '2023',
+      category: 'WORKSHOP & CERTIFICATION',
+      image: '/assets/certificates/coursera4.webp',
       verifyUrl: '',
       description:
-        'Completed the Copilot Foundations learning path on Microsoft Learn, covering fundamentals of AI-powered copilots and responsible AI use.',
-      covers: ['Copilot', 'Microsoft Learn', 'AI']
-    }
+        "Attended the one-day workshop on Cyber Security And Ethical Hacking organised by Techmaghi in association with Tryst'24 IIT Delhi on 25th November 2023 (Ref No: IITCYB13041).",
+      covers: ['Cyber Security', 'Ethical Hacking', 'IIT Delhi', 'Techmaghi']
+    },
+    {
+      id: 'hackathon-26-zeone-hub-iedc-mesitam',
+      title: "Hackathon'26",
+      issuer: 'ZEONE HUB, IEDC — MES Institute of Technology & Management',
+      date: '2026',
+      category: 'HACKATHON & PARTICIPATION',
+      image: '/assets/certificates/coursera5.webp',
+      verifyUrl: '',
+      description:
+        "Actively participated in Hackathon'26 organized by ZEONE HUB, IEDC of MES Institute of Technology & Management, Chathannoor, Kollam on 30 September 2026 (Cert No.: KSUM1280/HK26/2026/001).",
+      covers: ['Hackathon', 'Innovation', 'IEDC', 'MESITAM']
+    },
+    {
+      id: 'career-options-industry-orientation-genzee',
+      title: 'Career Options and Industry Orientation for Engineers',
+      issuer: 'Genzee Technologies LLP',
+      date: '2026',
+      category: 'WEBINAR & PARTICIPATION',
+      image: '/assets/certificates/coursera6.webp',
+      verifyUrl: '',
+      description:
+        'Successfully completed the National Level Webinar on Career Options and Industry Orientation for Engineers conducted by Genzee Technologies LLP on 23-06-2026.',
+      covers: ['Career Options', 'Industry Orientation', 'Engineering', 'Genzee Technologies']
+    },
+    {
+      id: 'national-level-technical-quiz-app-development-genzee',
+      title: 'National Level Technical Quiz on App Development',
+      issuer: 'Genzee Technologies LLP',
+      date: '2026',
+      category: 'QUIZ & PARTICIPATION',
+      image: '/assets/certificates/coursera7.webp',
+      verifyUrl: '',
+      description:
+        'Successfully completed the National Level Technical Quiz on the topic App Development conducted by Genzee Technologies LLP on 22-06-2026.',
+      covers: ['App Development', 'Technical Quiz', 'Genzee Technologies']
+    },
+    {
+      id: 'app-development-internship-cloudnex-infotech',
+      title: '7-Day Internship Program on App Development',
+      issuer: 'Cloudnex Infotech',
+      date: '2026',
+      category: 'INTERNSHIP & CERTIFICATION',
+      image: '/assets/certificates/coursera8.webp',
+      verifyUrl: '',
+      description:
+        'Successfully participated in the 7-day internship program on App Development conducted by Cloudnex Infotech from 08-06-2026 to 14-06-2026.',
+      covers: ['App Development', 'Internship', 'Cloudnex Infotech']
+    },
+    {
+      id: 'master-the-art-of-presentation-asap-kerala',
+      title: 'Circle Campaign Phase 3: Master the Art of Presentation',
+      issuer: 'Additional Skill Acquisition Programme (ASAP) Kerala',
+      date: '2025',
+      category: 'CAMPAIGN & PARTICIPATION',
+      image: '/assets/certificates/coursera9.webp',
+      verifyUrl: '',
+      description:
+        'Successfully participated in Circle Campaign Phase 3 on Master the Art of Presentation, organised by ASAP Kerala on December 19, 2025.',
+      covers: ['Presentation Skills', 'Communication', 'Circle Campaign', 'ASAP Kerala']
+    },
+    {
+      id: 'blockhash-live-2025-kba',
+      title: 'BlockHash LIVE 2025: Reinventing Web3 Through AI',
+      issuer: 'Kerala Blockchain Academy',
+      date: '2025',
+      category: 'CONFERENCE & PARTICIPATION',
+      image: '/assets/certificates/coursera10.webp',
+      verifyUrl: 'https://verify.kba.ai',
+      description:
+        'Attended BlockHash LIVE 2025 "Reinventing Web3 Through AI", organised by Kerala Blockchain Academy on 20 December 2025 at C-DAC Auditorium, Technopark Phase-I, Thiruvananthapuram (Cert No.: KBA-BHL-25-009).',
+      covers: ['Web3', 'Artificial Intelligence', 'Blockchain', 'Kerala Blockchain Academy']
+    },
+    {
+      id: 'deep-learning-workshop-vortix26-stist',
+      title: "Deep Learning Workshop (VORTIX'26)",
+      issuer: 'DZypher & St. Thomas Institute for Science & Technology',
+      date: '2026',
+      category: 'WORKSHOP & PARTICIPATION',
+      image: '/assets/certificates/coursera11.webp',
+      verifyUrl: '',
+      description:
+        "Participated in the Deep Learning Workshop held as part of VORTIX'26, organised by DZypher at St. Thomas Institute for Science & Technology, Trivandrum on 20th & 21st February 2026.",
+      covers: ['Deep Learning', 'Data Science', 'Machine Learning', "VORTIX'26"]
+    },
   ] as Certificate[],
 
   experience: [
@@ -659,84 +743,84 @@ export const skillCategories = portfolioConfig.skillGroups.map((group) => ({
       (skill.name === 'JavaScript'
         ? 'JS'
         : skill.name === 'Tailwind CSS'
-        ? 'Tailwind'
-        : skill.name === 'Node.js'
-        ? 'Node'
-        : skill.name === 'Express.js'
-        ? 'Express'
-        : skill.name === 'REST APIs'
-        ? 'REST'
-        : skill.name === 'MongoDB'
-        ? 'Mongo'
-        : skill.name === 'PostgreSQL'
-        ? 'Postgres'
-        : skill.name === 'JWT Authentication'
-        ? 'JWT'
-        : skill.name === 'LLM Integration'
-        ? 'LLM'
-        : skill.name === 'RAG'
-        ? 'RAG'
-        : skill.name === 'HTML5'
-        ? 'HTML5'
-        : skill.name === 'CSS3'
-        ? 'CSS3'
-        : skill.name.split(' ')[0].slice(0, 9)),
+          ? 'Tailwind'
+          : skill.name === 'Node.js'
+            ? 'Node'
+            : skill.name === 'Express.js'
+              ? 'Express'
+              : skill.name === 'REST APIs'
+                ? 'REST'
+                : skill.name === 'MongoDB'
+                  ? 'Mongo'
+                  : skill.name === 'PostgreSQL'
+                    ? 'Postgres'
+                    : skill.name === 'JWT Authentication'
+                      ? 'JWT'
+                      : skill.name === 'LLM Integration'
+                        ? 'LLM'
+                        : skill.name === 'RAG'
+                          ? 'RAG'
+                          : skill.name === 'HTML5'
+                            ? 'HTML5'
+                            : skill.name === 'CSS3'
+                              ? 'CSS3'
+                              : skill.name.split(' ')[0].slice(0, 9)),
     desc:
       skill.description ||
       (skill.name === 'JavaScript'
         ? 'Core language for dynamic web development and backend services.'
         : skill.name === 'Python'
-        ? 'Used for AI/ML projects, scripting, and data work.'
-        : skill.name === 'C'
-        ? 'Systems programming fundamentals.'
-        : skill.name === 'Java'
-        ? 'Object-oriented programming and backend development.'
-        : skill.name === 'React.js'
-        ? 'Declarative UI library for high-performance single-page apps.'
-        : skill.name === 'Vite'
-        ? 'Next-generation fast frontend tooling and bundling.'
-        : skill.name === 'Tailwind CSS'
-        ? 'Utility-first CSS framework for custom responsive styling.'
-        : skill.name === 'HTML5'
-        ? 'Semantic markup for modern web pages.'
-        : skill.name === 'CSS3'
-        ? 'Modern styling, layout, and responsive design.'
-        : skill.name === 'Node.js'
-        ? 'Event-driven JavaScript runtime for scalable backend services.'
-        : skill.name === 'Express.js'
-        ? 'Minimal and flexible Node.js web application framework.'
-        : skill.name === 'FastAPI'
-        ? 'Modern Python web framework for building APIs.'
-        : skill.name === 'Django'
-        ? 'High-level Python framework for robust web applications.'
-        : skill.name === 'REST APIs'
-        ? 'Architecting secure, stateless RESTful service endpoints.'
-        : skill.name === 'SQLite'
-        ? 'Lightweight embedded relational database.'
-        : skill.name === 'MongoDB'
-        ? 'Document-oriented NoSQL database for flexible data schemas.'
-        : skill.name === 'PostgreSQL'
-        ? 'Enterprise relational database with ACID guarantees and JSON support.'
-        : skill.name === 'Firebase'
-        ? 'Backend-as-a-service platform for app development.'
-        : skill.name === 'Supabase'
-        ? 'Open-source Firebase alternative with Postgres backend.'
-        : skill.name === 'AWS'
-        ? 'Amazon Web Services cloud platform.'
-        : skill.name === 'Git'
-        ? 'Distributed version control for tracking code changes.'
-        : skill.name === 'GitHub'
-        ? 'Platform for hosting and collaborating on code repositories.'
-        : skill.name === 'JWT Authentication'
-        ? 'Token-based authentication for secure APIs.'
-        : skill.name === 'RAG'
-        ? 'Retrieval-augmented generation for AI applications.'
-        : skill.name === 'LLM Integration'
-        ? 'Integrating large language models into applications.'
-        : skill.name === 'Vercel'
-        ? 'Frontend cloud platform for deploying web applications.'
-        : skill.name === 'Docker'
-        ? 'Containerizing applications for consistent deployment.'
-        : `${skill.name} development and engineering workflows.`)
+          ? 'Used for AI/ML projects, scripting, and data work.'
+          : skill.name === 'C'
+            ? 'Systems programming fundamentals.'
+            : skill.name === 'Java'
+              ? 'Object-oriented programming and backend development.'
+              : skill.name === 'React.js'
+                ? 'Declarative UI library for high-performance single-page apps.'
+                : skill.name === 'Vite'
+                  ? 'Next-generation fast frontend tooling and bundling.'
+                  : skill.name === 'Tailwind CSS'
+                    ? 'Utility-first CSS framework for custom responsive styling.'
+                    : skill.name === 'HTML5'
+                      ? 'Semantic markup for modern web pages.'
+                      : skill.name === 'CSS3'
+                        ? 'Modern styling, layout, and responsive design.'
+                        : skill.name === 'Node.js'
+                          ? 'Event-driven JavaScript runtime for scalable backend services.'
+                          : skill.name === 'Express.js'
+                            ? 'Minimal and flexible Node.js web application framework.'
+                            : skill.name === 'FastAPI'
+                              ? 'Modern Python web framework for building APIs.'
+                              : skill.name === 'Django'
+                                ? 'High-level Python framework for robust web applications.'
+                                : skill.name === 'REST APIs'
+                                  ? 'Architecting secure, stateless RESTful service endpoints.'
+                                  : skill.name === 'SQLite'
+                                    ? 'Lightweight embedded relational database.'
+                                    : skill.name === 'MongoDB'
+                                      ? 'Document-oriented NoSQL database for flexible data schemas.'
+                                      : skill.name === 'PostgreSQL'
+                                        ? 'Enterprise relational database with ACID guarantees and JSON support.'
+                                        : skill.name === 'Firebase'
+                                          ? 'Backend-as-a-service platform for app development.'
+                                          : skill.name === 'Supabase'
+                                            ? 'Open-source Firebase alternative with Postgres backend.'
+                                            : skill.name === 'AWS'
+                                              ? 'Amazon Web Services cloud platform.'
+                                              : skill.name === 'Git'
+                                                ? 'Distributed version control for tracking code changes.'
+                                                : skill.name === 'GitHub'
+                                                  ? 'Platform for hosting and collaborating on code repositories.'
+                                                  : skill.name === 'JWT Authentication'
+                                                    ? 'Token-based authentication for secure APIs.'
+                                                    : skill.name === 'RAG'
+                                                      ? 'Retrieval-augmented generation for AI applications.'
+                                                      : skill.name === 'LLM Integration'
+                                                        ? 'Integrating large language models into applications.'
+                                                        : skill.name === 'Vercel'
+                                                          ? 'Frontend cloud platform for deploying web applications.'
+                                                          : skill.name === 'Docker'
+                                                            ? 'Containerizing applications for consistent deployment.'
+                                                            : `${skill.name} development and engineering workflows.`)
   }))
 }));

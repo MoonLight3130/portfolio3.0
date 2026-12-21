@@ -100,11 +100,10 @@ export const App: React.FC = () => {
               onClick={() => scrollToSlide(slide.id)}
               aria-label={`Go to ${slide.label} section`}
               aria-current={isActive ? 'true' : undefined}
-              className={`w-2.5 h-2.5 rounded-full transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E] ${
-                isActive
+              className={`w-2.5 h-2.5 rounded-full transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E] ${isActive
                   ? 'bg-[#8B0D1A] scale-125 shadow-[0_0_10px_rgba(139,13,26,0.8)]'
                   : 'bg-[#F5F2ED]/25 hover:bg-[#F5F2ED]/60'
-              }`}
+                }`}
             />
           );
         })}
