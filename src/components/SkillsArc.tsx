@@ -46,8 +46,15 @@ import {
   Code2,
   Cloud,
   ShieldCheck,
-  Layers
+  Layers,
+  Coffee
 } from 'lucide-react';
+
+type IconComponentType = React.ComponentType<{
+  size?: number | string;
+  className?: string;
+  style?: React.CSSProperties;
+}>;
 
 type Skill = { name: string; label?: string; desc: string; icon?: string };
 type Category = { name: string; skills: Skill[] };
@@ -73,56 +80,86 @@ const allSkills: FlatSkill[] = cats.flatMap((cat) =>
 
 const categories = cats.map((c) => c.name);
 
-// Explicit name-to-icon mapping
-export const skillIconMap: Record<
-  string,
-  React.ComponentType<{ size?: number | string; className?: string; style?: React.CSSProperties }>
-> = {
-  Java: SiOpenjdk,
-  Python: SiPython,
-  'C++': SiCplusplus,
-  C: SiC,
-  JavaScript: SiJavascript,
-  TypeScript: SiTypescript,
-  SQL: Database,
-  HTML5: SiHtml5,
-  CSS3: SiCss,
-  'FastAPI': SiFastapi,
-  Django: SiDjango,
-  SQLite: SiSqlite,
-  Supabase: SiSupabase,
-  AWS: Cloud,
-  'JWT Authentication': ShieldCheck,
-  RAG: Layers,
-  Vercel: SiVercel,
-  React: SiReact,
-  Vite: SiVite,
-  'Tailwind CSS': SiTailwindcss,
-  Recharts: BarChart3,
-  'Node.js': SiNodedotjs,
-  'Express.js': SiExpress,
-  'REST APIs': Network,
-  'Socket.io': SiSocketdotio,
-  Prisma: SiPrisma,
-  MongoDB: SiMongodb,
-  PostgreSQL: SiPostgresql,
-  Firebase: SiFirebase,
-  'LLM Integration': Sparkles,
-  'Scikit-learn': SiScikitlearn,
-  'Model Evaluation': Gauge,
-  SHAP: BarChartHorizontal,
-  LIME: Lightbulb,
-  'API Testing': Webhook,
-  'Integration Testing': Link2,
-  'Functional Testing': CheckCircle2,
-  Debugging: Bug,
-  Postman: SiPostman,
-  VSCode: Code2,
-  Git: SiGit,
-  GitHub: SiGithub,
-  Jupyter: SiJupyter,
-  Docker: SiDocker
+const normalizeSkillKey = (value: string) =>
+  value.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+// Explicit name-to-icon mapping (normalized keys + aliases so "React.js" / "Java" always match)
+const rawSkillIconMap: Record<string, IconComponentType> = {
+  java: Coffee,
+  openjdk: SiOpenjdk,
+  python: SiPython,
+  cplusplus: SiCplusplus,
+  cpp: SiCplusplus,
+  c: SiC,
+  javascript: SiJavascript,
+  js: SiJavascript,
+  typescript: SiTypescript,
+  ts: SiTypescript,
+  sql: Database,
+  html5: SiHtml5,
+  html: SiHtml5,
+  css3: SiCss,
+  css: SiCss,
+  fastapi: SiFastapi,
+  django: SiDjango,
+  sqlite: SiSqlite,
+  supabase: SiSupabase,
+  aws: Cloud,
+  jwtauthentication: ShieldCheck,
+  rag: Layers,
+  vercel: SiVercel,
+  react: SiReact,
+  reactjs: SiReact,
+  vite: SiVite,
+  tailwindcss: SiTailwindcss,
+  tailwind: SiTailwindcss,
+  recharts: BarChart3,
+  nodejs: SiNodedotjs,
+  node: SiNodedotjs,
+  expressjs: SiExpress,
+  express: SiExpress,
+  restapis: Network,
+  socketio: SiSocketdotio,
+  prisma: SiPrisma,
+  mongodb: SiMongodb,
+  postgresql: SiPostgresql,
+  postgres: SiPostgresql,
+  firebase: SiFirebase,
+  llmintegration: Sparkles,
+  scikitlearn: SiScikitlearn,
+  modelevaluation: Gauge,
+  shap: BarChartHorizontal,
+  lime: Lightbulb,
+  apitesting: Webhook,
+  integrationtesting: Link2,
+  functionaltesting: CheckCircle2,
+  debugging: Bug,
+  postman: SiPostman,
+  vscode: Code2,
+  git: SiGit,
+  github: SiGithub,
+  jupyter: SiJupyter,
+  docker: SiDocker
 };
+
+export const skillIconMap: Record<string, IconComponentType> = Object.fromEntries(
+  Object.entries(rawSkillIconMap).map(([k, v]) => [normalizeSkillKey(k), v])
+);
+
+const warnedMissingIcons = new Set<string>();
+
+function resolveSkillIcon(name?: string): IconComponentType {
+  if (!name) return Database;
+  const key = normalizeSkillKey(name);
+  const matched = skillIconMap[key];
+  if (matched) return matched;
+
+  if (import.meta.env?.DEV && !warnedMissingIcons.has(name)) {
+    warnedMissingIcons.add(name);
+    console.warn(`[SkillsArc] No icon mapped for skill "${name}" (normalized: "${key}"). Falling back to Database.`);
+  }
+  return Database;
+}
 
 export default function SkillsArc() {
   const [active, setActive] = useState(0);
@@ -213,7 +250,7 @@ export default function SkillsArc() {
 
   // Auto-advance every 5s unless hovered, clicked, or reduced-motion
   useEffect(() => {
-    if (isHovered || clickPaused || reduce) return;
+    if (isHovered || clickPaused || reduce || n === 0) return;
     const timer = setInterval(() => {
       setActive((prev) => (prev + 1) % n);
     }, 5000);
@@ -222,7 +259,7 @@ export default function SkillsArc() {
 
   // One-time nudge on first visit when #skills becomes data-active="true"
   useEffect(() => {
-    if (reduce || hasNudged.current) return;
+    if (reduce || hasNudged.current || n === 0) return;
     const slideEl = arcContainerRef.current?.closest('[data-slide]');
     if (!slideEl) return;
 
@@ -267,7 +304,9 @@ export default function SkillsArc() {
 
   // Tab shortcut: rotates arc to the first skill of that category (900ms)
   const handleTabClick = (catName: string) => {
-    const targetIdx = allSkills.findIndex((s) => s.category.toUpperCase() === catName.toUpperCase());
+    const targetIdx = allSkills.findIndex(
+      (s) => s.category.toUpperCase() === catName.toUpperCase()
+    );
     if (targetIdx !== -1) {
       registerClick(targetIdx);
     }
@@ -281,7 +320,7 @@ export default function SkillsArc() {
   const H = centerY + (small ? 130 : 75);
 
   const activeSkill = allSkills[active] || allSkills[0];
-  const CenterIcon = skillIconMap[activeSkill?.name] || Database;
+  const CenterIcon = resolveSkillIcon(activeSkill?.name);
 
   return (
     <div
@@ -289,6 +328,7 @@ export default function SkillsArc() {
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onKeyDown={(e) => {
+        if (n === 0) return;
         if (e.key === 'ArrowRight') {
           registerClick((active + 1) % n);
         }
@@ -300,7 +340,7 @@ export default function SkillsArc() {
         touchStartX.current = e.touches[0].clientX;
       }}
       onTouchEnd={(e) => {
-        if (touchStartX.current === null) return;
+        if (touchStartX.current === null || n === 0) return;
         const dx = e.changedTouches[0].clientX - touchStartX.current;
         if (Math.abs(dx) > 35) {
           if (dx < 0) {
@@ -355,7 +395,6 @@ export default function SkillsArc() {
                       opacity 300ms ease;
         }
 
-        /* Hover only lifts and brightens, NO rotation */
         .arc-orb:hover {
           border-color: rgba(224, 58, 78, 0.85);
           box-shadow: 0 0 28px rgba(224, 58, 78, 0.65), inset 0 0 12px rgba(139, 13, 26, 0.6);
@@ -433,204 +472,224 @@ export default function SkillsArc() {
           transform: 'translate(-50%, -50%)',
           width: `min(${Math.min(W, 780)}px, 100%)`,
           height: R * 1.1,
-          background: 'radial-gradient(ellipse at center, rgba(139, 13, 26, 0.18) 0%, transparent 70%)',
+          background:
+            'radial-gradient(ellipse at center, rgba(139, 13, 26, 0.18) 0%, transparent 70%)',
           pointerEvents: 'none',
           zIndex: 0
         }}
       />
 
       {/* Arc Canvas — scaled down via transform when container is narrower than W */}
-      <div style={{ position: 'relative', height: H * fitScale, width: '100%', display: 'flex', justifyContent: 'center', overflow: 'hidden' }}>
-      <div style={{ position: 'relative', height: H, width: W, flexShrink: 0, transform: `scale(${fitScale})`, transformOrigin: 'top center' }}>
-        {/* Concentric Arc Lines */}
-        <svg
-          width={W}
-          height={centerY + 40}
-          aria-hidden="true"
-          style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 1 }}
+      <div
+        ref={arcContainerRef}
+        style={{
+          position: 'relative',
+          height: H * fitScale,
+          width: '100%',
+          display: 'flex',
+          justifyContent: 'center',
+          overflow: 'hidden'
+        }}
+      >
+        <div
+          style={{
+            position: 'relative',
+            height: H,
+            width: W,
+            flexShrink: 0,
+            transform: `scale(${fitScale})`,
+            transformOrigin: 'top center'
+          }}
         >
-          {/* Outer Arc Line */}
-          <path
-            d={`M ${W / 2 - R} ${centerY} A ${R} ${R} 0 0 1 ${W / 2 + R} ${centerY}`}
-            fill="none"
-            stroke="rgba(245, 242, 237, 0.10)"
-            strokeWidth="1.5"
-            strokeDasharray="4 4"
-          />
-          {/* Inner Arc Line */}
-          <path
-            d={`M ${W / 2 - R_inner} ${centerY} A ${R_inner} ${R_inner} 0 0 1 ${W / 2 + R_inner} ${centerY}`}
-            fill="none"
-            stroke="rgba(245, 242, 237, 0.08)"
-            strokeWidth="1"
-          />
-        </svg>
+          {/* Concentric Arc Lines */}
+          <svg
+            width={W}
+            height={centerY + 40}
+            aria-hidden="true"
+            style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 1 }}
+          >
+            {/* Outer Arc Line */}
+            <path
+              d={`M ${W / 2 - R} ${centerY} A ${R} ${R} 0 0 1 ${W / 2 + R} ${centerY}`}
+              fill="none"
+              stroke="rgba(245, 242, 237, 0.10)"
+              strokeWidth="1.5"
+              strokeDasharray="4 4"
+            />
+            {/* Inner Arc Line */}
+            <path
+              d={`M ${W / 2 - R_inner} ${centerY} A ${R_inner} ${R_inner} 0 0 1 ${W / 2 + R_inner} ${centerY}`}
+              fill="none"
+              stroke="rgba(245, 242, 237, 0.08)"
+              strokeWidth="1"
+            />
+          </svg>
 
-        {/* All skills on ONE continuous arc */}
-        {allSkills.map((skill, i) => {
-          // Circular offset: mapped to [-n/2, n/2]
-          const rawDiff = ((i - active) % n + n) % n;
-          const off = rawDiff > n / 2 ? rawDiff - n : rawDiff;
+          {/* All skills on ONE continuous arc */}
+          {allSkills.map((skill, i) => {
+            const rawDiff = (((i - active) % n) + n) % n;
+            const off = rawDiff > n / 2 ? rawDiff - n : rawDiff;
 
-          // Desktop: 5 nearest orbs on each side (11 visible). Mobile: 2 on each side (5 visible)
-          const maxVis = small ? 2 : 5;
-          const isVisible = Math.abs(off) <= maxVis;
+            const maxVis = small ? 2 : 5;
+            const isVisible = Math.abs(off) <= maxVis;
 
-          // Angle formula: 90deg - off * 15deg (desktop) or 90deg - off * 34deg (mobile)
-          const stepAngle = small ? 34 : 15;
-          const angleDeg = 90 - off * stepAngle;
-          const a = (angleDeg * Math.PI) / 180;
+            const stepAngle = small ? 34 : 15;
+            const angleDeg = 90 - off * stepAngle;
+            const a = (angleDeg * Math.PI) / 180;
 
-          const x = W / 2 + Math.cos(a) * R;
-          const y = centerY - Math.sin(a) * R;
+            const x = W / 2 + Math.cos(a) * R;
+            const y = centerY - Math.sin(a) * R;
 
-          const isActive = off === 0;
-          const sz = isActive ? Math.round(size * 1.3) : size;
-          const iconSize = Math.round(sz * 0.55);
+            const isActive = off === 0;
+            const sz = isActive ? Math.round(size * 1.3) : size;
+            const iconSize = Math.round(sz * 0.55);
 
-          const IconComponent = skillIconMap[skill.name] || Database;
+            const IconComponent = resolveSkillIcon(skill.name);
 
-          return (
-            <button
-              key={skill.name}
-              aria-label={`${skill.name} (${skill.category})`}
-              className={`arc-orb ${isActive ? 'active' : ''}`}
-              onClick={() => registerClick(i)}
-              style={{
-                left: x - sz / 2,
-                top: y - sz / 2,
-                width: sz,
-                height: sz,
-                opacity: isVisible ? 1 : 0,
-                pointerEvents: isVisible ? 'auto' : 'none',
-                zIndex: isActive ? 20 : 10 - Math.abs(off)
-              }}
-            >
-              <div
-                className="orb-inner"
+            return (
+              <button
+                key={`${skill.category}-${skill.name}`}
+                aria-label={`${skill.name} (${skill.category})`}
+                className={`arc-orb ${isActive ? 'active' : ''}`}
+                onClick={() => registerClick(i)}
                 style={{
-                  animationDelay: `${(i % 7) * 0.35}s`
+                  left: x - sz / 2,
+                  top: y - sz / 2,
+                  width: sz,
+                  height: sz,
+                  opacity: isVisible ? 1 : 0,
+                  pointerEvents: isVisible ? 'auto' : 'none',
+                  zIndex: isActive ? 20 : 10 - Math.abs(off)
                 }}
               >
-                <IconComponent
-                  size={iconSize}
+                <div
+                  className="orb-inner"
+                  style={{
+                    animationDelay: `${(i % 7) * 0.35}s`
+                  }}
+                >
+                  <IconComponent
+                    size={iconSize}
+                    style={{
+                      color: '#F5F2ED',
+                      filter: isActive
+                        ? 'drop-shadow(0 0 6px rgba(245, 242, 237, 0.6))'
+                        : 'none'
+                    }}
+                  />
+                </div>
+
+                {/* Label underneath orb */}
+                <span
+                  style={{
+                    position: 'absolute',
+                    top: '100%',
+                    left: '50%',
+                    transform: 'translateX(-50%)',
+                    marginTop: 6,
+                    fontStyle: 'normal',
+                    fontWeight: 700,
+                    whiteSpace: 'nowrap',
+                    font: small
+                      ? '700 9px ui-monospace, monospace'
+                      : '700 10px ui-monospace, monospace',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.04em',
+                    color: isActive ? '#F5F2ED' : 'rgba(245, 242, 237, 0.80)',
+                    opacity: Math.abs(off) <= (small ? 2 : 3) ? (isActive ? 1 : 0.8) : 0,
+                    visibility: Math.abs(off) <= (small ? 2 : 3) ? 'visible' : 'hidden',
+                    pointerEvents: 'none',
+                    transition: 'opacity 300ms ease, color 300ms ease'
+                  }}
+                >
+                  {skill.label}
+                </span>
+              </button>
+            );
+          })}
+
+          {/* Centre of the Arc: Large Copy of Active Orb + Skill Details */}
+          <div
+            style={{
+              position: 'absolute',
+              left: '50%',
+              top: centerContentTop,
+              transform: 'translateX(-50%)',
+              textAlign: 'center',
+              width: small ? Math.min(280, W - 60) : Math.min(460, W - 40),
+              zIndex: 15,
+              pointerEvents: 'none'
+            }}
+          >
+            <div
+              key={active}
+              style={{
+                animation: 'centerFade 400ms ease-out both',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center'
+              }}
+            >
+              {/* Large Active Orb Representation */}
+              <div
+                style={{
+                  width: small ? 56 : 94,
+                  height: small ? 56 : 94,
+                  borderRadius: '50%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  background:
+                    'repeating-conic-gradient(from 20deg, rgba(245, 242, 237, 0.05) 0 30deg, rgba(11, 11, 11, 0.08) 30deg 60deg), radial-gradient(circle at 30% 25%, #8B0D1A 0%, #3a0a10 70%, #1a0a0c 100%)',
+                  border: '1px solid rgba(224, 58, 78, 0.75)',
+                  boxShadow:
+                    '0 0 32px rgba(224, 58, 78, 0.55), inset 0 0 14px rgba(224, 58, 78, 0.4)',
+                  marginBottom: small ? 6 : 10
+                }}
+              >
+                <CenterIcon
+                  size={small ? 30 : 52}
                   style={{
                     color: '#F5F2ED',
-                    filter: isActive ? 'drop-shadow(0 0 6px rgba(245, 242, 237, 0.6))' : 'none'
+                    filter: 'drop-shadow(0 0 8px rgba(245, 242, 237, 0.7))'
                   }}
                 />
               </div>
 
-              {/* Label underneath orb */}
+              {/* Skill Name */}
+              <h3
+                className="font-display font-black text-2xl sm:text-4xl uppercase tracking-tight text-[#F5F2ED]"
+                style={{ margin: 0, lineHeight: 1.1 }}
+              >
+                {activeSkill?.name}
+              </h3>
+
+              {/* Small Crimson Category Tag */}
               <span
+                className="font-mono text-xs uppercase tracking-widest font-semibold"
                 style={{
-                  position: 'absolute',
-                  top: '100%',
-                  left: '50%',
-                  transform: 'translateX(-50%)',
+                  color: '#E03A4E',
                   marginTop: 6,
-                  fontStyle: 'normal',
-                  fontWeight: 700,
-                  whiteSpace: 'nowrap',
-                  font: small
-                    ? '700 9px ui-monospace, monospace'
-                    : '700 10px ui-monospace, monospace',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.04em',
-                  color: isActive ? '#F5F2ED' : 'rgba(245, 242, 237, 0.80)',
-                  opacity: Math.abs(off) <= (small ? 2 : 3) ? (isActive ? 1 : 0.8) : 0,
-                  visibility: Math.abs(off) <= (small ? 2 : 3) ? 'visible' : 'hidden',
-                  pointerEvents: 'none',
-                  transition: 'opacity 300ms ease, color 300ms ease'
+                  display: 'inline-block',
+                  letterSpacing: '0.12em'
                 }}
               >
-                {skill.label}
+                {activeSkill?.category}
               </span>
-            </button>
-          );
-        })}
 
-        {/* Centre of the Arc: Large Copy of Active Orb + Skill Details */}
-        <div
-          style={{
-            position: 'absolute',
-            left: '50%',
-            top: centerContentTop,
-            transform: 'translateX(-50%)',
-            textAlign: 'center',
-            width: small ? Math.min(280, W - 60) : Math.min(460, W - 40),
-            zIndex: 15,
-            pointerEvents: 'none'
-          }}
-        >
-          <div
-            key={active}
-            style={{
-              animation: 'centerFade 400ms ease-out both',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center'
-            }}
-          >
-            {/* Large Active Orb Representation */}
-            <div
-              style={{
-                width: small ? 56 : 94,
-                height: small ? 56 : 94,
-                borderRadius: '50%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                background:
-                  'repeating-conic-gradient(from 20deg, rgba(245, 242, 237, 0.05) 0 30deg, rgba(11, 11, 11, 0.08) 30deg 60deg), radial-gradient(circle at 30% 25%, #8B0D1A 0%, #3a0a10 70%, #1a0a0c 100%)',
-                border: '1px solid rgba(224, 58, 78, 0.75)',
-                boxShadow: '0 0 32px rgba(224, 58, 78, 0.55), inset 0 0 14px rgba(224, 58, 78, 0.4)',
-                marginBottom: small ? 6 : 10
-              }}
-            >
-              <CenterIcon
-                size={small ? 30 : 52}
+              {/* Skill Description */}
+              <p
+                className="font-sans text-xs sm:text-sm text-[#F5F2ED]/85 leading-relaxed"
                 style={{
-                  color: '#F5F2ED',
-                  filter: 'drop-shadow(0 0 8px rgba(245, 242, 237, 0.7))'
+                  marginTop: 6,
+                  maxWidth: small ? 240 : 420
                 }}
-              />
+              >
+                {activeSkill?.desc}
+              </p>
             </div>
-
-            {/* Skill Name */}
-            <h3
-              className="font-display font-black text-2xl sm:text-4xl uppercase tracking-tight text-[#F5F2ED]"
-              style={{ margin: 0, lineHeight: 1.1 }}
-            >
-              {activeSkill?.name}
-            </h3>
-
-            {/* Small Crimson Category Tag */}
-            <span
-              className="font-mono text-xs uppercase tracking-widest font-semibold"
-              style={{
-                color: '#E03A4E',
-                marginTop: 6,
-                display: 'inline-block',
-                letterSpacing: '0.12em'
-              }}
-            >
-              {activeSkill?.category}
-            </span>
-
-            {/* Skill Description */}
-            <p
-              className="font-sans text-xs sm:text-sm text-[#F5F2ED]/85 leading-relaxed"
-              style={{
-                marginTop: 6,
-                maxWidth: small ? 240 : 420
-              }}
-            >
-              {activeSkill?.desc}
-            </p>
           </div>
         </div>
-      </div>
       </div>
 
       {/* Category Tabs below the arc acting as shortcuts */}
