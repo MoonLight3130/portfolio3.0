@@ -198,7 +198,7 @@ export const portfolioConfig = {
       category: 'Full-Stack',
       isFeatured: false,
       githubUrl: 'https://github.com/haransanthosh/ansari_furniture',
-      image: '/assets/projects/anzari.svg',
+      image: '/assets/projects/anzari.png',
       tags: ['React.js', 'Vite', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'JavaScript'],
       summary:
         'Furniture e-commerce website with product browsing, category filtering, collections, room-based navigation, and a full admin dashboard for catalog management.',
