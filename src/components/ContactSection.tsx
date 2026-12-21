@@ -194,7 +194,7 @@ export const ContactSection: React.FC = () => {
         <SectionHeader
           label="06. CONTACT"
           title="LET'S WORK TOGETHER"
-          caption="Open to freelance & project opportunities"
+          caption="OPEN TO FREELANCE PROJECTS & ENGINEERING ROLES"
         />
 
         {/* 12-Column Contact Grid */}
@@ -429,11 +429,10 @@ export const ContactSection: React.FC = () => {
                 <div aria-live="polite" className="min-h-[20px]">
                   {status && (
                     <p
-                      className={`font-mono text-xs ${
-                        status.type === 'error'
-                          ? 'text-[#E03A4E]'
-                          : 'text-[#F5F2ED]/85'
-                      }`}
+                      className={`font-mono text-xs ${status.type === 'error'
+                        ? 'text-[#E03A4E]'
+                        : 'text-[#F5F2ED]/85'
+                        }`}
                     >
                       {status.text}
                     </p>
