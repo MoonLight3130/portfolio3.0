@@ -132,7 +132,7 @@ export const portfolioConfig = {
   },
 
   urls: {
-    github: 'https://github.com/haransanthosh',
+    github: 'https://github.com/MoonLight3130',
     email: 'https://mail.google.com/mail/u/0/?fs=1&to=haransanthosh123@gmail.com&tf=cm',
     linkedin: 'https://www.linkedin.com/in/haransanthosh/',
     leetcode: '',
