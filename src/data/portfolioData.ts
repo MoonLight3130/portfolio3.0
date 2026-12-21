@@ -714,7 +714,7 @@ export const portfolioConfig = {
       {
         label: 'GitHub',
         value: 'github.com/haransanthosh',
-        href: 'https://github.com/haransanthosh',
+        href: 'https://github.com/MoonLight3130',
         external: true
       },
       {
