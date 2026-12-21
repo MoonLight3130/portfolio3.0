@@ -301,13 +301,13 @@ export const portfolioConfig = {
 
   statTiles: [
     {
-      value: 3,
+      value: '5+',
       suffix: '',
       label: 'PROJECTS BUILT',
       isDecimal: false
     },
     {
-      value: 4,
+      value: '3+',
       suffix: '',
       label: 'PROFESSIONAL CERTIFICATIONS',
       isDecimal: false
