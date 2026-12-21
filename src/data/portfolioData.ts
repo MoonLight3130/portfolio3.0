@@ -177,7 +177,7 @@ export const portfolioConfig = {
       category: 'Full-Stack',
       isFeatured: true,
       liveUrl: 'https://www.promptlogix.in/',
-      image: '/assets/projects/promptlogix.svg',
+      image: '/assets/projects/promptlogix.png',
       tags: ['React.js', 'Vite', 'Tailwind CSS', 'Node.js', 'Supabase', 'PostgreSQL', 'Vercel'],
       summary:
         'Software solutions platform founded and developed by Haran, focused on modern websites, AI solutions, custom software, mobile applications, and business automation.',
