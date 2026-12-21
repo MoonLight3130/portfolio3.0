@@ -163,14 +163,14 @@ const CertificateImagePage: React.FC<ImagePageProps> = ({
           className="group relative w-full max-h-full rounded-lg border border-[#C9A96A] bg-[#F3EBDD] p-1.5 flex items-center justify-center overflow-hidden shadow-[0_8px_24px_rgba(0,0,0,0.16)] transition-all duration-300 hover:border-[#8B0D1A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B0D1A]"
         >
           {!imgError ? (
-              <img
-                src={cert.image}
-                alt={`${cert.title} certificate`}
-                onError={() => setImgError(true)}
-                loading="eager"
-                decoding="async"
-                className="w-full h-auto max-h-full object-contain rounded block"
-              />
+            <img
+              src={cert.image}
+              alt={`${cert.title} certificate`}
+              onError={() => setImgError(true)}
+              loading="eager"
+              decoding="async"
+              className="w-full h-auto max-h-full object-contain rounded block"
+            />
           ) : (
             <div className="flex flex-col items-center justify-center text-center px-4 py-8">
               <Award className="w-8 h-8 text-[#8B0D1A] mb-2" />
@@ -187,7 +187,7 @@ const CertificateImagePage: React.FC<ImagePageProps> = ({
 
       <div className="pt-3 flex items-center justify-between text-[#1A1A1A]/55 font-mono text-[11px] uppercase tracking-widest">
         <span>{String(pageNumber).padStart(2, '0')}</span>
-        <span>Click image to zoom</span>
+        <span></span>
       </div>
     </div>
   );
@@ -409,8 +409,8 @@ export const CertificatesBook: React.FC = () => {
     turnedLeaves === 0
       ? 'Certificates book closed'
       : turnedLeaves === n + 1
-      ? 'End of certificates book'
-      : `Viewing certificate ${turnedLeaves} of ${n}: ${certs[activeCertIndex]?.title}`;
+        ? 'End of certificates book'
+        : `Viewing certificate ${turnedLeaves} of ${n}: ${certs[activeCertIndex]?.title}`;
 
   const mobileCertIndex =
     mobilePage >= 1 && mobilePage <= n * 2 ? Math.floor((mobilePage - 1) / 2) : -1;
@@ -471,288 +471,288 @@ export const CertificatesBook: React.FC = () => {
           </div>
 
           <div data-reveal="" style={{ '--i': 6 } as React.CSSProperties} className="w-full flex justify-center">
-          <div
-            className="relative w-full max-w-[1100px] h-[480px] lg:h-[520px] flex items-center justify-center"
-            style={{
-              perspective: '2000px',
-            }}
-          >
-            {/* Table Reflection Line & Shadow */}
             <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-5 left-1/2 -translate-x-1/2 w-[82%] h-px bg-[#F5F2ED]/10"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-8 left-1/2 -translate-x-1/2 w-[74%] h-12 rounded-full blur-2xl"
-              style={{ background: 'rgba(0,0,0,0.7)' }}
-            />
-
-            {/* Book Container: slides from -25% (cover centred) to 0% (spread centred) */}
-            <div
-              className="relative w-full h-full"
+              className="relative w-full max-w-[1100px] h-[480px] lg:h-[520px] flex items-center justify-center"
               style={{
-                transformStyle: 'preserve-3d',
-                transform:
-                  turnedLeaves === 0 ? 'translateX(-25%)' : 'translateX(0%)',
-                transition: reducedMotion
-                  ? 'none'
-                  : 'transform 900ms cubic-bezier(.645,.045,.355,1)',
+                perspective: '2000px',
               }}
             >
-              {/* Stacked Paper Edges when open */}
-              {turnedLeaves > 0 && (
-                <>
-                  <div
-                    aria-hidden="true"
-                    className="absolute top-2 bottom-2 -left-[6px] w-[6px] rounded-l-sm"
-                    style={{
-                      backgroundImage:
-                        'repeating-linear-gradient(to right, #E8E2D6 0px, #E8E2D6 2px, #CFC7B6 2px, #CFC7B6 4px)',
-                    }}
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute top-2 bottom-2 -right-[6px] w-[6px] rounded-r-sm"
-                    style={{
-                      backgroundImage:
-                        'repeating-linear-gradient(to right, #E8E2D6 0px, #E8E2D6 2px, #CFC7B6 2px, #CFC7B6 4px)',
-                    }}
-                  />
-                </>
-              )}
-
-              {/* Back Cover (static base on the right half) */}
+              {/* Table Reflection Line & Shadow */}
               <div
                 aria-hidden="true"
-                className="absolute top-0 right-0 w-1/2 h-full rounded-r-xl border border-[#C9A96A]/25"
-                style={{
-                  zIndex: 0,
-                  transform: 'translateZ(0px)',
-                  background:
-                    'linear-gradient(145deg, #A8111F 0%, #8B0D1A 45%, #5E0912 100%)',
-                  boxShadow:
-                    '0 40px 80px rgba(0,0,0,0.7), 0 30px 120px rgba(139,13,26,0.45)',
-                }}
+                className="pointer-events-none absolute -bottom-5 left-1/2 -translate-x-1/2 w-[82%] h-px bg-[#F5F2ED]/10"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-8 left-1/2 -translate-x-1/2 w-[74%] h-12 rounded-full blur-2xl"
+                style={{ background: 'rgba(0,0,0,0.7)' }}
               />
 
-              {/* Leaf 0: Front Cover (front) + Certificate 1 Image (back) */}
-              {(() => {
-                const isTurned = turnedLeaves > 0;
-                const zIndex = isTurned ? 1 : n + 2;
-                const zDepth = (n + 2) * 2;
-                return (
-                  <div
-                    className="absolute top-0 right-0 w-1/2 h-full"
-                    style={{
-                      transformOrigin: 'left center',
-                      transformStyle: 'preserve-3d',
-                      transform: isTurned
-                        ? `rotateY(-180deg) translateZ(${zDepth}px)`
-                        : `rotateY(0deg) translateZ(${zDepth}px)`,
-                      transition: flipTransition,
-                      zIndex,
-                    }}
-                  >
-                    {/* Front: Crimson Leather Hardcover */}
-                    <button
-                      type="button"
-                      onClick={openBook}
-                      aria-label="Open book"
-                      tabIndex={isTurned ? -1 : 0}
-                      className="absolute inset-0 w-full h-full rounded-r-xl flex flex-col items-center justify-center p-10 text-center cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E] overflow-hidden"
+              {/* Book Container: slides from -25% (cover centred) to 0% (spread centred) */}
+              <div
+                className="relative w-full h-full"
+                style={{
+                  transformStyle: 'preserve-3d',
+                  transform:
+                    turnedLeaves === 0 ? 'translateX(-25%)' : 'translateX(0%)',
+                  transition: reducedMotion
+                    ? 'none'
+                    : 'transform 900ms cubic-bezier(.645,.045,.355,1)',
+                }}
+              >
+                {/* Stacked Paper Edges when open */}
+                {turnedLeaves > 0 && (
+                  <>
+                    <div
+                      aria-hidden="true"
+                      className="absolute top-2 bottom-2 -left-[6px] w-[6px] rounded-l-sm"
                       style={{
-                        backfaceVisibility: 'hidden',
-                        WebkitBackfaceVisibility: 'hidden',
-                        pointerEvents: isTurned ? 'none' : 'auto',
-                        background:
-                          'linear-gradient(145deg, #A8111F 0%, #8B0D1A 45%, #5E0912 100%)',
-                        boxShadow:
-                          'inset 0 1px 0 rgba(255,255,255,0.18), 0 40px 80px rgba(0,0,0,0.7), 0 30px 120px rgba(139,13,26,0.45)',
-                        animation:
-                          !isTurned && !reducedMotion
-                            ? 'certGoldPulse 3.5s ease-in-out infinite'
-                            : 'none',
+                        backgroundImage:
+                          'repeating-linear-gradient(to right, #E8E2D6 0px, #E8E2D6 2px, #CFC7B6 2px, #CFC7B6 4px)',
+                      }}
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="absolute top-2 bottom-2 -right-[6px] w-[6px] rounded-r-sm"
+                      style={{
+                        backgroundImage:
+                          'repeating-linear-gradient(to right, #E8E2D6 0px, #E8E2D6 2px, #CFC7B6 2px, #CFC7B6 4px)',
+                      }}
+                    />
+                  </>
+                )}
+
+                {/* Back Cover (static base on the right half) */}
+                <div
+                  aria-hidden="true"
+                  className="absolute top-0 right-0 w-1/2 h-full rounded-r-xl border border-[#C9A96A]/25"
+                  style={{
+                    zIndex: 0,
+                    transform: 'translateZ(0px)',
+                    background:
+                      'linear-gradient(145deg, #A8111F 0%, #8B0D1A 45%, #5E0912 100%)',
+                    boxShadow:
+                      '0 40px 80px rgba(0,0,0,0.7), 0 30px 120px rgba(139,13,26,0.45)',
+                  }}
+                />
+
+                {/* Leaf 0: Front Cover (front) + Certificate 1 Image (back) */}
+                {(() => {
+                  const isTurned = turnedLeaves > 0;
+                  const zIndex = isTurned ? 1 : n + 2;
+                  const zDepth = (n + 2) * 2;
+                  return (
+                    <div
+                      className="absolute top-0 right-0 w-1/2 h-full"
+                      style={{
+                        transformOrigin: 'left center',
+                        transformStyle: 'preserve-3d',
+                        transform: isTurned
+                          ? `rotateY(-180deg) translateZ(${zDepth}px)`
+                          : `rotateY(0deg) translateZ(${zDepth}px)`,
+                        transition: flipTransition,
+                        zIndex,
                       }}
                     >
-                      {/* Subtle Leather Grain Noise Overlay */}
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 opacity-[0.12]"
+                      {/* Front: Crimson Leather Hardcover */}
+                      <button
+                        type="button"
+                        onClick={openBook}
+                        aria-label="Open book"
+                        tabIndex={isTurned ? -1 : 0}
+                        className="absolute inset-0 w-full h-full rounded-r-xl flex flex-col items-center justify-center p-10 text-center cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E] overflow-hidden"
                         style={{
-                          backgroundImage:
-                            "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
-                        }}
-                      />
-
-                      {/* Spine Strip with 3 Raised Gold Bands */}
-                      <div
-                        aria-hidden="true"
-                        className="absolute left-0 top-0 bottom-0 w-5 rounded-l-sm flex flex-col justify-between py-12"
-                        style={{
+                          backfaceVisibility: 'hidden',
+                          WebkitBackfaceVisibility: 'hidden',
+                          pointerEvents: isTurned ? 'none' : 'auto',
                           background:
-                            'linear-gradient(90deg, #7A0F1B 0%, #A8111F 45%, #8B0D1A 100%)',
-                          borderLeft: '1px solid rgba(216,188,126,0.6)',
+                            'linear-gradient(145deg, #A8111F 0%, #8B0D1A 45%, #5E0912 100%)',
                           boxShadow:
-                            'inset 2px 0 0 rgba(255,255,255,0.22), inset -6px 0 10px rgba(0,0,0,0.35), -4px 0 18px rgba(216,188,126,0.18)',
+                            'inset 0 1px 0 rgba(255,255,255,0.18), 0 40px 80px rgba(0,0,0,0.7), 0 30px 120px rgba(139,13,26,0.45)',
+                          animation:
+                            !isTurned && !reducedMotion
+                              ? 'certGoldPulse 3.5s ease-in-out infinite'
+                              : 'none',
                         }}
                       >
-                        <span className="w-full h-[2px] bg-[#D8BC7E]/90" />
-                        <span className="w-full h-[2px] bg-[#D8BC7E]/90" />
-                        <span className="w-full h-[2px] bg-[#D8BC7E]/90" />
-                      </div>
-
-                      {/* Double-line Gold Frame Inset 18px with Corner Ornaments */}
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-[18px] left-[28px] border border-[#C9A96A]/55 rounded-sm"
-                      >
-                        <div className="absolute inset-[4px] border border-[#C9A96A]/30" />
-                        <span className="absolute -top-1 -left-1 w-2 h-2 border-t-2 border-l-2 border-[#C9A96A]" />
-                        <span className="absolute -top-1 -right-1 w-2 h-2 border-t-2 border-r-2 border-[#C9A96A]" />
-                        <span className="absolute -bottom-1 -left-1 w-2 h-2 border-b-2 border-l-2 border-[#C9A96A]" />
-                        <span className="absolute -bottom-1 -right-1 w-2 h-2 border-b-2 border-r-2 border-[#C9A96A]" />
-                      </div>
-
-                      <span className="relative z-10 font-mono text-xs uppercase tracking-[0.25em] text-[#F5F2ED]/80 mb-4">
-                        Haran Santhosh
-                      </span>
-                      <div className="relative z-10 w-14 h-[1px] bg-[#C9A96A]/70 mb-5" />
-                      <h3
-                        className="relative z-10 font-display font-black text-4xl lg:text-5xl uppercase tracking-tight text-[#D8BC7E]"
-                        style={{ textShadow: '0 1px 0 rgba(0,0,0,0.5)' }}
-                      >
-                        CERTIFICATES
-                      </h3>
-                      <div className="relative z-10 w-14 h-[1px] bg-[#C9A96A]/70 mt-5 mb-7" />
-                      <span className="relative z-10 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#F5F2ED]/70 group-hover:text-[#F5F2ED] group-hover:translate-x-0.5 transition-all">
-                        <BookOpen className="w-3.5 h-3.5" />
-                        CLICK TO OPEN
-                      </span>
-                    </button>
-
-                    {/* Back: Certificate 1 Image */}
-                    <div
-                      onClick={prevSpread}
-                      role="button"
-                      tabIndex={isTurned ? 0 : -1}
-                      aria-label="Previous page"
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault();
-                          prevSpread();
-                        }
-                      }}
-                      className="absolute inset-0 w-full h-full rounded-l-xl overflow-hidden cursor-pointer border border-[#1A1A1A]/15"
-                      style={{
-                        backfaceVisibility: 'hidden',
-                        WebkitBackfaceVisibility: 'hidden',
-                        transform: 'rotateY(180deg)',
-                        pointerEvents: isTurned ? 'auto' : 'none',
-                      }}
-                    >
-                      {certs[0] && (
-                        <CertificateImagePage
-                          cert={certs[0]}
-                          pageNumber={1}
-                          onOpenLightbox={setLightboxCert}
+                        {/* Subtle Leather Grain Noise Overlay */}
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 opacity-[0.12]"
+                          style={{
+                            backgroundImage:
+                              "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
+                          }}
                         />
-                      )}
-                    </div>
-                  </div>
-                );
-              })()}
 
-              {/* Leaves 1..n */}
-              {certs.map((cert, idx) => {
-                const leafIndex = idx + 1; // 1..n
-                const isTurned = turnedLeaves > leafIndex;
-                const zIndex = isTurned ? leafIndex + 1 : n + 2 - leafIndex;
-                const zDepth = (n + 2 - leafIndex) * 2;
-                const nextCert = certs[idx + 1];
-
-                return (
-                  <div
-                    key={cert.id}
-                    className="absolute top-0 right-0 w-1/2 h-full"
-                    style={{
-                      transformOrigin: 'left center',
-                      transformStyle: 'preserve-3d',
-                      transform: isTurned
-                        ? `rotateY(-180deg) translateZ(${zDepth}px)`
-                        : `rotateY(0deg) translateZ(${zDepth}px)`,
-                      transition: flipTransition,
-                      zIndex,
-                    }}
-                  >
-                    {/* Front: Description of certificate idx */}
-                    <div
-                      onClick={nextSpread}
-                      role="button"
-                      tabIndex={!isTurned && turnedLeaves === leafIndex ? 0 : -1}
-                      aria-label="Next page"
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault();
-                          nextSpread();
-                        }
-                      }}
-                      className="absolute inset-0 w-full h-full rounded-r-xl overflow-hidden cursor-pointer border border-[#1A1A1A]/15"
-                      style={{
-                        backfaceVisibility: 'hidden',
-                        WebkitBackfaceVisibility: 'hidden',
-                        pointerEvents: !isTurned && turnedLeaves === leafIndex ? 'auto' : 'none',
-                      }}
-                    >
-                      <CertificateDescriptionPage
-                        cert={cert}
-                        onOpenLightbox={setLightboxCert}
-                      />
-                    </div>
-
-                    {/* Back: Image of certificate idx+1, OR End Page if last */}
-                    <div
-                      onClick={prevSpread}
-                      role="button"
-                      tabIndex={isTurned ? 0 : -1}
-                      aria-label="Previous page"
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault();
-                          prevSpread();
-                        }
-                      }}
-                      className="absolute inset-0 w-full h-full rounded-l-xl overflow-hidden cursor-pointer border border-[#F5F2ED]/10"
-                      style={{
-                        backfaceVisibility: 'hidden',
-                        WebkitBackfaceVisibility: 'hidden',
-                        transform: 'rotateY(180deg)',
-                        pointerEvents: isTurned ? 'auto' : 'none',
-                      }}
-                    >
-                      {nextCert ? (
-                        <CertificateImagePage
-                          cert={nextCert}
-                          pageNumber={idx + 2}
-                          onOpenLightbox={setLightboxCert}
-                        />
-                      ) : (
-                        <div className="w-full h-full bg-[#101010] flex flex-col items-center justify-center p-10 text-center select-none">
-                          <div className="w-12 h-[2px] bg-[#8B0D1A] mb-5" />
-                          <p className="font-display font-black text-3xl uppercase tracking-tight text-[#F5F2ED]">
-                            THANK YOU FOR READING
-                          </p>
-                          <div className="w-12 h-[2px] bg-[#8B0D1A] mt-5" />
+                        {/* Spine Strip with 3 Raised Gold Bands */}
+                        <div
+                          aria-hidden="true"
+                          className="absolute left-0 top-0 bottom-0 w-5 rounded-l-sm flex flex-col justify-between py-12"
+                          style={{
+                            background:
+                              'linear-gradient(90deg, #7A0F1B 0%, #A8111F 45%, #8B0D1A 100%)',
+                            borderLeft: '1px solid rgba(216,188,126,0.6)',
+                            boxShadow:
+                              'inset 2px 0 0 rgba(255,255,255,0.22), inset -6px 0 10px rgba(0,0,0,0.35), -4px 0 18px rgba(216,188,126,0.18)',
+                          }}
+                        >
+                          <span className="w-full h-[2px] bg-[#D8BC7E]/90" />
+                          <span className="w-full h-[2px] bg-[#D8BC7E]/90" />
+                          <span className="w-full h-[2px] bg-[#D8BC7E]/90" />
                         </div>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
 
-          {/* Controls Bar below the book */}
+                        {/* Double-line Gold Frame Inset 18px with Corner Ornaments */}
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-[18px] left-[28px] border border-[#C9A96A]/55 rounded-sm"
+                        >
+                          <div className="absolute inset-[4px] border border-[#C9A96A]/30" />
+                          <span className="absolute -top-1 -left-1 w-2 h-2 border-t-2 border-l-2 border-[#C9A96A]" />
+                          <span className="absolute -top-1 -right-1 w-2 h-2 border-t-2 border-r-2 border-[#C9A96A]" />
+                          <span className="absolute -bottom-1 -left-1 w-2 h-2 border-b-2 border-l-2 border-[#C9A96A]" />
+                          <span className="absolute -bottom-1 -right-1 w-2 h-2 border-b-2 border-r-2 border-[#C9A96A]" />
+                        </div>
+
+                        <span className="relative z-10 font-mono text-xs uppercase tracking-[0.25em] text-[#F5F2ED]/80 mb-4">
+                          Haran Santhosh
+                        </span>
+                        <div className="relative z-10 w-14 h-[1px] bg-[#C9A96A]/70 mb-5" />
+                        <h3
+                          className="relative z-10 font-display font-black text-4xl lg:text-5xl uppercase tracking-tight text-[#D8BC7E]"
+                          style={{ textShadow: '0 1px 0 rgba(0,0,0,0.5)' }}
+                        >
+                          CERTIFICATES
+                        </h3>
+                        <div className="relative z-10 w-14 h-[1px] bg-[#C9A96A]/70 mt-5 mb-7" />
+                        <span className="relative z-10 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#F5F2ED]/70 group-hover:text-[#F5F2ED] group-hover:translate-x-0.5 transition-all">
+                          <BookOpen className="w-3.5 h-3.5" />
+                          CLICK TO OPEN
+                        </span>
+                      </button>
+
+                      {/* Back: Certificate 1 Image */}
+                      <div
+                        onClick={prevSpread}
+                        role="button"
+                        tabIndex={isTurned ? 0 : -1}
+                        aria-label="Previous page"
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            prevSpread();
+                          }
+                        }}
+                        className="absolute inset-0 w-full h-full rounded-l-xl overflow-hidden cursor-pointer border border-[#1A1A1A]/15"
+                        style={{
+                          backfaceVisibility: 'hidden',
+                          WebkitBackfaceVisibility: 'hidden',
+                          transform: 'rotateY(180deg)',
+                          pointerEvents: isTurned ? 'auto' : 'none',
+                        }}
+                      >
+                        {certs[0] && (
+                          <CertificateImagePage
+                            cert={certs[0]}
+                            pageNumber={1}
+                            onOpenLightbox={setLightboxCert}
+                          />
+                        )}
+                      </div>
+                    </div>
+                  );
+                })()}
+
+                {/* Leaves 1..n */}
+                {certs.map((cert, idx) => {
+                  const leafIndex = idx + 1; // 1..n
+                  const isTurned = turnedLeaves > leafIndex;
+                  const zIndex = isTurned ? leafIndex + 1 : n + 2 - leafIndex;
+                  const zDepth = (n + 2 - leafIndex) * 2;
+                  const nextCert = certs[idx + 1];
+
+                  return (
+                    <div
+                      key={cert.id}
+                      className="absolute top-0 right-0 w-1/2 h-full"
+                      style={{
+                        transformOrigin: 'left center',
+                        transformStyle: 'preserve-3d',
+                        transform: isTurned
+                          ? `rotateY(-180deg) translateZ(${zDepth}px)`
+                          : `rotateY(0deg) translateZ(${zDepth}px)`,
+                        transition: flipTransition,
+                        zIndex,
+                      }}
+                    >
+                      {/* Front: Description of certificate idx */}
+                      <div
+                        onClick={nextSpread}
+                        role="button"
+                        tabIndex={!isTurned && turnedLeaves === leafIndex ? 0 : -1}
+                        aria-label="Next page"
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            nextSpread();
+                          }
+                        }}
+                        className="absolute inset-0 w-full h-full rounded-r-xl overflow-hidden cursor-pointer border border-[#1A1A1A]/15"
+                        style={{
+                          backfaceVisibility: 'hidden',
+                          WebkitBackfaceVisibility: 'hidden',
+                          pointerEvents: !isTurned && turnedLeaves === leafIndex ? 'auto' : 'none',
+                        }}
+                      >
+                        <CertificateDescriptionPage
+                          cert={cert}
+                          onOpenLightbox={setLightboxCert}
+                        />
+                      </div>
+
+                      {/* Back: Image of certificate idx+1, OR End Page if last */}
+                      <div
+                        onClick={prevSpread}
+                        role="button"
+                        tabIndex={isTurned ? 0 : -1}
+                        aria-label="Previous page"
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            prevSpread();
+                          }
+                        }}
+                        className="absolute inset-0 w-full h-full rounded-l-xl overflow-hidden cursor-pointer border border-[#F5F2ED]/10"
+                        style={{
+                          backfaceVisibility: 'hidden',
+                          WebkitBackfaceVisibility: 'hidden',
+                          transform: 'rotateY(180deg)',
+                          pointerEvents: isTurned ? 'auto' : 'none',
+                        }}
+                      >
+                        {nextCert ? (
+                          <CertificateImagePage
+                            cert={nextCert}
+                            pageNumber={idx + 2}
+                            onOpenLightbox={setLightboxCert}
+                          />
+                        ) : (
+                          <div className="w-full h-full bg-[#101010] flex flex-col items-center justify-center p-10 text-center select-none">
+                            <div className="w-12 h-[2px] bg-[#8B0D1A] mb-5" />
+                            <p className="font-display font-black text-3xl uppercase tracking-tight text-[#F5F2ED]">
+                              THANK YOU FOR READING
+                            </p>
+                            <div className="w-12 h-[2px] bg-[#8B0D1A] mt-5" />
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Controls Bar below the book */}
           </div>
           <div data-reveal="" style={{ '--i': 8 } as React.CSSProperties} className="mt-7 flex flex-wrap items-center justify-center gap-4 relative z-10">
             <button
@@ -770,8 +770,8 @@ export const CertificatesBook: React.FC = () => {
               {turnedLeaves === 0
                 ? `00 / ${String(n).padStart(2, '0')}`
                 : turnedLeaves > n
-                ? 'END'
-                : `${String(turnedLeaves).padStart(2, '0')} / ${String(n).padStart(2, '0')}`}
+                  ? 'END'
+                  : `${String(turnedLeaves).padStart(2, '0')} / ${String(n).padStart(2, '0')}`}
             </span>
 
             <button
@@ -799,13 +799,12 @@ export const CertificatesBook: React.FC = () => {
 
           {/* Hint that fades after first turn */}
           <div data-reveal="" style={{ '--i': 9 } as React.CSSProperties}>
-          <p
-            className={`mt-3 font-mono text-[11px] uppercase tracking-widest text-[#F5F2ED]/45 transition-opacity duration-500 ${
-              hasTurnedOnce ? 'opacity-0 pointer-events-none' : 'opacity-100'
-            }`}
-          >
-            CLICK THE PAGE TO TURN
-          </p>
+            <p
+              className={`mt-3 font-mono text-[11px] uppercase tracking-widest text-[#F5F2ED]/45 transition-opacity duration-500 ${hasTurnedOnce ? 'opacity-0 pointer-events-none' : 'opacity-100'
+                }`}
+            >
+              CLICK THE PAGE TO TURN
+            </p>
           </div>
         </div>
 
@@ -895,8 +894,8 @@ export const CertificatesBook: React.FC = () => {
               {mobilePage === 0
                 ? `00 / ${String(n).padStart(2, '0')}`
                 : mobilePage > n * 2
-                ? 'END'
-                : `${String(mobileCertIndex + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`}
+                  ? 'END'
+                  : `${String(mobileCertIndex + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`}
             </span>
 
             <button
@@ -923,9 +922,8 @@ export const CertificatesBook: React.FC = () => {
           </div>
 
           <p
-            className={`mt-3 font-mono text-[10px] uppercase tracking-widest text-[#F5F2ED]/45 transition-opacity duration-500 ${
-              hasTurnedOnce ? 'opacity-0 pointer-events-none' : 'opacity-100'
-            }`}
+            className={`mt-3 font-mono text-[10px] uppercase tracking-widest text-[#F5F2ED]/45 transition-opacity duration-500 ${hasTurnedOnce ? 'opacity-0 pointer-events-none' : 'opacity-100'
+              }`}
           >
             SWIPE OR USE BUTTONS TO TURN
           </p>
