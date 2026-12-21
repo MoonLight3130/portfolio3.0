@@ -197,7 +197,8 @@ export const portfolioConfig = {
       type: 'E-Commerce · Full-Stack',
       category: 'Full-Stack',
       isFeatured: false,
-      githubUrl: 'https://github.com/haransanthosh/ansari_furniture',
+      liveUrl: 'https://ansari-furniture-nu.vercel.app/',
+      githubUrl: 'https://github.com/MoonLight3130/ansari_furniture',
       image: '/assets/projects/anzari.png',
       tags: ['React.js', 'Vite', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'JavaScript'],
       summary:
@@ -218,8 +219,9 @@ export const portfolioConfig = {
       type: 'Sports Analytics · Full-Stack',
       category: 'Full-Stack',
       isFeatured: false,
-      githubUrl: 'https://github.com/haransanthosh/FiFa',
-      image: '/assets/projects/fifa.svg',
+      liveUrl: 'https://fifa-prediction-frontend.vercel.app/login',
+      githubUrl: 'https://github.com/MoonLight3130/fifa-prediction-frontend',
+      image: '/assets/projects/fifa.png',
       tags: ['React.js', 'JavaScript', 'Node.js', 'Express.js', 'MongoDB'],
       summary:
         'Web application for predicting FIFA match outcomes using historical match and team data, with an interactive React interface and Express + MongoDB backend.',
