@@ -354,7 +354,8 @@ export const portfolioConfig = {
         'Managed real-world client projects, including e-commerce and business websites, from requirements gathering and development to deployment.',
         'Handled domain configuration, cloud deployment, database integration, SEO implementation, and ongoing website improvements.'
       ]
-    }
+    },
+
   ] as Experience[],
 
   achievements: [
@@ -618,29 +619,42 @@ export const portfolioConfig = {
       id: 'promptlogix',
       role: 'Founder & CEO',
       company: 'PromptLogix',
-      type: 'FOUNDER',
       dates: '2026 - Present',
+      type: 'LEADERSHIP',
       bullets: [
         'Led the development and growth of PromptLogix while managing project planning, technical decisions, client communication, and delivery.',
-        'Coordinated technical discussions and divided development responsibilities based on team members\' skills and project requirements.',
+        "Coordinated technical discussions and divided development responsibilities based on team members' skills and project requirements.",
         'Guided team members in frontend development, database integration, API development, and deployment workflows.',
         'Collaborated with team members to troubleshoot development issues and deliver working prototypes within deadlines.'
       ],
-      tech: ['Leadership', 'Project Planning', 'Client Communication', 'Full-Stack Delivery']
+      tech: ['Leadership', 'Project Planning', 'Client Communication']
+    },
+    {
+      id: 'cloudnex',
+      role: 'App Development Intern',
+      company: 'Cloudnex Infotech · MESITM Kollam',
+      dates: 'Jun 2026',
+      type: 'INTERNSHIP',
+      bullets: [
+        'Completed a 7-day intensive internship program on app development (08-06-2026 to 14-06-2026).',
+        'Built mobile application workflows and practiced structured UI/component implementation.',
+        'Collaborated through review cycles and delivered the internship modules on schedule.'
+      ],
+      tech: ['App Development', 'Mobile UI', 'Git']
     },
     {
       id: 'freelance',
       role: 'Freelance Full Stack Developer',
       company: 'Independent / Client Projects',
-      type: 'FREELANCE',
       dates: '2025 - Present',
+      type: 'FREELANCE',
       bullets: [
         'Developed and deployed full-stack websites and web applications for real-world client requirements.',
         'Worked directly with clients to understand business requirements and translate them into practical software solutions.',
         'Managed real-world client projects, including e-commerce and business websites, from requirements gathering and development to deployment.',
         'Handled domain configuration, cloud deployment, database integration, SEO implementation, and ongoing website improvements.'
       ],
-      tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'PostgreSQL', 'Supabase', 'Vercel', 'SEO']
+      tech: ['React.js', 'Node.js', 'Express.js']
     }
   ] as ExperienceItem[],
 

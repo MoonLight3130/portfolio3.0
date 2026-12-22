@@ -84,9 +84,8 @@ const ExperienceModal: React.FC<ExperienceModalProps> = ({
       <div
         ref={panelRef}
         onClick={(e) => e.stopPropagation()}
-        className={`relative w-full rounded-2xl bg-[#101010] border border-[#F5F2ED]/10 p-5 sm:p-8 shadow-[0_24px_60px_rgba(0,0,0,0.85)] ${
-          reducedMotion ? '' : 'animate-fadeIn'
-        }`}
+        className={`relative w-full rounded-2xl bg-[#101010] border border-[#F5F2ED]/10 p-5 sm:p-8 shadow-[0_24px_60px_rgba(0,0,0,0.85)] ${reducedMotion ? '' : 'animate-fadeIn'
+          }`}
         style={{ width: 'min(640px, calc(100vw - 24px))' }}
       >
         {/* Top Row: Badges + Close */}
@@ -336,9 +335,8 @@ export const ExperienceSection: React.FC = () => {
                         opacity: isVisible ? 1 : 0,
                         animation:
                           playing && !reducedMotion
-                            ? `${
-                                isAbove ? 'expCardFromAbove' : 'expCardFromBelow'
-                              } 500ms ease ${cardDelaySec}s both`
+                            ? `${isAbove ? 'expCardFromAbove' : 'expCardFromBelow'
+                            } 500ms ease ${cardDelaySec}s both`
                             : 'none',
                       }}
                     >
