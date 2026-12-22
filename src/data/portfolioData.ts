@@ -712,7 +712,11 @@ export const portfolioConfig = {
   contact: {
     email: 'haransanthosh123@gmail.com',
     phone: '+91 96333 79651',
-    formspreeId: 'xpprrozo',
+    emailjs: {
+      serviceId: 'service_q3jxs87',
+      templateId: 'template_6qidyxn',
+      publicKey: 'LxNCpXJTsPIOhCgD5',
+    },
     resumeUrl: '/Haran_Resume.pdf',
     socials: [
       {

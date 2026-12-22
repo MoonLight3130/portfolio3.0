@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import emailjs from '@emailjs/browser';
 import {
   Mail,
   Briefcase,
@@ -114,46 +115,50 @@ export const ContactSection: React.FC = () => {
       return;
     }
 
-    if (contact.formspreeId) {
+    if (contact.emailjs?.serviceId && contact.emailjs?.templateId && contact.emailjs?.publicKey) {
       setSending(true);
+      const trimmedName = name.trim();
+      const trimmedEmail = email.trim();
+      const trimmedSubject = subject.trim() || 'Portfolio Inquiry';
+      const trimmedMessage = message.trim();
+
       try {
-        const res = await fetch(
-          `https://formspree.io/f/${contact.formspreeId}`,
+        await emailjs.send(
+          contact.emailjs.serviceId,
+          contact.emailjs.templateId,
           {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              Accept: 'application/json',
-            },
-            body: JSON.stringify({
-              name: name.trim(),
-              email: email.trim(),
-              subject: subject.trim() || 'Portfolio Inquiry',
-              message: message.trim(),
-            }),
-          }
+            from_name: trimmedName,
+            from_email: trimmedEmail,
+            name: trimmedName,
+            email: trimmedEmail,
+            reply_to: trimmedEmail,
+            subject: trimmedSubject,
+            title: trimmedSubject,
+            message: trimmedMessage,
+          },
+          { publicKey: contact.emailjs.publicKey }
         );
 
-        if (res.ok) {
-          setStatus({
-            type: 'success',
-            text: 'Thanks, your message is on its way.',
-          });
-          setName('');
-          setEmail('');
-          setSubject('');
-          setMessage('');
-          setErrors({});
-        } else {
-          setStatus({
-            type: 'error',
-            text: `Something went wrong. Please email me directly at ${contact.email}.`,
-          });
-        }
-      } catch {
+        setStatus({
+          type: 'success',
+          text: 'Thanks, your message is on its way.',
+        });
+        setName('');
+        setEmail('');
+        setSubject('');
+        setMessage('');
+        setErrors({});
+      } catch (err: unknown) {
+        const errText =
+          typeof err === 'object' && err !== null && 'text' in err
+            ? String((err as { text: unknown }).text)
+            : '';
+        console.error('EmailJS error:', errText || err);
         setStatus({
           type: 'error',
-          text: `Unable to send right now. Please email me directly at ${contact.email}.`,
+          text: errText
+            ? `Failed to send (${errText}). Please email me directly at ${contact.email}.`
+            : `Unable to send right now. Please email me directly at ${contact.email}.`,
         });
       } finally {
         setSending(false);
