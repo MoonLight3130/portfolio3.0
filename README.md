@@ -22,16 +22,4 @@ Personal portfolio website for **Haran Santhosh** (Full-Stack Developer & Founde
 
 - **Frontend**: React, TypeScript, Vite, Tailwind CSS, Lucide React, React Icons
 
-## Local Development
 
-```bash
-npm install
-cp .env.example .env   # add your GEMINI_API_KEY
-npm run dev
-```
-
-## Build
-
-```bash
-npm run build
-```
